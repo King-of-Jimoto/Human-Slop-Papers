@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="148" viewBox="0 0 760 148">
+<rect width="760" height="148" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">LLaMA-13B vs Chinchilla-70B BoolQ</text>
+<text x="20" y="76" font-size="14" fill="#222">LLaMA-13B</text>
+<rect x="300" y="60" width="341" height="24" fill="#2e7d32"/>
+<text x="651" y="76" font-size="14" fill="#222">85.3</text>
+<text x="20" y="120" font-size="14" fill="#222">Chinchilla-70B</text>
+<rect x="300" y="104" width="335" height="24" fill="#c62828"/>
+<text x="645" y="120" font-size="14" fill="#222">83.7</text>
+</svg>

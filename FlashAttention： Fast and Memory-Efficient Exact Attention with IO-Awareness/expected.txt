@@ -1,0 +1,2 @@
+GPT2-small megatron_speedup=1.74x hf_speedup=3.5x claim=3x
+GPT2-medium megatron_speedup=1.67x hf_speedup=3.0x claim=3x

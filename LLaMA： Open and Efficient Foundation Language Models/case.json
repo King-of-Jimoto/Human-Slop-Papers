@@ -1,0 +1,32 @@
+{
+  "title": "LLaMA: Open and Efficient Foundation Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2302.13971",
+  "pinned_ref": "arXiv:2302.13971v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.1 of arXiv:2302.13971v1 says LLaMA-13B outperforms Chinchilla-70B on all reported benchmarks but BoolQ, yet Table 3 lists BoolQ 85.3 vs 83.7 (+1.6 points) in LLaMA-13B's favor, i.e. 5/5 shared benchmarks won.",
+    "control": "The parallel PaLM-540B statement (but BoolQ and WinoGrande) is consistent with Table 3, isolating the mismatch to the Chinchilla sentence.",
+    "data_integrity": "Difference recomputed exactly from the Table 3 values printed in the paper."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 3.1 of arXiv:2302.13971v1: LLaMA-13B outperforms Chinchilla-70B on all reported benchmarks but BoolQ.",
+    "corrected_statement": "Per Table 3, LLaMA-13B also wins BoolQ (85.3 vs 83.7), so it outperforms Chinchilla-70B on all reported benchmarks with no exception. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

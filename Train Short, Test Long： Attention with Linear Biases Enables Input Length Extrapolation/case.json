@@ -1,0 +1,32 @@
+{
+  "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2108.12409",
+  "pinned_ref": "arXiv:2108.12409v2",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 2.2 of arXiv:2108.12409v2 says the L=1024 sinusoidal model runs at 28.5k WPS, but Appendix Table 1 lists 28.5k at L=512 and 26.0k at L=1024. Figure 2 caption claims speed differences within 1% (training) / 3% (inference), yet Table 1 gives train L=3072: 15.5k vs 15.3k (+1.3%) and eval L=512: 85.8k vs 82.1k (+4.5%).",
+    "control": "Train L=512 (-0.7%) and L=1024 (-0.8%), eval L=1024 (-1.8%) and L=3072 (-0.5%) are within the caption bounds, isolating the mismatch to two cells plus the transposed 28.5k.",
+    "data_integrity": "Percentages recomputed exactly from the rounded Table 1 values printed in the paper."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 2.2 / Figure 2 caption of arXiv:2108.12409v2: L=1024 sinusoidal runs at 28.5k WPS; ALiBi-vs-sinusoidal speed differences are within 1% training / 3% inference.",
+    "corrected_statement": "Per Appendix Table 1, L=1024 sinusoidal train speed is 26.0k WPS (28.5k is the L=512 value), and the speed differences reach +1.3% in training (L=3072) and +4.5% in evaluation (L=512). Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}
