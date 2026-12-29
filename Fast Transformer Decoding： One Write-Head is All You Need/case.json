@@ -1,0 +1,32 @@
+{
+  "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1911.02150",
+  "pinned_ref": "arXiv:1911.02150v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 2.4.1 says K and V tensors have size bhmk=bn^2. Under the paper's assumptions m=n, k=v=d/h, bhmk=bnd, equal to bn^2 only if d=n. At the experimental setting b=1,h=8,n=m=128,k=128,d=1024: bhmk=131072 but bn^2=16384, off by 8x (=d/n); bnd=131072 matches.",
+    "control": "At n=d=1024 (h=8,k=128): bhmk=1048576=bn^2, so the printed equality holds only at that boundary. The paper's total-memory formula Theta(bn^2 d + n d^2) is consistent with the corrected bnd.",
+    "data_integrity": "Integer arithmetic on shapes stated in the paper; boundary control included."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 2.4.1 of arXiv:1911.02150v1: the K and V tensors have size bhmk=bn^2.",
+    "corrected_statement": "Under m=n and k=d/h, each of K and V has size bhmk=bnd; bn^2 is correct only when d=n. Formalization is out of scope because this is shape arithmetic.",
+    "formal_z3": false
+  }
+}

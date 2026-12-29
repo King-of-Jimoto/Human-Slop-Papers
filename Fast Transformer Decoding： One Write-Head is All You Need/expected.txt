@@ -1,0 +1,2 @@
+bhmk=131072 bn2=16384 bnd=131072
+control_n_eq_d bhmk=1048576 bn2=1048576

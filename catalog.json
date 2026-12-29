@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 122,
+  "count": 125,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -266,6 +266,17 @@
       "repro_kind": "stdlib"
     },
     {
+      "folder": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2309.06180",
+      "pinned_ref": "arXiv:2309.06180v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
+    },
+    {
       "folder": "EvalPlus（Mbpp 164・295の恒真式パス）",
       "title": "EvalPlus（Mbpp 164・295の恒真式パス）",
       "category": "benchmark",
@@ -294,6 +305,17 @@
       "pinned_ref": "arXiv:2306.15595v2",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Fast Transformer Decoding： One Write-Head is All You Need",
+      "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1911.02150",
+      "pinned_ref": "arXiv:1911.02150v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Flow Straight and Fast： Learning to Generate and Transfer Data with Rectified Flow",
@@ -725,6 +747,17 @@
         "https://github.com/xfactlab/orpo/issues/35"
       ],
       "repro_kind": "root-stdlib"
+    },
+    {
+      "folder": "On Layer Normalization in the Transformer Architecture",
+      "title": "On Layer Normalization in the Transformer Architecture",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2002.04745",
+      "pinned_ref": "arXiv:2002.04745v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "On the difficulty of training Recurrent Neural Networks",

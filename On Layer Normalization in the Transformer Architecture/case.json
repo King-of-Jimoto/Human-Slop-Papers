@@ -1,0 +1,32 @@
+{
+  "title": "On Layer Normalization in the Transformer Architecture",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2002.04745",
+  "pinned_ref": "arXiv:2002.04745v2",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 4.2: Post-LN reaches 1.69 validation loss at 500k updates, Pre-LN at 700k, 'which suggests there is a 40% speed-up rate'. As written Pre-LN needs 700/500=1.40x more updates, i.e. is slower, contradicting the preceding claim and Figure 5(a). The model names (or update counts) are transposed.",
+    "control": "Swapped reading (Pre-LN 500k, Post-LN 700k): 700/500=1.40 is a 40% higher update rate, equivalently 28.6% fewer updates; the paper's 40% figure is correct only under the rate reading and only after swapping.",
+    "data_integrity": "Arithmetic on the two update counts printed in the sentence; both readings computed."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 4.2 of arXiv:2002.04745v2: Post-LN at 500k updates and Pre-LN at 700k updates to the same loss suggests a 40% speed-up for Pre-LN.",
+    "corrected_statement": "Pre-LN reaches the loss at 500k updates and Post-LN at 700k (names transposed as printed); that is a 40% higher update rate, or 28.6% fewer updates. Formalization is out of scope because this is arithmetic on printed counts.",
+    "formal_z3": false
+  }
+}

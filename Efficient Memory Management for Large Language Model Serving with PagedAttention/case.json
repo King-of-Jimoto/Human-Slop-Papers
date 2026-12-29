@@ -1,0 +1,32 @@
+{
+  "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2309.06180",
+  "pinned_ref": "arXiv:2309.06180v1",
+  "status": "unreported",
+  "severity": "medium",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Eq. (4) denominator is sum_t exp(q_i^T K_t 1 / sqrt(d)): it exponentiates the sum of logits in each block instead of summing exponentials. One block B=2, scaled logits [0,0]: printed formula gives A=[1,1] (sum 2.0, not a distribution); correct softmax is [0.5,0.5]. Logits [0,ln2]: printed [0.5,1.0] (sum 1.5) vs correct [1/3,2/3].",
+    "control": "B=1: printed and correct formulas coincide. The paper's KV arithmetic also checks out (OPT-13B per-token KV 800 KiB), isolating the error to Eq. (4) as printed.",
+    "data_integrity": "Closed-form arithmetic on two logit vectors; sums checked exactly against 1."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Eq. (4) of arXiv:2309.06180v1 defines block attention with denominator sum_t exp(q_i^T K_t 1 / sqrt(d)).",
+    "corrected_statement": "The denominator is sum_t exp(q_i^T K_t / sqrt(d)) 1 (sum of exponentials), with the last partial block truncated at position i. Formalization is out of scope because this is closed-form arithmetic on the printed equation.",
+    "formal_z3": false
+  }
+}
