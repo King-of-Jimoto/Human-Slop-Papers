@@ -7,7 +7,7 @@
 
 [対象コード](https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py#L125-L126) · [一覧](../README.md)
 
-`openai/simple-evals`（commit `652c89d0`）の `simpleqa_eval.py` はプロンプト79行目で単語（`CORRECT`, `INCORRECT`, `NOT_ATTEMPTED`）、91行目で記号（`A`, `B`, `C`）を指示する矛盾を含む。さらに125行目の `re.search(r"(A|B|C)", grading_response)` は最初に見つかった1文字を取るため：
+`openai/simple-evals`（commit `652c89d0`）の `simpleqa_eval.py` はプロンプト79行目で単語（`CORRECT`, `INCORRECT`, `NOT_ATTEMPTED`）、91行目で記号（`A`, `B`, `C`）を指示する食い違いを含む。さらに125行目の `re.search(r"(A|B|C)", grading_response)` は最初に見つかった1文字を取るため：
 
 - `"CORRECT"` → `C` → `NOT_ATTEMPTED`
 - `"INCORRECT"` → `C` → `NOT_ATTEMPTED`

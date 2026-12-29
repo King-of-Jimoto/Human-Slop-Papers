@@ -2,7 +2,7 @@
   "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2101.03961",
-  "pinned_ref": "arXiv:2101.03961",
+  "pinned_ref": "arXiv:2101.03961v3",
   "status": "mathematical-property",
   "upstream_links": [
     "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"

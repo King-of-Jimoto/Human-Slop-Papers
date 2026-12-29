@@ -2,7 +2,7 @@
   "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2305.13245",
-  "pinned_ref": "arXiv:2305.13245",
+  "pinned_ref": "arXiv:2305.13245v3",
   "status": "mathematical-property",
   "upstream_links": [],
   "repro": {

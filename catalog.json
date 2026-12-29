@@ -81,7 +81,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2408.15664",
-      "pinned_ref": "arXiv:2408.15664",
+      "pinned_ref": "arXiv:2408.15664v1",
       "upstream_links": [
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],
@@ -197,7 +197,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2412.19437",
-      "pinned_ref": "arXiv:2412.19437",
+      "pinned_ref": "arXiv:2412.19437v2",
       "upstream_links": [],
       "repro_kind": "stdlib"
     },
@@ -344,7 +344,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2305.13245",
-      "pinned_ref": "arXiv:2305.13245",
+      "pinned_ref": "arXiv:2305.13245v3",
       "upstream_links": [],
       "repro_kind": "stdlib"
     },
@@ -556,7 +556,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2106.09685",
-      "pinned_ref": "arXiv:2106.09685",
+      "pinned_ref": "arXiv:2106.09685v2",
       "upstream_links": [
         "https://arxiv.org/abs/2407.05000"
       ],
@@ -787,7 +787,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2403.00409",
-      "pinned_ref": "arXiv:2403.00409; trl@2dee4ef57cb8cefc940612c856ad1700341c3e67",
+      "pinned_ref": "arXiv:2403.00409v2; trl@2dee4ef57cb8cefc940612c856ad1700341c3e67",
       "upstream_links": [
         "https://github.com/huggingface/trl/blob/2dee4ef57cb8cefc940612c856ad1700341c3e67/trl/trainer/dpo_trainer.py"
       ],
@@ -965,7 +965,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/1910.07467",
-      "pinned_ref": "arXiv:1910.07467",
+      "pinned_ref": "arXiv:1910.07467v1",
       "upstream_links": [
         "https://docs.pytorch.org/docs/stable/generated/torch.nn.RMSNorm.html"
       ],
@@ -1082,7 +1082,7 @@
       "category": "math",
       "status": "mathematical-property",
       "source_url": "https://arxiv.org/abs/2101.03961",
-      "pinned_ref": "arXiv:2101.03961",
+      "pinned_ref": "arXiv:2101.03961v3",
       "upstream_links": [
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],

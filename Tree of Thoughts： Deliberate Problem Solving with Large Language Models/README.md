@@ -9,7 +9,7 @@
 
 ToT 論文（`arXiv:2305.10601v2`）の Sec. 5.1 は分母を固定する: テスト 20 ゲーム、各 5×5 = 25 letters / 10 words（合計 500 letters・200 words・20 games）、「three levels of success: the portion of correct letters (25 per game), words (10 per game), and games」。
 
-1 桁で印刷された割合 p は、`p − 0.05 ≤ 100k/分母 ≤ p + 0.05` を満たす整数カウント k を要求する。3 セルが到達不可能:
+1 桁で印刷された割合 p は、`p − 0.05 ≤ 100k/分母 ≤ p + 0.05` を満たす整数カウント k を要求する。次の 3 セルはそのままでは一致する整数 k が見当たらない:
 
 | セル | 印刷値 | 厳密カウント | 窓 |
 |---|---|---|---|

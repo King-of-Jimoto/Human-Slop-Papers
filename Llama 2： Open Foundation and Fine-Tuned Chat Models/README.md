@@ -14,7 +14,7 @@
 - Llama 2 7B: 計算平均 `8.55`（GSM8K `14.6`, MATH `2.5`）に対し記載 **`14.60`**（差 `+6.05`）
 - Llama 2 13B: 計算平均 `16.30`（GSM8K `28.7`, MATH `3.9`）に対し記載 **`28.70`**（差 `+12.40`）
 
-同一表の `Code` 列（HumanEval・MBPP 平均）は全Llama 2行で一致する。本記録は観察可能な数値矛盾のみを記す。
+同一表の `Code` 列（HumanEval・MBPP 平均）は全Llama 2行で一致する。本記録は観察可能な数値の食い違い候補のみを記す。
 
 ![Verification plot](verification.svg)
 

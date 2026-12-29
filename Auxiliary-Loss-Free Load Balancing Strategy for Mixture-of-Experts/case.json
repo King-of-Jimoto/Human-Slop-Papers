@@ -2,7 +2,7 @@
   "title": "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2408.15664",
-  "pinned_ref": "arXiv:2408.15664",
+  "pinned_ref": "arXiv:2408.15664v1",
   "status": "mathematical-property",
   "upstream_links": [
     "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"

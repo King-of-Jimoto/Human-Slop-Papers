@@ -2,7 +2,7 @@
   "title": "LoRA: Low-Rank Adaptation of Large Language Models",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2106.09685",
-  "pinned_ref": "arXiv:2106.09685",
+  "pinned_ref": "arXiv:2106.09685v2",
   "status": "mathematical-property",
   "upstream_links": [
     "https://arxiv.org/abs/2407.05000"

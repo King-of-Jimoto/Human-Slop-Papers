@@ -9,7 +9,7 @@
 
 Transformers 5.24.1 の `models/deepseek_v4/modeling_deepseek_v4.py:849` は `block_bias` の適用を `isinstance(attention_mask, torch.Tensor)` でガードしている。パディングなしの通常SDPA経路では因果マスクが `is_causal=True`（`attention_mask=None`）に畳み込まれるため、末尾に連結された圧縮KVスロットが全クエリから遮蔽される。
 
-最小構成（CPU FP32）で `compressor = None` に置換すると、eager では出力差が CSA `1.423e-01` / HCA `1.113e-01` 出る一方、SDPA では **`0.000e+00`** と完全に一致する。
+最小構成（CPU FP32）で `compressor = None` に置換すると、eager では出力差が CSA `1.423e-01` / HCA `1.113e-01` 出る一方、SDPA では **`0.000e+00`** と差分ゼロで一致する挙動が観察された。
 
 さらに圧縮器はウィンドウ分割に `attention_mask` を反映せず、圧縮エントリのRoPE位置にも `position_ids` を使わない。padトークンIDのみ変更すると出力が CSA `1.812e-01` / HCA `1.143e-01` 変化し、相対位置表現で不変なはずの定数オフセット（`+100`）でも CSA `2.828e-01` / HCA `2.204e-01` 変化する。調査時点で該当issueは未確認。
 

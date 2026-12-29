@@ -17,4 +17,4 @@
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
 
-- **形式検証（Lean 4）:** [Lean 4](../formal/lean/Mistral7BTable2.lean)（NQ の `28.8 < 29.0` が「全指標で上回る」と矛盾することと、MMLU のみの対照を証明。残りの指標の比較は `repro.py` による）
+- **形式検証（Lean 4）:** [Lean 4](../formal/lean/Mistral7BTable2.lean)（NQ の `28.8 < 29.0` が「全指標で上回る」記述と食い違うことと、MMLU のみの対照を検査。残りの指標の比較は `repro.py` による）

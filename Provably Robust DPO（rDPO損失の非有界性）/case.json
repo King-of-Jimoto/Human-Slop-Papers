@@ -2,7 +2,7 @@
   "title": "Provably Robust DPO（rDPO損失の非有界性）",
   "category": "math",
   "source_url": "https://arxiv.org/abs/2403.00409",
-  "pinned_ref": "arXiv:2403.00409; trl@2dee4ef57cb8cefc940612c856ad1700341c3e67",
+  "pinned_ref": "arXiv:2403.00409v2; trl@2dee4ef57cb8cefc940612c856ad1700341c3e67",
   "status": "mathematical-property",
   "repro": {
     "kind": "stdlib",

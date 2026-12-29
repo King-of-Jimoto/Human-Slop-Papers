@@ -9,7 +9,7 @@
 
 Transformers 5.24.1 の `data/data_collator.py:1001` は `is_new_word = (~special_tokens_mask) & ((token_starts != prev_token_ends) | (prev_token_special == 1))` と、前後トークンのオフセット隙間のみで単語境界を検出する。
 
-- **ByteLevel BPE**: 先頭空白が次トークンに吸収されオフセットが隙間なく連続するため、6語（6トークン）の文が **`detected_words=1`** に崩壊する。30シードの試行で部分マスクは **0/30回**、「0トークン（損失ゼロ）」か「6トークン全 `[MASK]`」の二値のみが出現する。
+- **ByteLevel BPE**: 先頭空白が次トークンに吸収されオフセットが隙間なく連続するため、6語（6トークン）の文が **`detected_words=1`** と判定され得る。30シードの試行で部分マスクは **0/30回**、「0トークン（損失ゼロ）」か「6トークン全 `[MASK]`」の二値のみが出現した。
 - **対照（WordPiece）**: 空白でオフセット隙間が生じるため6語すべてを正しく検出し、部分マスクが正常に発生する。
 
 ![Verification plot](verification.svg)
