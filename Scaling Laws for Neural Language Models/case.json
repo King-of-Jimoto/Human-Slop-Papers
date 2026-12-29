@@ -1,0 +1,32 @@
+{
+  "title": "Scaling Laws for Neural Language Models",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2001.08361",
+  "pinned_ref": "arXiv:2001.08361v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Eq. (6.7) states D(Cmin) approx 4e10 tokens * (Cmin/PF-day)^0.26. Inserting the paper's own fit N=1.3e9*Cmin^0.73 (Eq. 6.1/Fig. 14) and unit 1 PF-day=8.64e19 FLOPs into D=2*Cmin/(6*N) gives 2.22e10 * Cmin^0.27. Eq. (6.7) is about 1.8x too large at C=1 PF-day (4.00e10 vs 2.22e10) and 1.65x at C=1e4 (4.39e11 vs 2.66e11), with exponent 0.26 instead of 1-0.73=0.27.",
+    "control": "Appendix Table 6 gives Dopt pD=0.27 and De=2e10 tokens, matching the corrected derivation, not Eq. (6.7); Eq. (6.8) intersection losses also agree with the corrected D (L(D)=1.66 vs L(C)=1.68 at C=1e4) but not with Eq. (6.7) D (L(D)=1.58).",
+    "data_integrity": "Closed-form arithmetic from constants printed in the paper itself; two independent in-paper controls (Table 6, Eq. 6.8) agree with the corrected value."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Eq. (6.7) of arXiv:2001.08361v1: D(Cmin) approx 4x10^10 tokens * (Cmin/PF-day)^0.26.",
+    "corrected_statement": "From the paper's own N(Cmin)=1.3e9*Cmin^0.73 fit and 1 PF-day=8.64e19 FLOPs, D(Cmin)=2*Cmin/(6*N) approx 2.2x10^10 tokens * (Cmin/PF-day)^0.27, consistent with Appendix Table 6. Formalization is out of scope because this is closed-form arithmetic on printed constants.",
+    "formal_z3": false
+  }
+}

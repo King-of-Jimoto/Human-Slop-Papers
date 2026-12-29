@@ -1,0 +1,32 @@
+{
+  "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1901.02860",
+  "pinned_ref": "arXiv:1901.02860v3",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Abstract/Section 1 claim RECL 80% longer than RNNs and 450% longer than vanilla Transformers. Table 8 at r=0.1 gives XL-151M=900, QRNN=500, Transformer=128: 900/500-1=80.0% but 900/128-1=603.1%, not 450%. No single (model, r) row yields both: r=0.1 -> (80.0, 603.1), r=0.5 -> (100.0, 525.0), r=1.0 -> (133.3, 446.9). The 450% figure matches RECL 700, a different setting than the one giving 80%.",
+    "control": "The 80% half is exact at r=0.1 (900 vs 500), and 446.9% at r=1.0 rounds to the claimed 450%; each number is reproducible, just not at the same setting.",
+    "data_integrity": "Integer arithmetic on the three RECL values printed in Table 8; all rows checked, no external data."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Transformer-XL learns dependency 80% longer than RNNs and 450% longer than vanilla Transformers (single RECL setting, arXiv:1901.02860v3 abstract and Section 4.3).",
+    "corrected_statement": "At r=0.1 (RECL 900 vs QRNN 500 vs Transformer 128) the figures are 80% longer than QRNN and about 603% longer than vanilla Transformer; 450% corresponds to RECL 700 at a different setting. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

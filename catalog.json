@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 119,
+  "count": 122,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -794,6 +794,17 @@
       "repro_kind": "stdlib"
     },
     {
+      "folder": "Proximal Policy Optimization Algorithms",
+      "title": "Proximal Policy Optimization Algorithms",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1707.06347",
+      "pinned_ref": "arXiv:1707.06347v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
+    },
+    {
       "folder": "PyTorch CPU Fused Adam・AdamW（非連続テンソル）",
       "title": "PyTorch CPU Fused Adam・AdamW（非連続テンソル）",
       "category": "implementation",
@@ -982,6 +993,17 @@
       "repro_kind": "torch-cpu"
     },
     {
+      "folder": "Scaling Laws for Neural Language Models",
+      "title": "Scaling Laws for Neural Language Models",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2001.08361",
+      "pinned_ref": "arXiv:2001.08361v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）",
       "title": "SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）",
       "category": "numerics",
@@ -1131,6 +1153,17 @@
       "pinned_ref": "arXiv:2203.15556v1; Table 3, Table A3 (Appendix D.3)",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Transformer-XL： Attentive Language Models Beyond a Fixed-Length Context",
+      "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1901.02860",
+      "pinned_ref": "arXiv:1901.02860v3",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Transformers Assisted Decoding（mm_token_type_ids未拡張）",

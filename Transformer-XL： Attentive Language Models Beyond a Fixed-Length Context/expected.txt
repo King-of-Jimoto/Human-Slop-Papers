@@ -1,0 +1,3 @@
+r=0.1 vs_qrnn=80.0 vs_transformer=603.1
+r=0.5 vs_qrnn=100.0 vs_transformer=525.0
+r=1.0 vs_qrnn=133.3 vs_transformer=446.9

@@ -1,0 +1,32 @@
+{
+  "title": "Proximal Policy Optimization Algorithms",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1707.06347",
+  "pinned_ref": "arXiv:1707.06347v2",
+  "status": "unreported",
+  "severity": "medium",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Eq. (10)/(11) print gamma^(T-t+1) r_{T-1} (and (gamma*lambda)^(T-t+1) delta_{T-1}). With T=2, t=0, gamma=0.5, V=0, r=(0,8), the correct advantage is 0+0.5*8=4.0, while the printed last term gives 0.5^3*8=1.0. The bootstrap term gamma^(T-t) V(s_T) is one step later than r_{T-1} yet carries a smaller exponent than the printed r_{T-1} term, which is internally inconsistent.",
+    "control": "Telescoping Eq. (11) at lambda=1 with delta_t from Eq. (12) gives sum_{l=0}^{T-t-1} gamma^l delta_{t+l}, i.e. exponent T-t-1 on the last term; at t=T-1 the corrected formula gives A_{T-1}=r_{T-1}-V(s_{T-1})+gamma*V(s_T) as expected.",
+    "data_integrity": "Exact rational arithmetic (fractions) on a two-step trajectory; no external data, no rounding."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:1707.06347v2 Eqs. (10) and (11), the last terms are gamma^(T-t+1) r_{T-1} and (gamma*lambda)^(T-t+1) delta_{T-1}.",
+    "corrected_statement": "The last-term exponents are T-t-1: A_t = sum_{l=0}^{T-t-1} (gamma*lambda)^l delta_{t+l}, so r_{T-1} carries gamma^(T-t-1) in Eq. (10). Formalization is out of scope because this is an index-arithmetic typo checkable by exact rational arithmetic.",
+    "formal_z3": false
+  }
+}
