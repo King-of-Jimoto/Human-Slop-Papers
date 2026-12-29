@@ -82,6 +82,10 @@ A full pull request is not required.
 
 Non-PaperCVE bilingual Issues (`[Finding]`, `[Replication]`, `[Update]`) and standard case-folder PRs continue to run through `auto-review.yml`; PaperCVE `[audit]` Issues, `/verify`/`/review` comments, and `findings/<N>.json` archive PRs are handled by `papercve-intake.yml`. Use `scripts/papercve_bridge.py` to convert between `case.json` manifests and PaperCVE records or audit pinned upstream sources (`mekiki` / GitHub / PyPI / Hugging Face / arXiv).
 
+### Protected Branches & Required Checks
+
+`main` is protected by a repository ruleset requiring pull requests, maintainer review, and passing CI checks (`Verify`, `Formal Verify`, `PaperCVE Evidence Rules`, `Automated PR Review`, and `papercve/archive-check`). The `records` evidence-mirror branch blocks deletion and force pushes.
+
 Reports that an entry is wrong are as useful as new findings. Security vulnerabilities follow [SECURITY.md](SECURITY.md) instead.
 
 ## 日本語クイックスタート
