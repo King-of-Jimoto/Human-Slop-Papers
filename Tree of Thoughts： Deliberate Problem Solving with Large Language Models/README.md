@@ -3,7 +3,7 @@
 > [!WARNING]
 > **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
 
-**Table `table:results_crosswords` の18セルのうち3セル（IO letter 38.7%、CoT word 15.6%、CoT game 1%）は、論文自身の分母（500 letters / 200 words / 20 games）の下で整数の成功数として到達不可能（GRIM不可能）。**
+**Table `table:results_crosswords` の18セルのうち3セル（IO letter 38.7%、CoT word 15.6%、CoT game 1%）は、論文自身の分母（500 letters / 200 words / 20 games）の下で整数の成功数として到達しない可能性がある（GRIM 検査候補）。**
 
 [原論文](https://arxiv.org/abs/2305.10601) · [一覧](../README.md)
 

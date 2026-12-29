@@ -4,7 +4,7 @@
 
 PaperCVE の審査を通過した `[audit]` Issue の原文・追試履歴・審査判断を `<Issue番号>.json` として保存します。採用は証拠の記録であり、未修正や異議ありの案件もそのまま残ります。
 
-保存済みの記録は、各ケースフォルダの `case.json` の任意フィールド `papercve` から紐づけでき、`python3 scripts/papercve_bridge.py import-draft --finding findings/<Issue番号>.json` でケース下書きを生成できます。
+保存済みの記録は、各ケースフォルダの `case.json` の任意フィールド `papercve` から紐づけでき、`python3 scripts/papercve_bridge.py import-draft --finding findings/<Issue番号>.json` でケース下書きを生成できます。なお、メンテナ審査済みの `findings/<Issue番号>.json` とは異なり、リポジトリ直下の各ケースフォルダは AI が作成した人手未確認の確認候補ですので、原典と再現コードをご自身で確認してください。
 
 ## メンテナ初期セットアップ（初回のみ）
 
@@ -16,6 +16,6 @@ PaperCVE の審査を通過した `[audit]` Issue の原文・追試履歴・審
    git switch main
    ```
 2. **Bot 所有のインデックス Issue を作成:** GitHub Actions の `PaperCVE Evidence Intake` を `workflow_dispatch`（`init_index=true`）で実行します（`github-actions[bot]` 作成の Issue のみ有効、人間作成の Issue は fail-closed で拒否されます）。必要に応じてリポジトリ変数 `PAPERCVE_INDEX_ISSUE` に Issue 番号を固定してください。
-3. **ブランチ保護設定:** `scripts/validate.py` と `papercve_bridge.py check-archives` はオフライン構造・整合性を検査します。GitHub 上のライブ受付記録・blob SHA 照合の権威チェックとして `PaperCVE Evidence Intake` の `pull-request` ジョブをブランチ保護で必須にしてください。
+3. **デフォルトブランチ（`main`）のブランチ保護設定:** `scripts/validate.py` と `papercve_bridge.py check-archives` はオフライン構造・整合性を検査します。GitHub 上のライブ受付記録・blob SHA 照合の権威チェックとして、`.github/workflows/papercve-intake.yml`（同ファイル限定のリポジトリ Actions ポリシーで `pull_request_target` を許可）がデフォルトブランチ向け PR の head SHA に報告する `papercve/archive-check` ステータスを、デフォルトブランチの保護ルールでのみ必須にしてください（他ブランチ向け PR には送信されないため）。
 
 [貢献ガイド](../CONTRIBUTING.md) · [PaperCVE スキル](../.agents/skills/papercve/SKILL.md) · [記録フォーマット](../.agents/skills/papercve/references/records.md)

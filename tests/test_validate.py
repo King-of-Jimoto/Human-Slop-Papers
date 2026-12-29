@@ -420,7 +420,13 @@ class ValidateTests(unittest.TestCase):
                     encoding="utf-8",
                 )
             validate.write_catalog_files(root, validate.iter_case_dirs(root))
+            catalog_data = json.loads((root / "catalog.json").read_text(encoding="utf-8"))
+            self.assertEqual(catalog_data["authorship"], "ai-generated")
+            self.assertIs(catalog_data["human_reviewed"], False)
+            self.assertIn("without human review", catalog_data["disclaimer"])
             llms = (root / "llms.txt").read_text(encoding="utf-8")
+            self.assertIn("Not human-reviewed", llms)
+            self.assertIn("candidate leads", llms)
             self.assertIn("(Case%20log%280%29%20test/README.md)", llms)
             report = validate.run_validation(root, check_catalog=True)
             self.assertEqual(report.errors, [])

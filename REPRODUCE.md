@@ -1,5 +1,8 @@
 # 検算手順 / Verification Guide
 
+> [!WARNING]
+> **AI 生成・人手未確認（断定ではありません）:** このリポジトリの各ケースと再現スクリプトは AI が作成した確認候補です。必ずご自身でコマンドを実行し、対象バージョンと原典を確認してください。
+
 ## 自動検証ハーネス / Automated Harness
 
 Python 3.10以降の標準ライブラリのみで、構造・相対リンク・構文・JSON/CSV・衛生検査（巨大バイナリやローカルパス混入の検出）・標準ライブラリ検算および `case.json` マニフェストを一括検証できる。
@@ -60,11 +63,11 @@ Transformersを使う実行記録は5.24.1、Trainerの比較はAccelerate 1.16.
 
 結果には保存済みの探索的ログも含む。入力を意図的に選んだ機能検査なので、行数やシード数から母集団での発生率は推定できない。
 
-## 追加検証フォルダ（Transformers 5.24.1・PyTorch 2.15.0・論文フォレンジック）
+## 個別検証フォルダ（Transformers 5.24.1・PyTorch 2.15.0・論文フォレンジック）
 
-追加した59フォルダ（合計83件）にはそれぞれ `repro.py`（複数ある場合は `repro_*.py`）と、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1、Python 3.14）で再実行した保存出力（`output.txt` または `*.txt`）を同梱している。
+各検証フォルダには `repro.py`（複数ある場合は `repro_*.py`）等の再現スクリプトと、記録環境（CPU、`CUDA_VISIBLE_DEVICES=""`、PyTorch 2.15.0+cu132、Transformers 5.24.1 等）で再実行した保存出力（`output.txt` / `expected.txt` / `*.jsonl` 等）を同梱している。最新の総件数・再現種別内訳は [README.md](README.md) の自動集計表および [catalog.json](catalog.json) を参照のこと。
 
-- 標準ライブラリのみで即再現できる例（14件、`repro.kind = "stdlib"`）: Top-H Decoding、Provably Robust DPO、bitsandbytes Triton 8-bit、EvalPlus、SimpleQA、BIG-Bench Hard、Llama 2、WizardLM、Gemma 2、Mistral 7B、Liger-Kernel FusedLinearCrossEntropy、verl（rollout_rs K1）、BitNet GPU（wqkv）、Diffusers FlowMatchEuler。
-- CPU 版 PyTorch のみで再現できる例（12件、`repro.kind = "torch-cpu"`、`--run-torch` で CI 実行対象）: PyTorch RMSNorm、PyTorch CPU Fused Adam・AdamW、PyTorch MultiheadAttention、Muon（2件）、BitNet（weight_scale 逆量子化）、PEFT DoRA、PEFT OFT・PSoft、Liger-Kernel LUSPO、Liger-Kernel VESPO、Min-SNR Diffusion、SAELens JumpReLU。
-- 外部パッケージ（Transformers 5.24.1 または NumPy）を要する例（22件、`repro.kind = "external-data"`）: LiveCodeBench および Transformers 5.24.1 系21件。各フォルダを作業ディレクトリとして `CUDA_VISIBLE_DEVICES="" python3 repro.py` で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
-- 外部リポジトリ本体を同梱しないロジック最小反例（bitsandbytes、EvalPlus、SimpleQA、LiveCodeBench、BIG-Bench Hard、verl、PEFT、Liger-Kernel、BitNet GPU、Diffusers、Min-SNR Diffusion、SAELens 等）では、個別の README と `case.json` に元の固定コミット SHA と該当行を明記している。
+- 標準ライブラリのみで即再現できる例（`repro.kind = "stdlib"` / `"root-stdlib"`）: `python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme` で一括実行される。
+- CPU 版 PyTorch のみで再現できる例（`repro.kind = "torch-cpu"`）: `python3 scripts/validate.py --run-torch --strict-torch-diff` で一括実行される。
+- 外部パッケージ（Transformers 5.24.1 や SciPy・NumPy 等）を要する例（`repro.kind = "external-data"`）: 各フォルダを作業ディレクトリとして、個別 README の手順に従い `CUDA_VISIBLE_DEVICES="" python3 repro.py` 等で実行する。外部リポジトリ本体・モデル重み・評価問題文は同梱しない。
+- 外部リポジトリ本体を同梱しないロジック最小確認例では、個別の README と `case.json` に元の固定コミット SHA・パッケージ版・該当行を明記している。

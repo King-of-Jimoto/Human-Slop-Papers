@@ -3,7 +3,7 @@
 > [!WARNING]
 > **AI 生成・人手未確認（断定ではありません）:** このページの記述・解釈・再現コードは AI が作成した確認候補です。前提の見落としや誤読の可能性があるため、必ず原典と再現スクリプトをご自身で確認してください。
 
-**Theorem 4.1／系（有界勾配下での平均リグレット消失）と Lemma 10.4（Kingma-Ba 上界）はともに反例により偽である。**
+**Theorem 4.1／系（有界勾配下での平均リグレット消失）と Lemma 10.4（Kingma-Ba 上界）について、有界勾配下で反例が生じ得る（既知の議論）。**
 
 [原論文](https://arxiv.org/abs/1412.6980) · [Reddi et al. (ICLR 2018)](https://arxiv.org/abs/1904.09237) · [Bock et al. (2018)](https://arxiv.org/abs/1804.10587) · [Akrout & Tweed (2021)](https://arxiv.org/abs/2111.08162) · [一覧](../README.md)
 

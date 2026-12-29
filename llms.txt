@@ -1,6 +1,6 @@
 # Human-Slop-Papers
 
-> Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses.
+> Exploratory AI-generated verification leads and minimal reproducers for AI papers, reference implementations, numerical kernels, and evaluation harnesses. Not human-reviewed and not definitive claims — verify against pinned primary sources and reproducers before citing.
 
 ## Core Entry Points
 - [README (English)](README.en.md): English index and quick verification commands
@@ -17,6 +17,7 @@
 - [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records
 
 ## Cases (119)
+> Notice: All entries below were generated and classified by AI without human review; treat them as conditional candidate leads, not confirmed defects.
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.06364
 - [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/README.md) [math | known-limitation | stdlib] — https://arxiv.org/abs/1412.6980

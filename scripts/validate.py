@@ -729,6 +729,12 @@ def build_catalog(root: Path, case_dirs: list[Path]) -> dict:
         entries.append(entry)
     return {
         "schema_version": 1,
+        "authorship": "ai-generated",
+        "human_reviewed": False,
+        "disclaimer": (
+            "Exploratory AI-generated candidate findings without human review. "
+            "Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers."
+        ),
         "count": len(entries),
         "cases": entries,
     }
@@ -739,7 +745,7 @@ def render_llms_txt(catalog: dict) -> str:
     lines = [
         "# Human-Slop-Papers",
         "",
-        "> Minimal reproducible counterexamples for AI papers, reference implementations, numerical kernels, and evaluation harnesses.",
+        "> Exploratory AI-generated verification leads and minimal reproducers for AI papers, reference implementations, numerical kernels, and evaluation harnesses. Not human-reviewed and not definitive claims — verify against pinned primary sources and reproducers before citing.",
         "",
         "## Core Entry Points",
         "- [README (English)](README.en.md): English index and quick verification commands",
@@ -756,6 +762,7 @@ def render_llms_txt(catalog: dict) -> str:
         "- [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records",
         "",
         f"## Cases ({catalog['count']})",
+        "> Notice: All entries below were generated and classified by AI without human review; treat them as conditional candidate leads, not confirmed defects.",
     ]
     for entry in catalog["cases"]:
         encoded = quote(entry["folder"], safe="")

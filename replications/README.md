@@ -1,5 +1,8 @@
 # Independent Replications / 追試ログ
 
+> [!WARNING]
+> **AI 生成ケースの独立追試を歓迎します:** このリポジトリの元ケースは AI が作成した確認候補（人手未確認）です。再現した報告だけでなく、再現しなかった報告・前提違いの指摘・最新版での修正確認も同様に重要です。
+
 [Index (JA)](../README.md) · [Index (EN)](../README.en.md) · [Schema](../schema/replication.schema.json) · [CLI Helper](../scripts/log_replication.py)
 
 既存ケースを別の環境・OS・ハードウェア・ライブラリ版で追試（再現した／しなかった／最新版で修正済みを確認）した記録を置くディレクトリです。1追試＝1 JSON ファイル（`YYYY-MM-DD-<handle>-<slug>.json`）です。同名の記録がある場合、末尾に `-2`、`-3` を付けて保存します。

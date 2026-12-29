@@ -1,5 +1,8 @@
 {
   "schema_version": 1,
+  "authorship": "ai-generated",
+  "human_reviewed": false,
+  "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
   "count": 119,
   "cases": [
     {
