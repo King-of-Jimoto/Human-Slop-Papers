@@ -11,8 +11,9 @@
       "repro.py"
     ],
     "expected_file": "output.txt",
-    "deterministic": true,
-    "timeout_sec": 60
+    "deterministic": false,
+    "timeout_sec": 60,
+    "notes": "Float32 exp/log rounding shifts the last printed digits by ~1 ULP across PyTorch CPU builds; repro.py asserts phi_ref > 0.9, phi_bug < 1e-10, loss_bug < 1e-8, and loss_ref > 0.05."
   },
   "evidence": {
     "visual": "verification.svg",
