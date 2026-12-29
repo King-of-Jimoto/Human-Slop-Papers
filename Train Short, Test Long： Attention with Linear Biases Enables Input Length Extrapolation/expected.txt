@@ -1,0 +1,4 @@
+text L=1024 sinusoidal 28.5k; Table 1 L=1024=26.0k L=512=28.5k
+L=512 train_diff=-0.70% eval_diff=+4.51%
+L=1024 train_diff=-0.77% eval_diff=-1.80%
+L=3072 train_diff=+1.31% eval_diff=-0.47%
