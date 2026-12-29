@@ -17,6 +17,7 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 import audit_claims  # noqa: E402
 import check_formal_axioms as formal  # noqa: E402
+import format_docs  # noqa: E402
 import log_replication  # noqa: E402
 import new_case  # noqa: E402
 import update_readme  # noqa: E402
@@ -811,7 +812,7 @@ class WorkflowTests(unittest.TestCase):
             script = f"success={success}\n" + fake_commands + step
             proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], capture_output=True, text=True)
             self.assertEqual(proc.returncode, expected, proc.stderr)
-            for command in ("fetch", "checkout", "scripts/validate.py", "scripts/update_readme.py", "push"):
+            for command in ("fetch", "checkout", "scripts/format_docs.py", "scripts/validate.py", "scripts/update_readme.py", "push"):
                 self.assertEqual(proc.stdout.splitlines().count(command), attempts)
 
     @unittest.skipUnless(shutil.which("bash"), "workflow shell requires bash")
@@ -870,6 +871,230 @@ class WorkflowTests(unittest.TestCase):
                 self.assertIn(f"repos/King-of-Jimoto/Human-Slop-Papers/statuses/{head_sha}", proc.stderr)
                 self.assertIn(expected_state, proc.stderr)
                 self.assertIn("context=papercve/archive-check", proc.stderr)
+
+
+class ReadabilityAndDropdownTests(unittest.TestCase):
+    def _make_case(self, root: Path, folder: str, status: str, category: str = "math", severity: str = "high") -> Path:
+        base = root / "Sample Case"
+        dst = root / folder
+        shutil.copytree(base, dst)
+        manifest_path = dst / "case.json"
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+        data["title"] = folder
+        data["category"] = category
+        data["status"] = status
+        data["severity"] = severity
+        data["upstream_links"] = ["https://github.com/org/repo/issues/42"] if status == "upstream-reported" else []
+        data["verdict"]["formal_status"] = "empirical-only"
+        data["verdict"].pop("formal_lean", None)
+        manifest_path.write_text(json.dumps(data), encoding="utf-8")
+        return dst
+
+    def test_known_statuses_grouped_into_dropdowns_in_readme_and_catalog(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            self._make_case(root, "Known Reported Case", "upstream-reported", category="math", severity="critical")
+            self._make_case(root, "Known Fixed Case", "upstream-fixed", category="math", severity="medium")
+            self._make_case(root, "Known Impl Only", "known-limitation", category="implementation", severity="high")
+            (root / "replications").mkdir(exist_ok=True)
+            (root / "replications" / "README.md").write_text(
+                "# Replications\n\n<!-- AUTO-REPLICATIONS:START -->\n<!-- AUTO-REPLICATIONS:END -->\n",
+                encoding="utf-8",
+            )
+            for name in ("README.md", "README.en.md"):
+                (root / name).write_text(
+                    "# Index\n\n<!-- AUTO-STATS:START -->\n<!-- AUTO-STATS:END -->\n"
+                    "<!-- AUTO-CATALOG:START -->\n<!-- AUTO-CATALOG:END -->\n"
+                    "<!-- AUTO-SECTIONS:START -->\n<!-- AUTO-SECTIONS:END -->\n",
+                    encoding="utf-8",
+                )
+
+            self.assertEqual(update_readme.sync_readmes(root, check_only=False), [])
+            ja = (root / "README.md").read_text(encoding="utf-8")
+            en = (root / "README.en.md").read_text(encoding="utf-8")
+
+            # Catalog splits into primary and known dropdowns.
+            self.assertIn("未確認候補・数理的性質の一覧表（1 件", ja)
+            self.assertIn("既知・既報・後版で修正済の一覧表（3 件：既報 1 / 既知の制約 1 / 後版で修正済 1）", ja)
+            self.assertIn("Table of unconfirmed leads & mathematical properties (1 entries", en)
+            self.assertIn("Table of known, upstream-reported, or fixed entries (3:", en)
+
+            # Section splits primary inline and known into <details>.
+            sec_ja = ja.split(update_readme.SECTIONS_START, 1)[1]
+            self.assertIn("<summary>既知・既報・修正済（2 件：既報 1 / 後版で修正済 1）</summary>", sec_ja)
+            self.assertLess(sec_ja.index("Sample Case"), sec_ja.index("Known Reported Case"))
+            # Subsection with only known items shows fallback note + dropdown.
+            self.assertIn("未確認候補はありません", sec_ja)
+            self.assertIn("Known Impl Only", sec_ja)
+
+            # All 4 cases remain indexed cleanly.
+            report = validate.run_validation(root)
+            self.assertEqual(report.errors, [])
+
+    def test_format_docs_migrates_legacy_folds_verdict_splits_paragraphs_and_is_idempotent(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            known_case = self._make_case(root, "Legacy Known Case", "upstream-reported", category="implementation", severity="critical")
+            long_para = (
+                "これは最初の非常に長い説明文であり、コードや前提条件の詳細を十分に述べて文字数を確保します（括弧内の句点。は分割しない）。"
+                "二つ目の説明文でも同様に条件を補足し、実験設定の前提を明確にします。"
+                "三つ目の文では対照条件の結果を比較し、差分がどのように現れるかを示します。"
+                "四つ目の文では適用範囲と限界について簡潔に整理して締めくくります。"
+            )
+            (known_case / "README.md").write_text(
+                "# Legacy Known Case\n\n"
+                "> [!WARNING]\n> **AI 生成・人手未確認**\n\n"
+                "**要約文。**\n\n"
+                "[出典](https://arxiv.org/abs/0000.00000) · [一覧](../README.md)\n\n"
+                f"{long_para}\n\n"
+                "## 検証資料\n\n[reproduce.py](reproduce.py)\n\n"
+                "## 検証画像・データ整合性\n\n"
+                "![Verification plot](verification.svg)\n\n"
+                "- **数値検証:** Raw English numeric check.\n"
+                "- **対照条件:** Raw English control.\n"
+                "- **データ整合性:** Raw English integrity.\n"
+                "- **再生成:** `python3 scripts/generate_visuals.py`\n"
+                "追加証跡: [expected.txt](expected.txt)\n\n"
+                "## 形式検証・判定（Verdict）\n\n"
+                "- **判定:** `impl-mismatch-proven`\n"
+                "- **誤り／不一致の命題:** Raw English false statement.\n"
+                "- **修正版の正の定理:** Raw English corrected statement.\n",
+                encoding="utf-8",
+            )
+
+            verdict_case = self._make_case(root, "Verdict Fold Case", "unreported", category="math", severity="high")
+            (verdict_case / "README.md").write_text(
+                "# Verdict Fold Case\n\n"
+                "> [!WARNING]\n> **AI 生成・人手未確認**\n\n"
+                "**要約文。**\n\n"
+                "[出典](https://arxiv.org/abs/0000.00000) · [一覧](../README.md)\n\n"
+                "本文の説明。\n\n"
+                "![verification](verification.svg)\n\n"
+                "## 判定（Verdict）\n\n"
+                "- **判定:** `counterexample-proven`\n"
+                "- **誤りの命題:** テスト命題。\n\n"
+                "## 再現と検証資料\n\n[reproduce.py](reproduce.py)\n",
+                encoding="utf-8",
+            )
+
+            changed1 = format_docs.format_all_cases(root, check_only=False)
+            self.assertEqual(len(changed1), 3)
+            # Second run must be completely idempotent.
+            self.assertEqual(format_docs.format_all_cases(root, check_only=True), [])
+
+            known_txt = (known_case / "README.md").read_text(encoding="utf-8")
+            self.assertIn(update_readme.CASE_META_START, known_txt)
+            self.assertIn(update_readme.CASE_DETAILS_START, known_txt)
+            self.assertIn("> [!NOTE]", known_txt)
+            self.assertIn("[repo Issue #42](https://github.com/org/repo/issues/42)", known_txt)
+            self.assertIn("![Verification plot](verification.svg)", known_txt)
+            self.assertIn("追加証跡: [expected.txt](expected.txt)", known_txt)
+            self.assertNotIn("## 検証画像・データ整合性", known_txt)
+            self.assertNotIn("## 形式検証・判定（Verdict）", known_txt)
+            # Long paragraph was split into two paragraphs, keeping parenthesized '。' intact.
+            self.assertIn("（括弧内の句点。は分割しない）。二つ目の説明文", known_txt)
+            self.assertIn("明確にします。\n\n三つ目の文では", known_txt)
+
+            verdict_txt = (verdict_case / "README.md").read_text(encoding="utf-8")
+            self.assertIn("<summary>判定の要約（Verdict・日本語）</summary>", verdict_txt)
+            self.assertNotIn("## 判定（Verdict）", verdict_txt)
+            self.assertNotIn("> [!NOTE]", verdict_txt)
+
+            # Half-broken case marker must fail closed in update_readme.
+            broken = known_txt.replace(update_readme.CASE_META_END, "BROKEN")
+            (known_case / "README.md").write_text(broken, encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "AUTO-CASE-META"):
+                update_readme.render_case_readme(
+                    known_case / "README.md",
+                    json.loads((known_case / "case.json").read_text(encoding="utf-8")),
+                    {},
+                )
+
+    def test_format_docs_preserves_lists_fences_hard_breaks_and_bold_spans(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_minimal_repo(root)
+            case = self._make_case(root, "Markdown Edge Case", "upstream-reported", category="math", severity="medium")
+            # Clear upstream_links to verify softer wording when no links are attached.
+            manifest_path = case / "case.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["upstream_links"] = []
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            list_cont = (
+                "   これは番号付きリスト項目内の非常に長い継続行であり、インデントを維持したまま分割されてはいけません。"
+                "二つ目の文も同じリスト項目に属しており、空行が入ると後続の項目がリストから外れてしまいます。"
+                "三つ目の文も含めて160文字を超える長さですが、インデント行なのでそのまま残す必要があります。"
+            )
+            bold_para = (
+                "**これは太字スパンの内部にある非常に長い説明文であり、途中で分割すると星印が壊れます。"
+                "二つ目の文も太字スパンの内部に含まれており、句点があっても分割してはいけません。"
+                "三つ目の文まで全体が一つの太字スパンとして閉じられるため、そのまま維持する必要があります。**"
+            )
+            (case / "README.md").write_text(
+                "# Markdown Edge Case\n\n"
+                "> [!WARNING]\n> **AI 生成・人手未確認**\n\n"
+                "**要約文。**\n\n"
+                "[出典](https://arxiv.org/abs/0000.00000) · [一覧](../README.md)\n\n"
+                "1. **項目1:**\n"
+                f"{list_cont}\n"
+                "2. **項目2:**\n"
+                "   そのままリストとして維持される。\n\n"
+                f"{bold_para}\n\n"
+                "末尾に2スペース改行あり  \n"
+                "次の行。\n\n"
+                "~~~\n"
+                f"{list_cont.lstrip()}\n\n\n"
+                "keep trailing spaces   \n"
+                "~~~\n\n"
+                "![Verification plot](verification.svg)\n\n"
+                "## 判定（Verdict）\n\n"
+                "```markdown\n"
+                "## Not A Section Heading\n"
+                "```\n\n"
+                "- **判定:** `counterexample-proven`\n\n"
+                "## 再現と検証資料\n\n[reproduce.py](reproduce.py)\n",
+                encoding="utf-8",
+            )
+
+            format_docs.format_all_cases(root, check_only=False)
+            self.assertEqual(format_docs.format_all_cases(root, check_only=True), [])
+            rendered = (case / "README.md").read_text(encoding="utf-8")
+
+            # List continuation remains intact and indented.
+            self.assertIn(f"1. **項目1:**\n{list_cont}\n2. **項目2:**", rendered)
+            # Bold span is never split.
+            self.assertIn(bold_para, rendered)
+            # Hard line break preserved.
+            self.assertIn("末尾に2スペース改行あり  \n次の行。", rendered)
+            # Tilde fence preserves internal prose, triple newlines, and trailing spaces.
+            self.assertIn(f"~~~\n{list_cont.lstrip()}\n\n\nkeep trailing spaces   \n~~~", rendered)
+            # Verdict fold respects fenced '## ' heading and closes before '## 再現と検証資料'.
+            self.assertIn("```markdown\n## Not A Section Heading\n```\n\n- **判定:** `counterexample-proven`\n\n</details>", rendered)
+            # Soft wording when upstream-reported has no upstream_links.
+            self.assertIn("既報または関連議論がある項目として分類されています。", rendered)
+            self.assertNotIn("関連リンク:", rendered)
+
+            # Missing README must fail closed instead of silently skipping.
+            (case / "README.md").unlink()
+            with self.assertRaises(FileNotFoundError):
+                format_docs.format_all_cases(root, check_only=True)
+
+    def test_escape_markdown_inline_protects_formulas_html_and_markers(self) -> None:
+        raw = "Formula 2*pi*10000^k, __init__, <unk>, <pad>, </details>, and `keep *code* <tag>` intact."
+        escaped = update_readme.escape_markdown_inline(raw)
+        self.assertIn(r"2\*pi\*10000^k", escaped)
+        self.assertIn(r"\_\_init\_\_", escaped)
+        self.assertIn("&lt;unk&gt;", escaped)
+        self.assertIn("&lt;pad&gt;", escaped)
+        self.assertIn("&lt;/details&gt;", escaped)
+        self.assertIn("`keep *code* <tag>`", escaped)
+
+        for bad in ("text <!-- AUTO-CASE-DETAILS:END -->", "inject AUTO-CASE-META:START here"):
+            with self.assertRaisesRegex(ValueError, "AUTO-"):
+                update_readme.escape_markdown_inline(bad)
 
 
 if __name__ == "__main__":

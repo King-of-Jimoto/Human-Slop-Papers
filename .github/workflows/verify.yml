@@ -32,6 +32,7 @@ jobs:
 
       - name: Validate repository, visuals, claims, README sync, and stdlib reproducers
         run: |
+          python scripts/format_docs.py --check
           python scripts/validate.py \
             --check-catalog \
             --check-visuals \

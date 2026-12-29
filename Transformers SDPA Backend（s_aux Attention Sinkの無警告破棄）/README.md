@@ -7,6 +7,12 @@
 
 [参照実装](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py) · [一覧](../README.md)
 
+<!-- AUTO-CASE-META:START -->
+| 区分 | AI 仮影響度 | 状況 | 再現環境 | 形式検証 | 対象版・参照元 |
+|---|---|---|---|---|---|
+| 実装 (`implementation`) | `High` | 未確認（未報告候補） | `external-data` | スクリプト中心 | `transformers==5.24.1` |
+<!-- AUTO-CASE-META:END -->
+
 Transformers 5.24.1 の `integrations/sdpa_attention.py` は `s_aux` を受け取らず `**kwargs` として破棄する（`flash_attention.py` 側は実装済み）。`softcap` のような例外送出や警告はない。
 
 最小構成（`deepseek_v4` sliding層、CPU FP32）で `sinks` を書き換えると：
@@ -24,3 +30,20 @@ Transformers 5.24.1 の `integrations/sdpa_attention.py` は `s_aux` を受け�
 [repro.py](repro.py) · [output.txt](output.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+<!-- AUTO-CASE-DETAILS:START -->
+<details>
+<summary>判定・検証メタデータ（case.json 自動同期）</summary>
+
+- **機械分類:** 実装仕様の相違候補（`impl-mismatch-proven` / `empirical-only`）
+- **対象命題（誤り／不一致候補）:** Transformers SDPA attention applies s\_aux attention sinks as eager attention does.
+- **修正・成立条件:** The SDPA path must implement s\_aux (as flash attention does) or raise; it discards the argument, so changing the sinks moves eager logits (0.17 / 0.054) and leaves SDPA logits unchanged.
+- **数値確認:** Changing sinks to +2.0/-3.0 shifts eager by 0.1679 / 0.05379 vs SDPA 0.000; at init sinks=0.0 eager vs SDPA differs by 0.05740.
+- **対照条件:** Eager attention applies s\_aux properly and reflects sink magnitude changes.
+- **データ整合性:** output.txt records init, +2.0, and -3.0 sink perturbations on identical weights and input IDs.
+- **再現コマンド:** `python3 repro.py` / 比較基準: `output.txt`
+- **形式検証:** スクリプト再現中心（`empirical-only`）
+- **固定参照:** `transformers==5.24.1`（[出典](https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/sdpa_attention.py)）
+
+</details>
+<!-- AUTO-CASE-DETAILS:END -->

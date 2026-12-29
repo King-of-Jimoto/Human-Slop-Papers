@@ -7,6 +7,12 @@
 
 [原論文](https://arxiv.org/abs/2509.02510) · [公式実装](https://github.com/ErfanBaghaei/Top-H-Decoding/blob/8b94d62b238ed62793627f4a2556d90188560854/logit_processor.py) · [HF関連 #50228](https://github.com/huggingface/transformers/issues/50228) · [一覧](../README.md)
 
+<!-- AUTO-CASE-META:START -->
+| 区分 | AI 仮影響度 | 状況 | 再現環境 | 形式検証 | 対象版・参照元 |
+|---|---|---|---|---|---|
+| 実装 (`implementation`) | `High` | 未確認（未報告候補） | `stdlib` | スクリプト中心 | `arXiv:2509.02510; ErfanBaghaei/Top-H-Decoding@8b94d62b238ed62793627f4a2556d90188560854` |
+<!-- AUTO-CASE-META:END -->
+
 公式リポジトリ（commit `8b94d62b`、issue 0件）には次の乖離がある。
 
 1. 先読み off-by-one: トークン `k` の採否判定に `k+1` のエントロピー項を使う。
@@ -29,3 +35,21 @@ HF側の不整合は #50228（PR #50471 closed・未マージ）。公式リポ�
 [repro.py](repro.py) · [output.txt](output.txt)
 
 実行環境と注意点は[検算手順](../REPRODUCE.md)を参照。
+
+<!-- AUTO-CASE-DETAILS:START -->
+<details>
+<summary>判定・検証メタデータ（case.json 自動同期）</summary>
+
+- **機械分類:** 実装仕様の相違候補（`impl-mismatch-proven` / `empirical-only`）
+- **対象命題（誤り／不一致候補）:** The official Top-H repository and Transformers' TopHLogitsWarper implement Algorithm 1 of arXiv:2509.02510.
+- **修正・成立条件:** A conforming implementation compares the renormalized entropy of the selected set with alpha\*H(p\_full), removes the violating token and never reads past the top-n slice; both implementations keep 87 tokens instead of 415 on a uniform 1000-way distribution, and the official code can raise IndexError at coef=1.0.
+- **数値確認:** Uniform-1000 alpha=0.873 keeps 415 tokens (41.5% mass) in paper vs 87 (8.7%) in HF/official; coef=1.0 triggers IndexError in 115/200 (57.5%) trials.
+- **対照条件:** p=(0.99,0.009,0.001), alpha=0.875 keeps \[0,1\] (0.9990) in paper vs \[0\] (0.9900) in HF/official; uniform-100 alpha=0.99 keeps 95 vs 98.
+- **データ整合性:** Pure stdlib float64 simulation reproduces all 4 cases (A/B/C/D) deterministically.
+- **再現コマンド:** `python3 repro.py` / 比較基準: `output.txt`
+- **形式検証:** スクリプト再現中心（`empirical-only`）
+- **固定参照:** `arXiv:2509.02510; ErfanBaghaei/Top-H-Decoding@8b94d62b238ed62793627f4a2556d90188560854`（[出典](https://arxiv.org/abs/2509.02510)）
+- **上流・先行議論:** [transformers Issue #50228](https://github.com/huggingface/transformers/issues/50228)
+
+</details>
+<!-- AUTO-CASE-DETAILS:END -->

@@ -7,7 +7,6 @@ import argparse
 import json
 import sys
 from pathlib import Path
-from urllib.parse import quote
 
 VALID_CATEGORIES = ("math", "implementation", "numerics", "benchmark")
 VALID_STATUSES = (
@@ -37,22 +36,24 @@ def build_readme(title: str, source_url: str, summary: str, kind: str) -> str:
         "> **AI-generated / not human-reviewed (not a definitive claim):** Treat this write-up, interpretation, and reproducer as a candidate lead to verify against the primary source.\n\n"
         f"**{summary}**\n\n"
         f"[Source reference]({source_url}) · [Index (EN)](../README.en.md) · [Index (JA)](../README.md)\n\n"
+        "<!-- AUTO-CASE-META:START -->\n"
+        "<!-- Run `python3 scripts/update_readme.py` after completing case.json. -->\n"
+        "<!-- AUTO-CASE-META:END -->\n\n"
         "## Claim / Expected Property\n\n"
         "State the exact equation, algorithm step, or API invariant from the pinned reference.\n\n"
         "## Minimal Counterexample\n\n"
         "Describe the minimal input and the exact discrepancy observed.\n\n"
         "## Matched Control\n\n"
         "Describe the control condition (e.g. exact arithmetic, FP64 reference, or fixed code).\n\n"
-        "## Visual & Data-Integrity Evidence\n\n"
         "![Verification plot](verification.svg)\n\n"
-        "- **Numeric check:** exact observed vs expected numbers from `reproduce.py`.\n"
-        "- **Control:** matched baseline isolating the discrepancy.\n"
-        "- **Data integrity:** verify distinct inputs, non-empty outputs, hashes, cross-split/date consistency, and absence of unexpected identical values.\n\n"
         "## Scope and Limitations\n\n"
         "State clearly what this check does **not** claim (e.g. production incidence, published rankings, or author intent).\n\n"
         "## Verification Artifacts\n\n"
         f"[case.json](case.json) · [reproduce.py](reproduce.py) · [expected.txt](expected.txt) · [verification.svg](verification.svg)\n\n"
-        f"Run {run_hint}\n"
+        f"Run {run_hint}\n\n"
+        "<!-- AUTO-CASE-DETAILS:START -->\n"
+        "<!-- Run `python3 scripts/update_readme.py` after completing case.json. -->\n"
+        "<!-- AUTO-CASE-DETAILS:END -->\n"
     )
 
 
@@ -190,13 +191,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
-    encoded = quote(case_dir.name)
     print(f"Created {case_dir.name}/")
     print("Next steps:")
-    print(f"  1. Add to README.md and README.en.md: - [{args.title}]({encoded}/) — {args.summary}")
-    print("  2. Complete case.json, README.md, reproduce.py, expected.txt, and verification.svg.")
-    print("  3. Run: python3 scripts/validate.py --write-catalog && python3 scripts/audit_claims.py --write-checksums")
-    print("  4. Run: python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog")
+    print("  1. Complete case.json, README.md, reproduce.py, expected.txt, and verification.svg.")
+    print("  2. Run: python3 scripts/format_docs.py && python3 scripts/validate.py --write-catalog && python3 scripts/audit_claims.py --write-checksums")
+    print("  3. Run: python3 scripts/update_readme.py && python3 scripts/validate.py --check-catalog --check-visuals --audit-claims --check-readme")
     return 0
 
 

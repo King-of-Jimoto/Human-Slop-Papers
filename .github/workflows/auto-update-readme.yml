@@ -12,6 +12,7 @@ on:
       - "formal/z3/verify_all.py"
       - "replications/*.json"
       - "scripts/readme_sections.json"
+      - "scripts/format_docs.py"
       - "scripts/update_readme.py"
       - "scripts/audit_claims.py"
       - "scripts/data_checksums.json"
@@ -48,14 +49,15 @@ jobs:
             # Recompute generated files on the latest main tip.
             git fetch --no-tags origin main
             git checkout --detach FETCH_HEAD
+            python scripts/format_docs.py
             python scripts/validate.py --write-catalog
             python scripts/update_readme.py
-            git add catalog.json llms.txt README.md README.en.md replications/README.md
+            git add catalog.json llms.txt README.md README.en.md replications/README.md "*/README.md"
             if git diff --cached --quiet; then
               echo "Already up to date."
               exit 0
             fi
-            git commit -m "docs(auto): sync catalog, llms.txt, README, and replication tables"
+            git commit -m "docs(auto): sync catalog, llms.txt, README, case READMEs, and replication tables"
             if git push --force origin "HEAD:refs/heads/${SYNC_BRANCH}"; then
               compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/main...${SYNC_BRANCH}?expand=1"
               echo "::warning::Generated files drifted from main; pushed updated branch ${SYNC_BRANCH}. Open a PR: ${compare_url}"
@@ -63,7 +65,7 @@ jobs:
                 {
                   echo "## Generated Docs Sync Branch Updated"
                   echo ""
-                  echo "Pushed regenerated \`catalog.json\`, \`llms.txt\`, \`README.md\`, \`README.en.md\`, and \`replications/README.md\` to \`${SYNC_BRANCH}\`."
+                  echo "Pushed regenerated \`catalog.json\`, \`llms.txt\`, \`README.md\`, \`README.en.md\`, \`replications/README.md\`, and formatted case \`README.md\` files to \`${SYNC_BRANCH}\`."
                   echo ""
                   echo "- Open sync PR: ${compare_url}"
                 } >> "$GITHUB_STEP_SUMMARY"

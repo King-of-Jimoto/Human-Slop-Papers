@@ -7,6 +7,15 @@
 
 [原論文](https://arxiv.org/abs/1802.05957) · [一覧](../README.md)
 
+<!-- AUTO-CASE-META:START -->
+| 区分 | AI 仮影響度 | 状況 | 再現環境 | 形式検証 | 対象版・参照元 |
+|---|---|---|---|---|---|
+| 数式・証明 (`math`) | `High` | 既知の制約 | `stdlib` | [Lean 4](../formal/lean/SpectralNormConv.lean) | `arXiv:1802.05957v1` |
+
+> [!NOTE]
+> **既知の制約・議論あり:** このケースは論文・実装上の既知の制約または先行研究で議論されている性質です。 関連リンク: [arXiv:1804.04368](https://arxiv.org/abs/1804.04368) · [arXiv:1805.10408](https://arxiv.org/abs/1805.10408)
+<!-- AUTO-CASE-META:END -->
+
 Miyato ら (`arXiv:1802.05957v1`) の §2.1 Eq. (4)-(5) は各層の重みを `W̄_SN(W) := W / σ(W)` で正規化すれば `‖f‖_Lip ≤ 1` が成り立つと主張し、§4.1 脚注 3 では畳み込み層を `d_out × (d_in h w)` の 2D 行列にリシェイプして計算しても「真の値とは事前定義された定数 `K` だけしか違わない」と述べている。
 
 1. **3×3 全1カーネルの反例（循環パディング `N=8` / ゼロパディング）:**
@@ -18,14 +27,35 @@ Miyato ら (`arXiv:1802.05957v1`) の §2.1 Eq. (4)-(5) は各層の重みを `W
 
 ![verification](verification.svg)
 
-## 判定（Verdict）
+<details>
+<summary>判定の要約（Verdict・日本語）</summary>
 
 - **判定:** `counterexample-proven`（`formal_status: lean4-verified`）
 - **誤りの命題:** 畳み込み重みを 2D 行列にリシェイプした `σ(reshape W)` による正規化で `‖f‖_Lip ≤ 1` が保証され、真の作用素ノルムとの差はカーネルに依らない定数 `K` に留まる。
 - **修正版の正の命題:** 畳み込み層の 1-Lipschitz 性にはパディング・カーネル構造を反映した真の Toeplitz 作用素ノルム `σ(T)` による正規化が必要である。
+
+</details>
 
 ## 再現と検証資料
 
 - 再現スクリプト: [repro.py](repro.py)（Python 3 標準ライブラリのみ、決定的）
 - 実行出力: [output.txt](output.txt)
 - **形式検証（Lean 4）:** [SpectralNormConv.lean](../formal/lean/SpectralNormConv.lean)
+
+<!-- AUTO-CASE-DETAILS:START -->
+<details>
+<summary>判定・検証メタデータ（case.json 自動同期）</summary>
+
+- **機械分類:** 数式・証明の反例候補（`counterexample-proven` / `lean4-verified`）
+- **対象命題（誤り／不一致候補）:** Normalizing convolutional weights W by sigma(reshape W) (Sec. 2.1 Eq. 4-5, Sec. 4.1 fn. 3) bounds ||f||\_Lip &lt;= 1 and differs from the true convolutional operator norm only by a predefined constant K.
+- **修正・成立条件:** Convolutional layers act as padded-Toeplitz linear operators T whose spectral norm sigma(T) depends on kernel structure and padding; for a k x k all-ones kernel under circular padding sigma(T)/sigma(reshape W) = k (k=3 here), and exact 1-Lipschitzness requires dividing by sigma(T).
+- **数値確認:** For a 3x3 all-ones conv kernel (N=8), reshaping to 1x9 gives sigma(reshape W)=3.000000, whereas true Toeplitz operator norm is sigma(T)=9.000000 (circular, ratio 3.000000) and 8.290859 (zero-pad 'same', ratio 2.763620, reaching 2.981915 at N=32). Across 3x3 kernels, sigma(T)/sigma(W) spans 1.0000 (center delta) to 3.0000 (all-ones/checkerboard), with Sobel edges at 2.3094 and uniform noise at 1.6941, refuting footnote 3's constant K.
+- **対照条件:** Normalizing by the true Toeplitz operator norm sigma(T)=9 gives sigma(T\_norm)=1.000000 (1-Lipschitz PASS &lt; 1e-12); for the 3x3 center-delta kernel, sigma(T)=sigma(reshape W)=1.000000 (exact match).
+- **データ整合性:** Adjoint identity &lt;Th,y&gt; = &lt;h,T^T y&gt; passes to &lt;1e-12; exact rational check confirms (T\*1)\_00 = 9 = k^2 vs sigma(reshape W) = 3 = k (ratio Fraction(9,3) = 3) for circular all-ones convolution.
+- **再現コマンド:** `python3 repro.py` / 比較基準: `output.txt`
+- **形式検証:** [Lean 4](../formal/lean/SpectralNormConv.lean)
+- **固定参照:** `arXiv:1802.05957v1`（[出典](https://arxiv.org/abs/1802.05957)）
+- **上流・先行議論:** [arXiv:1804.04368](https://arxiv.org/abs/1804.04368) · [arXiv:1805.10408](https://arxiv.org/abs/1805.10408)
+
+</details>
+<!-- AUTO-CASE-DETAILS:END -->

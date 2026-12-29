@@ -7,6 +7,15 @@
 
 [原論文](https://arxiv.org/abs/1412.6980) · [Reddi et al. (ICLR 2018)](https://arxiv.org/abs/1904.09237) · [Bock et al. (2018)](https://arxiv.org/abs/1804.10587) · [Akrout & Tweed (2021)](https://arxiv.org/abs/2111.08162) · [一覧](../README.md)
 
+<!-- AUTO-CASE-META:START -->
+| 区分 | AI 仮影響度 | 状況 | 再現環境 | 形式検証 | 対象版・参照元 |
+|---|---|---|---|---|---|
+| 数式・証明 (`math`) | **`Critical`** | 既知の制約 | `stdlib` | [Lean 4](../formal/lean/AdamConvergence.lean) | `arXiv:1412.6980v9` |
+
+> [!NOTE]
+> **既知の制約・議論あり:** このケースは論文・実装上の既知の制約または先行研究で議論されている性質です。 関連リンク: [arXiv:1904.09237](https://arxiv.org/abs/1904.09237) · [arXiv:1804.10587](https://arxiv.org/abs/1804.10587) · [arXiv:2111.08162](https://arxiv.org/abs/2111.08162)
+<!-- AUTO-CASE-META:END -->
+
 Kingma & Ba (`arXiv:1412.6980v9`) の Theorem 4.1 および系は、有界勾配・有界反復点と減衰ステップ幅 `α_t = α/√t`（v1 では `γ_t = 1/t`）の下で `lim_{T→∞} R(T)/T = 0` を主張する。しかし証明中では `Γ_t = t v_t - (t-1) v_{t-1} ≥ 0` が暗黙に仮定されており、EMA 係数 `β_2 < 1` の下では一般には成り立たない。
 
 1. **Theorem 4.1／系の反例（Reddi et al. 構成, `C=3, β_1=0, β_2=0.1`）:**
@@ -18,14 +27,35 @@ Kingma & Ba (`arXiv:1412.6980v9`) の Theorem 4.1 および系は、有界勾配
 
 ![verification](verification.svg)
 
-## 判定（Verdict）
+<details>
+<summary>判定の要約（Verdict・日本語）</summary>
 
 - **判定:** `counterexample-proven`（`formal_status: lean4-verified`）
 - **誤りの命題:** 有界勾配・有界パラメータ空間の下で Adam（Theorem 4.1／系）は常に `lim_{T→∞} R(T)/T = 0` を満たし、Lemma 10.4 および `Γ_t ≥ 0` が成立する。
 - **修正版の正の命題:** 有効二次モーメント分母を単調非減少に保つ（`v_t ≤ v_{t+1}`、AMSGrad 条件）ことで `Γ_t ≥ 0` が保証され Reddi 反例でも最適点へ収束する。また `g_t = 1/√t` における Lemma 10.4 の極限上界は `H_T ≤ 4`（`T ≤ 30`）の範囲でのみ成立する。
+
+</details>
 
 ## 再現と検証資料
 
 - 再現スクリプト: [repro.py](repro.py)（Python 3 標準ライブラリのみ、決定的）
 - 実行出力: [output.txt](output.txt)（`Adam alpha_t=1/sqrt(t)` で `R(100000)/100000 = 0.6607`、`AMSGrad` で `-0.0021`、`Lemma 10.4` が `T=31` / `t=59` で上界を超過）
 - **形式検証（Lean 4）:** [AdamConvergence.lean](../formal/lean/AdamConvergence.lean)
+
+<!-- AUTO-CASE-DETAILS:START -->
+<details>
+<summary>判定・検証メタデータ（case.json 自動同期）</summary>
+
+- **機械分類:** 数式・証明の反例候補（`counterexample-proven` / `lean4-verified`）
+- **対象命題（誤り／不一致候補）:** Under bounded gradients and bounded iterates, Adam (Theorem 4.1 / Corollary) achieves vanishing average regret lim\_{T-&gt;inf} R(T)/T = 0, supported by Lemma 10.4 and implicit Gamma\_t = t\*v\_t - (t-1)\*v\_{t-1} &gt;= 0.
+- **修正・成立条件:** Enforcing non-decreasing effective second-moment denominators (v\_t &lt;= v\_{t+1}, as in AMSGrad) guarantees Gamma\_t &gt;= 0 and restores convergence on the Reddi et al. counterexample; Lemma 10.4's beta-&gt;0 harmonic reduction holds only while H\_T &lt;= 4 (T &lt;= 30).
+- **数値確認:** On Reddi et al. (C=3, beta1=0, beta2=0.1), Adam with alpha\_t=1/sqrt(t) converges to x\_T=+0.9967 with R(T)/T=0.6607 at T=100000 (limit 2/3=0.666667); Lemma 10.4 fails at T=31 (H\_31=4.027245 &gt; 2\*sqrt(H\_31)=4.013599) and at t=59 for beta1=beta2=0.1 (s\_200=5.918134 &gt; bound=5.278130).
+- **対照条件:** AMSGrad (monotone vhat\_max) on the exact same C=3, beta1=0, beta2=0.1 sequence converges to the optimal x\_T=-1.0000 with vanishing regret R(T)/T=-0.0021 at T=100000; Lemma 10.4 harmonic bound holds for T&lt;=30 (H\_30=3.994987 &lt;= 3.997493).
+- **データ整合性:** Exact Gamma\_3 = 3\*v\_3 - 2\*v\_2 = -0.207000 &lt; 0 verified at t=3 (v\_2=1.710, v\_3=1.071) with |g\_t|&lt;=3 and x in \[-1,1\].
+- **再現コマンド:** `python3 repro.py` / 比較基準: `output.txt`
+- **形式検証:** [Lean 4](../formal/lean/AdamConvergence.lean)
+- **固定参照:** `arXiv:1412.6980v9`（[出典](https://arxiv.org/abs/1412.6980)）
+- **上流・先行議論:** [arXiv:1904.09237](https://arxiv.org/abs/1904.09237) · [arXiv:1804.10587](https://arxiv.org/abs/1804.10587) · [arXiv:2111.08162](https://arxiv.org/abs/2111.08162)
+
+</details>
+<!-- AUTO-CASE-DETAILS:END -->
