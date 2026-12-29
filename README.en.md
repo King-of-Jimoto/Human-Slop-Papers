@@ -144,7 +144,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | # | Tentative Tier | Case | Category | Auto Class | Formal Check | Replications | Repro | Status |
 |---:|---|---|---|---|---|---|---|---|
 | 1 | **`Critical`** | [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | upstream issue |
-| 2 | **`Critical`** | [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) | `math` | candidate counterexample | [Lean](formal/lean/AdamConvergence.lean) | — | `stdlib` | known limitation |
+| 2 | **`Critical`** | [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) | `math` | candidate counterexample | [Lean](formal/lean/AdamConvergence.lean) · [Rocq](formal/rocq/AdamGamma.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | known limitation |
 | 3 | **`Critical`** | [Bamba（キャッシュ時position_idsの0リセット）](Bamba%EF%BC%88%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E6%99%82position_ids%E3%81%AE0%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | upstream issue |
 | 4 | **`Critical`** | [Cross Entropy Loss](Cross%20Entropy%20Loss/) | `numerics` | candidate numeric boundary | [Lean](formal/lean/CrossEntropyShift.lean) | — | `torch-cpu` | upstream issue |
 | 5 | **`Critical`** | [GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）](GLM-4V%E3%83%BBGLM-46V%EF%BC%88%E3%83%93%E3%83%BC%E3%83%A0%E6%8B%A1%E5%BC%B5%E6%99%82%E3%81%AE%E5%8B%95%E7%94%BB%E7%89%B9%E5%BE%B4%E3%83%89%E3%83%AD%E3%83%83%E3%83%97%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | upstream issue |
@@ -229,7 +229,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 <details>
 <summary>Known, upstream-reported, or fixed (11: upstream issue 1 / known limitation 6 / fixed later 4)</summary>
 
-- **`[Critical]`** [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) (Lean 4 · known limitation) — Under bounded gradients, Theorem 4.1 and Lemma 10.4 may admit counterexamples in the stated form (known limitation).
+- **`[Critical]`** [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) (Lean 4 · Rocq · Z3 · known limitation) — Under bounded gradients, Theorem 4.1 and Lemma 10.4 may admit counterexamples in the stated form (known limitation).
 - `[High]` [Auto-Encoding Variational Bayes](Auto-Encoding%20Variational%20Bayes/) (Lean 4 · fixed later) — v1 Bernoulli decoder equation may exceed `[0, 1]` and invert a sign term (addressed in a later version).
 - `[High]` [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](Direct%20Preference%20Optimization%EF%BC%9A%20Your%20Language%20Model%20is%20Secretly%20a%20Reward%20Model/) (Lean 4 · upstream issue) — Appendix A.4 appears to differentiate an inverted preference loss with complement gradient weights vs Eq. (8).
 - `[High]` [Distributed Representations of Words and Phrases and their Compositionality](Distributed%20Representations%20of%20Words%20and%20Phrases%20and%20their%20Compositionality/) (Lean 4 · known limitation) — Subsampling Eq. (5) can yield negative values when word frequency falls below the threshold `t`.

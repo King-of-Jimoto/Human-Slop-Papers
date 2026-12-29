@@ -32,6 +32,9 @@ for dtype in [torch.bfloat16,torch.float16,torch.float32]:
 results['ideal_decay']=(1-lr*wd)**steps
 results['ideal_second_moment']=1-0.999**steps
 assert results['torch.bfloat16_one_step_zero_grad']['changed']==0
+assert results['torch.float16_one_step_zero_grad']['nonfinite']==results['torch.float16_one_step_zero_grad']['total']
+assert results['torch.float16_eps_1e-4_control']['nonfinite']==0
+assert results['torch.float16']['zero_grad']=='nan'
 assert results['torch.bfloat16']['unit_grad']==1.0
 assert results['torch.float32']['unit_grad']<0.9
 Path('result.json').write_text(json.dumps(results,indent=2))

@@ -311,6 +311,42 @@ class IssueTests(unittest.TestCase):
         self.assertIn("template", self.checks(result, "warn"))
         self.assertEqual(result["add_labels"], [])
 
+    def test_cli_accepts_dash_prefixed_titles_via_equals_syntax(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            body_file = Path(tmp) / "body.md"
+            json_out = Path(tmp) / "out.json"
+            body_file.write_text("free text\n", encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = auto_review.main([
+                    "issue",
+                    f"--root={self.root}",
+                    "--title=--help --root=/nonexistent",
+                    f"--body-file={body_file}",
+                    "--labels=--bad",
+                    f"--json-out={json_out}",
+                ])
+            self.assertEqual(rc, 0)
+            payload = json.loads(json_out.read_text(encoding="utf-8"))
+            self.assertEqual(payload["issue_type"], "generic")
+
+            changed_file = Path(tmp) / "changed.txt"
+            pr_json_out = Path(tmp) / "pr_out.json"
+            pr_body_file = Path(tmp) / "pr_body.md"
+            changed_file.write_text("README.md\n", encoding="utf-8")
+            pr_body_file.write_text(PR_BODY, encoding="utf-8")
+            with contextlib.redirect_stdout(io.StringIO()):
+                pr_rc = auto_review.main([
+                    "pr",
+                    f"--root={self.root}",
+                    f"--changed-files={changed_file}",
+                    "--pr-title=--help --fail-on-block",
+                    f"--pr-body-file={pr_body_file}",
+                    f"--json-out={pr_json_out}",
+                ])
+            self.assertEqual(pr_rc, 0)
+            pr_payload = json.loads(pr_json_out.read_text(encoding="utf-8"))
+            self.assertEqual(pr_payload["verdict"], "APPROVE_CANDIDATE")
+
 
 if __name__ == "__main__":
     unittest.main()

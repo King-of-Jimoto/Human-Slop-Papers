@@ -10,7 +10,7 @@
 <!-- AUTO-CASE-META:START -->
 | 区分 | AI 仮影響度 | 状況 | 再現環境 | 形式検証 | 対象版・参照元 |
 |---|---|---|---|---|---|
-| 数式・証明 (`math`) | **`Critical`** | 既知の制約 | `stdlib` | [Lean 4](../formal/lean/AdamConvergence.lean) | `arXiv:1412.6980v9` |
+| 数式・証明 (`math`) | **`Critical`** | 既知の制約 | `stdlib` | [Lean 4](../formal/lean/AdamConvergence.lean) · [Rocq](../formal/rocq/AdamGamma.v) · [Z3](../formal/z3/verify_all.py) | `arXiv:1412.6980v9` |
 
 > [!NOTE]
 > **既知の制約・議論あり:** このケースは論文・実装上の既知の制約または先行研究で議論されている性質です。 関連リンク: [arXiv:1904.09237](https://arxiv.org/abs/1904.09237) · [arXiv:1804.10587](https://arxiv.org/abs/1804.10587) · [arXiv:2111.08162](https://arxiv.org/abs/2111.08162)
@@ -53,7 +53,7 @@ Kingma & Ba (`arXiv:1412.6980v9`) の Theorem 4.1 および系は、有界勾配
 - **対照条件:** AMSGrad (monotone vhat\_max) on the exact same C=3, beta1=0, beta2=0.1 sequence converges to the optimal x\_T=-1.0000 with vanishing regret R(T)/T=-0.0021 at T=100000; Lemma 10.4 harmonic bound holds for T&lt;=30 (H\_30=3.994987 &lt;= 3.997493).
 - **データ整合性:** Exact Gamma\_3 = 3\*v\_3 - 2\*v\_2 = -0.207000 &lt; 0 verified at t=3 (v\_2=1.710, v\_3=1.071) with |g\_t|&lt;=3 and x in \[-1,1\].
 - **再現コマンド:** `python3 repro.py` / 比較基準: `output.txt`
-- **形式検証:** [Lean 4](../formal/lean/AdamConvergence.lean)
+- **形式検証:** [Lean 4](../formal/lean/AdamConvergence.lean) · [Rocq](../formal/rocq/AdamGamma.v) · [Z3](../formal/z3/verify_all.py)
 - **固定参照:** `arXiv:1412.6980v9`（[出典](https://arxiv.org/abs/1412.6980)）
 - **上流・先行議論:** [arXiv:1904.09237](https://arxiv.org/abs/1904.09237) · [arXiv:1804.10587](https://arxiv.org/abs/1804.10587) · [arXiv:2111.08162](https://arxiv.org/abs/2111.08162)
 

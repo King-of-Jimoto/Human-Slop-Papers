@@ -146,7 +146,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
 | 1 | **`Critical`** | [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 既報 |
-| 2 | **`Critical`** | [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AdamConvergence.lean) | — | `stdlib` | 既知の制約 |
+| 2 | **`Critical`** | [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AdamConvergence.lean) · [Rocq](formal/rocq/AdamGamma.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 既知の制約 |
 | 3 | **`Critical`** | [Bamba（キャッシュ時position_idsの0リセット）](Bamba%EF%BC%88%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E6%99%82position_ids%E3%81%AE0%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 既報 |
 | 4 | **`Critical`** | [Cross Entropy Loss](Cross%20Entropy%20Loss/) | `numerics` | 数値境界の挙動候補 | [Lean](formal/lean/CrossEntropyShift.lean) | — | `torch-cpu` | 既報 |
 | 5 | **`Critical`** | [GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）](GLM-4V%E3%83%BBGLM-46V%EF%BC%88%E3%83%93%E3%83%BC%E3%83%A0%E6%8B%A1%E5%BC%B5%E6%99%82%E3%81%AE%E5%8B%95%E7%94%BB%E7%89%B9%E5%BE%B4%E3%83%89%E3%83%AD%E3%83%83%E3%83%97%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 既報 |
@@ -231,7 +231,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 <details>
 <summary>既知・既報・修正済（11 件：既報 1 / 既知の制約 6 / 後版で修正済 4）</summary>
 
-- **`[Critical]`** [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/)（Lean 4 · 既知の制約） — Theorem 4.1（平均リグレット収束）と Lemma 10.4 について、有界勾配下で反例が生じ得る（既知の議論）。
+- **`[Critical]`** [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/)（Lean 4 · Rocq · Z3 · 既知の制約） — Theorem 4.1（平均リグレット収束）と Lemma 10.4 について、有界勾配下で反例が生じ得る（既知の議論）。
 - `[High]` [Auto-Encoding Variational Bayes](Auto-Encoding%20Variational%20Bayes/)（Lean 4 · 後版で修正済） — v1 のベルヌーイ・デコーダ式で `y = exp(...)` の範囲外や符号反転が生じ得る（最新版で修正済）。
 - `[High]` [Direct Preference Optimization: Your Language Model is Secretly a Reward Model](Direct%20Preference%20Optimization%EF%BC%9A%20Your%20Language%20Model%20is%20Secretly%20a%20Reward%20Model/)（Lean 4 · 既報） — 付録 A.4 の導出で好み方向と符号が反転し、勾配重みが本文 Eq.(8) と相補になる可能性。
 - `[High]` [Distributed Representations of Words and Phrases and their Compositionality](Distributed%20Representations%20of%20Words%20and%20Phrases%20and%20their%20Compositionality/)（Lean 4 · 既知の制約） — サブサンプリング式 Eq.(5) は、閾値未満の語彙に対して負の値を返す場合があり得る。

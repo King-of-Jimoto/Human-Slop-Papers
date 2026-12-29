@@ -8,8 +8,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
-  pull-requests: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
@@ -19,6 +17,8 @@ jobs:
   review-pr:
     name: Automated PR Review
     if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -41,12 +41,12 @@ jobs:
           printf '%s' "$PR_BODY" > "$RUNNER_TEMP/pr_body.md"
           set +e
           python3 scripts/auto_review.py pr \
-            --base "$BASE_SHA" \
-            --head "$HEAD_SHA" \
-            --pr-title "$PR_TITLE" \
-            --pr-body-file "$RUNNER_TEMP/pr_body.md" \
-            --json-out "$RUNNER_TEMP/review.json" \
-            --markdown-out "$RUNNER_TEMP/review.md" \
+            --base="$BASE_SHA" \
+            --head="$HEAD_SHA" \
+            --pr-title="$PR_TITLE" \
+            --pr-body-file="$RUNNER_TEMP/pr_body.md" \
+            --json-out="$RUNNER_TEMP/review.json" \
+            --markdown-out="$RUNNER_TEMP/review.md" \
             --fail-on-block
           rc=$?
           set -e
@@ -55,23 +55,76 @@ jobs:
             cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
           fi
 
-      - name: Post or update PR review comment
+      - name: Upload review output artifacts
         if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: auto-review-pr
+          path: |
+            ${{ runner.temp }}/review.json
+            ${{ runner.temp }}/review.md
+          retention-days: 1
+          if-no-files-found: ignore
+
+      - name: Enforce blocking PR review findings
+        if: steps.review.outputs.exit_code != '0'
+        run: |
+          echo "Automated PR review reported blocking findings." >&2
+          exit 1
+
+  post-pr-review:
+    name: Post Automated PR Review
+    needs: review-pr
+    if: always() && github.event_name == 'pull_request'
+    permissions:
+      issues: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download review output artifacts
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: auto-review-pr
+          path: ${{ runner.temp }}/auto-review-pr
+        continue-on-error: true
+
+      - name: Post or update PR review comment
+        env:
+          REVIEW_JOB_RESULT: ${{ needs.review-pr.result }}
         uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
         with:
           script: |
             const fs = require("fs");
             const path = require("path");
-            const tmp = process.env.RUNNER_TEMP;
-            const jsonPath = path.join(tmp, "review.json");
-            const mdPath = path.join(tmp, "review.md");
+            const artDir = path.join(process.env.RUNNER_TEMP, "auto-review-pr");
+            const jsonPath = path.join(artDir, "review.json");
+            const mdPath = path.join(artDir, "review.md");
             if (!fs.existsSync(jsonPath) || !fs.existsSync(mdPath)) {
               core.warning("Review output artifacts not found; skipping PR comment.");
               return;
             }
-            const report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
-            const body = fs.readFileSync(mdPath, "utf8");
+            let report;
+            let body;
+            try {
+              report = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+              body = fs.readFileSync(mdPath, "utf8");
+            } catch (err) {
+              core.warning(`Failed to parse review artifacts: ${err.message}`);
+              return;
+            }
             const marker = "<!-- human-slop-papers-auto-review -->";
+            if (
+              !report ||
+              typeof report !== "object" ||
+              report.mode !== "pr" ||
+              typeof body !== "string" ||
+              !body.startsWith(marker) ||
+              body.length > 65536
+            ) {
+              core.warning("Review artifacts failed schema validation; skipping PR comment.");
+              return;
+            }
+            const jobResult = process.env.REVIEW_JOB_RESULT;
             const issue_number = context.payload.pull_request.number;
             const { owner, repo } = context.repo;
 
@@ -101,7 +154,11 @@ jobs:
                 });
               }
 
-              if (report.verdict === "CHANGES_REQUESTED") {
+              if (
+                report.verdict === "CHANGES_REQUESTED" &&
+                Number.isInteger(report.blocking_count) &&
+                report.blocking_count > 0
+              ) {
                 await github.rest.pulls.createReview({
                   owner,
                   repo,
@@ -110,7 +167,11 @@ jobs:
                   event: "REQUEST_CHANGES",
                   body: `Automated review found ${report.blocking_count} blocking issue(s). See the itemized auto-review comment for exact fix commands.`,
                 });
-              } else if (report.verdict === "APPROVE_CANDIDATE") {
+              } else if (
+                jobResult === "success" &&
+                report.verdict === "APPROVE_CANDIDATE" &&
+                report.blocking_count === 0
+              ) {
                 const reviews = await github.paginate(github.rest.pulls.listReviews, {
                   owner,
                   repo,
@@ -139,12 +200,6 @@ jobs:
               core.warning(`Could not post PR comment/review (expected on fork PRs with read-only token): ${err.message}`);
             }
 
-      - name: Enforce blocking PR review findings
-        if: steps.review.outputs.exit_code != '0'
-        run: |
-          echo "Automated PR review reported blocking findings." >&2
-          exit 1
-
   review-issue:
     name: Automated Issue Review & Triage
     if: >-
@@ -155,10 +210,14 @@ jobs:
       !contains(join(github.event.issue.labels.*.name, ','), 'audit:') &&
       !contains(github.event.issue.body, '"type": "finding"') &&
       !contains(github.event.issue.body, '"type":"finding"')
+    permissions:
+      contents: read
+      issues: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           persist-credentials: false
 
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
@@ -173,11 +232,11 @@ jobs:
         run: |
           printf '%s' "$ISSUE_BODY" > "$RUNNER_TEMP/issue_body.md"
           python3 scripts/auto_review.py issue \
-            --title "$ISSUE_TITLE" \
-            --body-file "$RUNNER_TEMP/issue_body.md" \
-            --labels "$ISSUE_LABELS" \
-            --json-out "$RUNNER_TEMP/review.json" \
-            --markdown-out "$RUNNER_TEMP/review.md"
+            --title="$ISSUE_TITLE" \
+            --body-file="$RUNNER_TEMP/issue_body.md" \
+            --labels="$ISSUE_LABELS" \
+            --json-out="$RUNNER_TEMP/review.json" \
+            --markdown-out="$RUNNER_TEMP/review.md"
           cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Post or update Issue review comment and triage labels

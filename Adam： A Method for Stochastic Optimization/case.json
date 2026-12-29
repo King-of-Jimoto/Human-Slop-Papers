@@ -30,6 +30,8 @@
     "formal_status": "lean4-verified",
     "false_statement": "Under bounded gradients and bounded iterates, Adam (Theorem 4.1 / Corollary) achieves vanishing average regret lim_{T->inf} R(T)/T = 0, supported by Lemma 10.4 and implicit Gamma_t = t*v_t - (t-1)*v_{t-1} >= 0.",
     "corrected_statement": "Enforcing non-decreasing effective second-moment denominators (v_t <= v_{t+1}, as in AMSGrad) guarantees Gamma_t >= 0 and restores convergence on the Reddi et al. counterexample; Lemma 10.4's beta->0 harmonic reduction holds only while H_T <= 4 (T <= 30).",
-    "formal_lean": "formal/lean/AdamConvergence.lean"
+    "formal_lean": "formal/lean/AdamConvergence.lean",
+    "formal_rocq": "formal/rocq/AdamGamma.v",
+    "formal_z3": true
   }
 }

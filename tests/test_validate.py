@@ -788,6 +788,37 @@ class WorkflowTests(unittest.TestCase):
         self.assertNotIn("/master/", text)
         self.assertRegex(text, r"/elan/releases/download/v[\d.]+/")
         self.assertIn("sha256sum --check", text)
+        self.assertRegex(text, r"z3-solver==\d+\.\d+\.\d+\.\d+")
+        self.assertEqual(text.count("persist-credentials: false"), 3)
+
+    def test_verify_and_auto_review_workflows_are_hardened(self):
+        verify_text = (REPO_ROOT / ".github/workflows/verify.yml").read_text()
+        self.assertEqual(verify_text.count("persist-credentials: false"), 2)
+        self.assertRegex(verify_text, r"torch==\d+\.\d+\.\d+")
+
+        review_text = (REPO_ROOT / ".github/workflows/auto-review.yml").read_text()
+        top_section = review_text.split("jobs:", 1)[0]
+        self.assertNotIn("write", top_section)
+        self.assertIn('--base="$BASE_SHA"', review_text)
+        self.assertIn('--head="$HEAD_SHA"', review_text)
+        self.assertIn('--pr-title="$PR_TITLE"', review_text)
+        self.assertIn('--title="$ISSUE_TITLE"', review_text)
+        self.assertIn('--labels="$ISSUE_LABELS"', review_text)
+
+        review_pr_block = review_text.split("  review-pr:\n", 1)[1].split("  post-pr-review:\n", 1)[0]
+        self.assertIn("name: Automated PR Review", review_pr_block)
+        self.assertIn("persist-credentials: false", review_pr_block)
+        self.assertNotIn("write", review_pr_block)
+
+        post_pr_block = review_text.split("  post-pr-review:\n", 1)[1].split("  review-issue:\n", 1)[0]
+        self.assertIn("needs.review-pr.result", post_pr_block)
+        self.assertIn("body.startsWith(marker)", post_pr_block)
+        self.assertIn("report.blocking_count > 0", post_pr_block)
+
+        review_issue_block = review_text.split("  review-issue:\n", 1)[1]
+        self.assertIn("ref: ${{ github.event.repository.default_branch }}", review_issue_block)
+        self.assertIn("persist-credentials: false", review_issue_block)
+        self.assertNotIn("pull-requests:", review_issue_block)
 
     @unittest.skipUnless(shutil.which("bash"), "workflow shell requires bash")
     def test_sync_recomputes_after_conflict_and_fails_after_retries(self):
