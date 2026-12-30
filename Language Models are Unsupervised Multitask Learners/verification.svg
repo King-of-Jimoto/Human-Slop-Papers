@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256">
+<rect width="760" height="256" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">GPT-2 Table 2: printed vs computed (M)</text>
+<text x="20" y="76" font-size="14" fill="#222">small printed</text>
+<rect x="230" y="60" width="28" height="24" fill="#c62828"/>
+<text x="268" y="76" font-size="14" fill="#222">117M</text>
+<text x="20" y="120" font-size="14" fill="#222">small computed</text>
+<rect x="230" y="104" width="30" height="24" fill="#2e7d32"/>
+<text x="270" y="120" font-size="14" fill="#222">124.4M</text>
+<text x="20" y="164" font-size="14" fill="#222">XL printed</text>
+<rect x="230" y="148" width="376" height="24" fill="#c62828"/>
+<text x="616" y="164" font-size="14" fill="#222">1542M</text>
+<text x="20" y="208" font-size="14" fill="#222">XL computed</text>
+<rect x="230" y="192" width="380" height="24" fill="#2e7d32"/>
+<text x="620" y="208" font-size="14" fill="#222">1557.6M</text>
+</svg>

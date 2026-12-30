@@ -1,0 +1,32 @@
+{
+  "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1910.02054",
+  "pinned_ref": "arXiv:1910.02054v3",
+  "status": "upstream-fixed",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 4 lists hidden size 4096 for the 40B (L=88) and 60B (L=132) rows. With ~12*L*H^2 parameters that gives 17.7B and 26.6B, not 40B/60B. H=6144 gives 39.9B and 59.8B, matching the row labels.",
+    "control": "The smaller Table 4 rows are consistent with their printed hidden sizes under the same 12*L*H^2 estimate, and the SC20 version (Table 5 there) prints 6144 for these rows, isolating the error to the two printed 4096 values.",
+    "data_integrity": "Exact integer arithmetic on the printed L/H values; no external data."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 4 of arXiv:1910.02054v3 lists hidden size 4096 for the 40B and 60B model rows.",
+    "corrected_statement": "The hidden size for the 40B/60B rows is 6144 (12*L*H^2 = 39.9B/59.8B), as printed in the SC20 version. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

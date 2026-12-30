@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256">
+<rect width="760" height="256" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">BPE paper: rare share of test set</text>
+<text x="20" y="76" font-size="14" fill="#222">EN-DE rare</text>
+<rect x="230" y="60" width="221" height="24" fill="#2e7d32"/>
+<text x="461" y="76" font-size="14" fill="#222">6.6%</text>
+<text x="20" y="120" font-size="14" fill="#222">EN-DE rare+OOV</text>
+<rect x="230" y="104" width="309" height="24" fill="#c62828"/>
+<text x="549" y="120" font-size="14" fill="#222">9.2%</text>
+<text x="20" y="164" font-size="14" fill="#222">EN-RU rare</text>
+<rect x="230" y="148" width="329" height="24" fill="#2e7d32"/>
+<text x="569" y="164" font-size="14" fill="#222">9.8%</text>
+<text x="20" y="208" font-size="14" fill="#222">EN-RU rare+OOV</text>
+<rect x="230" y="192" width="380" height="24" fill="#c62828"/>
+<text x="620" y="208" font-size="14" fill="#222">11.3%</text>
+</svg>

@@ -1,0 +1,4 @@
+L=12 d=768: computed=124.4M printed=117M
+L=24 d=1024: computed=354.8M printed=345M
+L=36 d=1280: computed=774.0M printed=762M
+L=48 d=1600: computed=1557.6M printed=1542M
