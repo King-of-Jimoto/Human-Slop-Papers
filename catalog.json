@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -140,6 +140,19 @@
       "pinned_ref": "transformers==5.24.1; microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
       "upstream_links": [],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Constitutional AI： Harmlessness from AI Feedback",
+      "title": "Constitutional AI: Harmlessness from AI Feedback",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2212.08073",
+      "pinned_ref": "arXiv:2212.08073v1",
+      "upstream_links": [
+        "https://pith.science/paper/2212.08073"
+      ],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Contrastive Learning with Hard Negative Samples",
@@ -285,6 +298,19 @@
       "pinned_ref": "evalplus@26d6d00bb1fd0fa37f39c99d5290da67891d1c5e",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Evaluating Large Language Models Trained on Code",
+      "title": "Evaluating Large Language Models Trained on Code",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2107.03374",
+      "pinned_ref": "arXiv:2107.03374v2",
+      "upstream_links": [
+        "https://jianyuh.github.io/llm/evaluation/2026/10/25/Codex-Evaluating-LLMs-Trained-on-Code.html"
+      ],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
@@ -978,6 +1004,19 @@
         "https://arxiv.org/abs/1905.06922"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2005.11401",
+      "pinned_ref": "arXiv:2005.11401v4",
+      "upstream_links": [
+        "https://www.bloss0m.com/en/paper-reading/31-retrieval-augmented-generation/"
+      ],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "RoFormer： Enhanced Transformer with Rotary Position Embedding",

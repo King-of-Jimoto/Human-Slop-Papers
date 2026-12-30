@@ -1,0 +1,3 @@
+specificity_sum=93.0 expected=100.0
+specificity_sum_with_v1_18.8=100.0
+control_factuality_sum=100.0

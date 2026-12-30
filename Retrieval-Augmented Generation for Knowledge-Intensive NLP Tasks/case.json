@@ -1,0 +1,34 @@
+{
+  "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2005.11401",
+  "pinned_ref": "arXiv:2005.11401v4",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [
+    "https://www.bloss0m.com/en/paper-reading/31-retrieval-augmented-generation/"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 4 Specificity column sums to 16.8+37.4+11.8+6.9+20.1=93.0%, 7.0 points short of 100 (rounding of five one-decimal values explains at most 0.25). In v1 the Both-good specificity value was 18.8 and the column summed to 100.0, suggesting a transcription error. Section 4.3 text also says both factual in a further 17% vs Table 4 Both-good factuality 11.7%.",
+    "control": "Table 4 Factuality column sums to 7.1+42.7+11.7+17.7+20.8=100.0; MS-MARCO gains 2.6/2.6 and FEVER gaps 4.3/2.7 in the text match Table 2.",
+    "data_integrity": "Exact addition of printed percentages; v1 comparison identifies the likely corrected value."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 4 of arXiv:2005.11401v4: Specificity Both good 11.8% (column total 93.0%); Section 4.3 text: both factual in a further 17%.",
+    "corrected_statement": "Specificity Both good appears to be 18.8% as in v1, making the column sum 100.0%; the factuality both-good share in Table 4 is 11.7%, not 17%. Formalization is out of scope: table arithmetic.",
+    "formal_z3": false
+  }
+}

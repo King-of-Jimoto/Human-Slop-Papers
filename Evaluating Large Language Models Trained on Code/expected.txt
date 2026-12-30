@@ -1,0 +1,3 @@
+gptj_pass1_table=11.62 rounds_to=11.6 claimed=11.4
+codex12b_pass100_table=72.31 rounds_to=72.3 claimed=70.2
+control_codex12b_pass1=28.81 rounds_to=28.8 claimed=28.8
