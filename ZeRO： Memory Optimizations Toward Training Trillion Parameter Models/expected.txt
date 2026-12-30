@@ -1,0 +1,4 @@
+40B printed H=4096: 12*L*H^2 = 17.7B
+60B printed H=4096: 12*L*H^2 = 26.6B
+40B corrected H=6144: 12*L*H^2 = 39.9B
+60B corrected H=6144: 12*L*H^2 = 59.8B

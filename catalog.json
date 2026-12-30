@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -482,6 +482,17 @@
       "repro_kind": "stdlib"
     },
     {
+      "folder": "Language Models are Unsupervised Multitask Learners",
+      "title": "Language Models are Unsupervised Multitask Learners",
+      "category": "benchmark",
+      "status": "upstream-fixed",
+      "source_url": "https://openai.com/index/better-language-models/",
+      "pinned_ref": "Radford et al. 2019 Table 2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "Layer Normalization",
       "title": "Layer Normalization",
       "category": "numerics",
@@ -735,6 +746,17 @@
         "https://github.com/huggingface/transformers/pull/49721"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Neural Machine Translation of Rare Words with Subword Units",
+      "title": "Neural Machine Translation of Rare Words with Subword Units",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1508.07909",
+      "pinned_ref": "arXiv:1508.07909v5",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "ORPO： Monolithic Preference Optimization without Reference Model",
@@ -1352,6 +1374,17 @@
       "pinned_ref": "arXiv:2304.12244v3",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "ZeRO： Memory Optimizations Toward Training Trillion Parameter Models",
+      "title": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models",
+      "category": "benchmark",
+      "status": "upstream-fixed",
+      "source_url": "https://arxiv.org/abs/1910.02054",
+      "pinned_ref": "arXiv:1910.02054v3",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）",

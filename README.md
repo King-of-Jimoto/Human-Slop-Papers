@@ -27,12 +27,12 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 項目 | 件数・内訳 |
 |---|---|
 | 作成・確認状況 | **AI による自動作成のみ（人手レビュー未実施）** |
-| 収録件数（優先／既知の区分） | 全 **125 件** — 未確認・数理的性質 **81 件**（本文表示） / 既知・既報・修正済 **44 件**（ドロップダウン格納） |
-| 区分内訳 | 実装 54 / ベンチマーク・表 26 / 数式・証明 36 / 数値計算 9 |
-| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **7** |
-| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 50 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
-| 再現環境 | Python 標準ライブラリのみ 66 / PyTorch CPU 19 / 外部パッケージ・データ要 40 |
-| 上流状況の内訳 | 未確認 61 / 数理的性質 20 / 既報（関連 Issue あり） 29 / 既知の制約 11 / 後版で修正済 4 |
+| 収録件数（優先／既知の区分） | 全 **128 件** — 未確認・数理的性質 **82 件**（本文表示） / 既知・既報・修正済 **46 件**（ドロップダウン格納） |
+| 区分内訳 | 実装 54 / ベンチマーク・表 29 / 数式・証明 36 / 数値計算 9 |
+| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **10** |
+| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 53 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
+| 再現環境 | Python 標準ライブラリのみ 69 / PyTorch CPU 19 / 外部パッケージ・データ要 40 |
+| 上流状況の内訳 | 未確認 62 / 数理的性質 20 / 既報（関連 Issue あり） 29 / 既知の制約 11 / 後版で修正済 6 |
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（2 ケース：再現 2 / 一部再現 0 / 非再現 0 / 修正済 0） |
 
 <details>
@@ -52,7 +52,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>未確認候補・数理的性質の一覧表（81 件・AI 仮影響度順・人手未確認）</summary>
+<summary>未確認候補・数理的性質の一覧表（82 件・AI 仮影響度順・人手未確認）</summary>
 
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
@@ -134,14 +134,15 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 76 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | 数理的性質 |
 | 77 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
 | 78 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
-| 79 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 80 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 81 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 79 | `Low` | [Neural Machine Translation of Rare Words with Subword Units](Neural%20Machine%20Translation%20of%20Rare%20Words%20with%20Subword%20Units/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 80 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 81 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 82 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
 
 </details>
 
 <details>
-<summary>既知・既報・後版で修正済の一覧表（44 件：既報 29 / 既知の制約 11 / 後版で修正済 4）</summary>
+<summary>既知・既報・後版で修正済の一覧表（46 件：既報 29 / 既知の制約 11 / 後版で修正済 6）</summary>
 
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
@@ -189,6 +190,8 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 42 | `Medium` | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | 既報 |
 | 43 | `Medium` | [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Llama3Table5.lean) | — | `stdlib` | 既報 |
 | 44 | `Medium` | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | 既報 |
+| 45 | `Low` | [Language Models are Unsupervised Multitask Learners](Language%20Models%20are%20Unsupervised%20Multitask%20Learners/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 後版で修正済 |
+| 46 | `Low` | [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](ZeRO%EF%BC%9A%20Memory%20Optimizations%20Toward%20Training%20Trillion%20Parameter%20Models/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 後版で修正済 |
 
 </details>
 <!-- AUTO-CATALOG:END -->
@@ -196,9 +199,9 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 <!-- AUTO-SECTIONS:START -->
 <a id="paper-cases"></a>
 
-## 1. 論文の数式・表に関する確認候補（全 63 件）
+## 1. 論文の数式・表に関する確認候補（全 65 件）
 
-> _未確認・数理的性質 **46 件**を本文に表示し、既知・既報・後版で修正済 **17 件**は各小節のドロップダウンに格納しています。すべて AI 作成・人手未確認の候補ですので、原典と再現コードをご確認ください。_
+> _未確認・数理的性質 **47 件**を本文に表示し、既知・既報・後版で修正済 **18 件**は各小節のドロップダウンに格納しています。すべて AI 作成・人手未確認の候補ですので、原典と再現コードをご確認ください。_
 
 ### 数式・定理・証明の反例候補（未確認・数理的性質 25 / 既知・既報・修正済 11）
 
@@ -245,7 +248,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 </details>
 
-### 公開論文の掲載表・数値の整合性候補（未確認・数理的性質 16 / 既知・既報・修正済 2）
+### 公開論文の掲載表・数値の整合性候補（未確認・数理的性質 17 / 既知・既報・修正済 3）
 
 - `[High]` [GPQA： A Graduate-Level Google-Proof Q&A Benchmark](GPQA%EF%BC%9A%20A%20Graduate-Level%20Google-Proof%20Q%26A%20Benchmark/)（Lean 4 · 未確認） — 同じ検証者精度が Table 2 と Table 5 の 6 セルで食い違っている可能性。
 - `[High]` [Gemma 3 Technical Report](Gemma%203%20Technical%20Report/)（Lean 4 · 未確認） — Table 6 と Table 18 で、同一モデルの LiveCodeBench・HiddenMath 数値が食い違っている可能性。
@@ -261,14 +264,16 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 - `[Medium]` [Qwen2 Technical Report](Qwen2%20Technical%20Report/)（Lean 4 · 未確認） — Table 13 の GPT-3.5-Turbo-1106 平均（3.16）が、同列 10 言語スコアの平均（3.263）と異なる可能性。
 - `[Medium]` [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/)（Lean 4 · 未確認） — Table の 7B-Instruct CoT 平均（62.9）が 7 項目平均（63.29）と異なり、本文とも 0.1 ずれる可能性。
 - `[Medium]` [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/)（Lean 4 · 未確認） — Table A3 の 175B 行 FLOPs（`1.26e+24`）が、同行トークン数からの `6ND`（`1.26e+25`）と 1 桁異なる可能性。
+- `[Low]` [Neural Machine Translation of Rare Words with Subword Units](Neural%20Machine%20Translation%20of%20Rare%20Words%20with%20Subword%20Units/)（未確認） — 「rare と unseen でテスト集合の 9-11%」は OOV の二重計上で、正しくは 6.6-9.8% の可能性がある。
 - `[Low]` [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/)（未確認） — §4.2 のBERT速度比較はPost-LN/Pre-LNが入れ替わっており、字面ではPre-LNが40%遅いことになる可能性がある。
 - `[Low]` [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/)（未確認） — 要旨の「80% and 450% longer」は単一の設定では両立せず、`r=0.1` では 80% と約603% になる可能性がある。
 
 <details>
-<summary>既知・既報・修正済（2 件：既報 2）</summary>
+<summary>既知・既報・修正済（3 件：既報 2 / 後版で修正済 1）</summary>
 
 - `[High]` [GPT-4 Technical Report](GPT-4%20Technical%20Report/)（Lean 4 · 既報） — Table 10 の USA Biolympiad 行で、汚染率 3.00%（150 問中 4.5 問）と全体スコアが整合しない可能性。
 - `[Medium]` [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/)（Lean 4 · 既報） — Table 5 の Faulty GPU 割合（30.1%）が `148/419 = 35.3%` と異なり、合計も 94.9% になる可能性。
+- `[Low]` [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](ZeRO%EF%BC%9A%20Memory%20Optimizations%20Toward%20Training%20Trillion%20Parameter%20Models/)（後版で修正済） — Table 4 の 40B / 60B 行の hidden size 4096 は誤りで、正しくは 6144 の可能性がある（SC20 版では修正済み）。
 
 </details>
 
@@ -292,9 +297,9 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 <a id="impl-cases"></a>
 
-## 2. 公開実装・評価ハーネスに関する確認候補（全 62 件）
+## 2. 公開実装・評価ハーネスに関する確認候補（全 63 件）
 
-> _未確認・数理的性質 **35 件**を本文に表示し、既知・既報・後版で修正済 **27 件**は各小節のドロップダウンに格納しています。いずれも対象バージョン依存の確認候補（AI 作成・人手未確認）です。_
+> _未確認・数理的性質 **35 件**を本文に表示し、既知・既報・後版で修正済 **28 件**は各小節のドロップダウンに格納しています。いずれも対象バージョン依存の確認候補（AI 作成・人手未確認）です。_
 
 ### 正規化・損失・最適化（未確認・数理的性質 4 / 既知・既報・修正済 2）
 
@@ -395,20 +400,21 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 </details>
 
-### ベンチマーク・採点（未確認・数理的性質 3 / 既知・既報・修正済 5）
+### ベンチマーク・採点（未確認・数理的性質 3 / 既知・既報・修正済 6）
 
 - **`[Critical]`** [EvalPlus（Mbpp 164・295の恒真式パス）](EvalPlus%EF%BC%88Mbpp%20164%E3%83%BB295%E3%81%AE%E6%81%92%E7%9C%9F%E5%BC%8F%E3%83%91%E3%82%B9%EF%BC%89/)（Lean 4 · 未確認） — 特殊オラクルの `exact_match or True` 等により、誤った解答も正解扱いになる可能性。
 - **`[Critical]`** [SimpleQA（openai simple-evalsの判定反転）](SimpleQA%EF%BC%88openai%20simple-evals%E3%81%AE%E5%88%A4%E5%AE%9A%E5%8F%8D%E8%BB%A2%EF%BC%89/)（Lean 4 · 未確認） — 採点用正規表現が単語内の文字に誤一致し、`CORRECT` と `NOT_ATTEMPTED` が入れ替わる可能性。
 - `[High]` [RULER](RULER%EF%BC%9A%20What%27s%20the%20Real%20Context%20Size%20of%20Your%20Long-Context%20Language%20Models%EF%BC%9F/)（Lean 4 · 未確認） — 一部の頻度課題が、単語を数えずに位置情報だけで解けてしまう可能性。
 
 <details>
-<summary>既知・既報・修正済（5 件：既報 3 / 既知の制約 2）</summary>
+<summary>既知・既報・修正済（6 件：既報 3 / 既知の制約 2 / 後版で修正済 1）</summary>
 
 - `[High]` [BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）](BIG-Bench%20Hard%EF%BC%88lm-eval-harness%E3%81%AEbbh_cot_fewshot%E6%8A%BD%E5%87%BA%E5%88%87%E3%82%8A%E8%A9%B0%E3%82%81%EF%BC%89/)（Lean 4 · 既報） — 末尾 1 文字を要求する正規表現により、正解 `123` が `12` と切り詰められる可能性（関連 #4720）。
 - `[High]` [IFEval](Instruction-Following%20Evaluation%20for%20Large%20Language%20Models/)（Lean 4 · Rocq · 既報） — 言語判定に失敗した出力が、厳格な言語指定チェックを通過してしまう可能性。
 - `[High]` [LiveCodeBench（入力エコー除外による分母縮小・pass@k未ガード）](LiveCodeBench%EF%BC%88%E5%85%A5%E5%8A%9B%E3%82%A8%E3%82%B3%E3%83%BC%E9%99%A4%E5%A4%96%E3%81%AB%E3%82%88%E3%82%8B%E5%88%86%E6%AF%8D%E7%B8%AE%E5%B0%8F%E3%83%BBpass%40k%E6%9C%AA%E3%82%AC%E3%83%BC%E3%83%89%EF%BC%89/)（既報） — 部分一致除外で分母が縮小し、`k > n` でも `pass@k` が `1.0` を返す可能性（#158・#187）。
 - `[High]` [LongBench](LongBench%EF%BC%9A%20A%20Bilingual%2C%20Multitask%20Benchmark%20for%20Long%20Context%20Understanding/)（Lean 4 · Rocq · 既知の制約） — 参照コードそのものを予測として渡しても、採点結果が 0 になり得る仕様制約。
 - `[High]` [MMLU-Pro](MMLU-Pro%EF%BC%9A%20A%20More%20Robust%20and%20Challenging%20Multi-Task%20Language%20Understanding%20Benchmark/)（Lean 4 · Rocq · 既知の制約） — 誤答のみ再試行するオプションが正解ラベルを参照する仕様で、評価に影響し得る。
+- `[Low]` [Language Models are Unsupervised Multitask Learners](Language%20Models%20are%20Unsupervised%20Multitask%20Learners/)（後版で修正済） — Table 2 のパラメータ数 117M / 345M / 762M / 1542M は誤りで、正しくは 124M / 355M / 774M / 1558M（著者 README で認め済みの既知 errata）。
 
 </details>
 <!-- AUTO-SECTIONS:END -->
@@ -418,7 +424,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 ## 検証の仕組みとクイック確認
 
 - **フォルダ構成:** 各フォルダは論文・プロジェクトの題名に対応し（コロンと疑問符は全角）、`README.md`・`case.json`・再現スクリプト・比較対照・`verification.svg` を収録しています。
-- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全151出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
+- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全154出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
 - **対象外（主張しないこと）:** 探索的な確認候補の記録であり、研究不正の有無、実運用での発生頻度、公開ベンチマーク順位への影響は判断しません。
 
 Python 3.10 以降で、リポジトリ直下から基本検証を一括実行できます：

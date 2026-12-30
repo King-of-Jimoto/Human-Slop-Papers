@@ -1,0 +1,2 @@
+EN->DE: rare=6.6% rare+OOV(double-counted)=9.2%
+EN->RU: rare=9.8% rare+OOV(double-counted)=11.3%

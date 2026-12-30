@@ -1,0 +1,32 @@
+{
+  "title": "Neural Machine Translation of Rare Words with Subword Units",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1508.07909",
+  "pinned_ref": "arXiv:1508.07909v5",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Text says rare and unseen words 'only constitute 9-11% of the test sets'. Tables 2/3: EN->DE n=44085, rare=2900 (6.6%), OOV=1168; EN->RU n=55654, rare=5442 (9.8%), OOV=851. Rare means outside the top 50,000 training types and OOV means absent from training, so OOV is a subset of rare; adding them (9.2% / 11.3%) double-counts and reproduces the printed 9-11% range.",
+    "control": "The correct shares are the rare shares alone: 6.6% (EN->DE) and 9.8% (EN->RU), i.e. a 6.6-9.8% range. The table counts themselves are internally consistent; only the prose range adds the subset twice.",
+    "data_integrity": "Exact arithmetic on the printed Table 2/3 counts; subset relation follows from the printed definitions."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "arXiv:1508.07909v5 states that rare and unseen words constitute 9-11% of the test sets.",
+    "corrected_statement": "Rare words (which include all OOVs) are 6.6% of EN->DE and 9.8% of EN->RU test words, a 6.6-9.8% range; 9-11% results from adding the OOV subset a second time. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

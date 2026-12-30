@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="256" viewBox="0 0 760 256">
+<rect width="760" height="256" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">ZeRO Table 4: params from printed H</text>
+<text x="20" y="76" font-size="14" fill="#222">40B H=4096</text>
+<rect x="230" y="60" width="112" height="24" fill="#c62828"/>
+<text x="352" y="76" font-size="14" fill="#222">17.7B</text>
+<text x="20" y="120" font-size="14" fill="#222">60B H=4096</text>
+<rect x="230" y="104" width="169" height="24" fill="#c62828"/>
+<text x="409" y="120" font-size="14" fill="#222">26.6B</text>
+<text x="20" y="164" font-size="14" fill="#222">40B H=6144</text>
+<rect x="230" y="148" width="253" height="24" fill="#2e7d32"/>
+<text x="493" y="164" font-size="14" fill="#222">39.9B</text>
+<text x="20" y="208" font-size="14" fill="#222">60B H=6144</text>
+<rect x="230" y="192" width="380" height="24" fill="#2e7d32"/>
+<text x="620" y="208" font-size="14" fill="#222">59.8B</text>
+</svg>
