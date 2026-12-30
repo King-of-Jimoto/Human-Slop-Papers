@@ -1,0 +1,32 @@
+{
+  "title": "PaLM: Scaling Language Modeling with Pathways",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2204.02311",
+  "pinned_ref": "arXiv:2204.02311v5",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 6.4: PaLM-Coder used 50 times less Python code than Codex. Table 11 amounts are Codex 100B vs PaLM 2.7B Python tokens, ratio 37.0, not 50. Section 8/Table 18 equal positive/negative counts also fail: 8B has 4 positive 6 negative, 540B has 4 positive 5 negative 1 zero.",
+    "control": "39B x 7% = 2.73B matches the 2.7B Python amount, and PaLM-Coder total 46.8B is consistent, isolating the error to the 50x headline (and the sign-count sentence).",
+    "data_integrity": "Arithmetic on amounts printed in Table 11 and sign counts in Table 18."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 6.4 of arXiv:2204.02311v5: PaLM-Coder used 50 times less Python code than Codex; Section 8: equal numbers of positive and negative differences in Table 18.",
+    "corrected_statement": "100B/2.7B = 37 times less Python code. Table 18 signs are 8B: 4+/6-, 540B: 4+/5-/1 zero, not equal. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

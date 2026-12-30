@@ -1,0 +1,32 @@
+{
+  "title": "Finetuned Language Models Are Zero-Shot Learners",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2109.01652",
+  "pinned_ref": "arXiv:2109.01652v5",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3 says FLAN with best dev template beats few-shot GPT-3 on 10 datasets; counting wins in the appendix tables gives 12 (10 is the average-template count). GLaM 13/19 is 12/19 from the tables, and Appendix Table 3 translation average 30.7 disagrees with v5 Table 1 average 31.0 (30.7 matches the v4 values).",
+    "control": "Zero-shot GPT-3 comparison 20/25 in the same section counts correctly from the tables.",
+    "data_integrity": "Win counts and averages recomputed from the paper's own tables; v4/v5 values compared."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 3 of arXiv:2109.01652v5: FLAN (best dev template) outperforms few-shot GPT-3 on 10 datasets; GLaM comparison 13/19; Appendix Table 3 translation average 30.7.",
+    "corrected_statement": "Best-template wins over few-shot GPT-3 are 12 datasets (10 is the average-template count); GLaM is 12/19; translation average in v5 is 31.0. Formalization is out of scope because this is table counting/averaging.",
+    "formal_z3": false
+  }
+}
