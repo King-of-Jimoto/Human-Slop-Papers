@@ -16,11 +16,12 @@
 - [findings/README.md](findings/README.md): Maintainer-reviewed PaperCVE evidence archive
 - [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records
 
-## Cases (125)
+## Cases (128)
 > Notice: All entries below were generated and classified by AI without human review; treat them as conditional candidate leads, not confirmed defects.
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.06364
 - [Adam: A Method for Stochastic Optimization](Adam%EF%BC%9A%20A%20Method%20for%20Stochastic%20Optimization/README.md) [math | known-limitation | stdlib] — https://arxiv.org/abs/1412.6980
+- [An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale](An%20Image%20is%20Worth%2016x16%20Words%EF%BC%9A%20Transformers%20for%20Image%20Recognition%20at%20Scale/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2010.11929
 - [Attention Is All You Need](Attention%20Is%20All%20You%20Need/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/1706.03762
 - [Auto-Encoding Variational Bayes](Auto-Encoding%20Variational%20Bayes/README.md) [math | upstream-fixed | stdlib] — https://arxiv.org/abs/1312.6114
 - [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/README.md) [implementation | known-limitation | stdlib] — https://arxiv.org/abs/2106.13008
@@ -106,6 +107,7 @@
 - [REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](REINFORCE%2B%2B%EF%BC%9A%20Stabilizing%20Critic-Free%20Policy%20Optimization%20with%20Global%20Advantage%20Normalization/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2501.03262
 - [RULER: What's the Real Context Size of Your Long-Context Language Models?](RULER%EF%BC%9A%20What%27s%20the%20Real%20Context%20Size%20of%20Your%20Long-Context%20Language%20Models%EF%BC%9F/README.md) [benchmark | unreported | external-data] — https://arxiv.org/abs/2404.06654
 - [Representation Learning with Contrastive Predictive Coding](Representation%20Learning%20with%20Contrastive%20Predictive%20Coding/README.md) [math | upstream-fixed | stdlib] — https://arxiv.org/abs/1807.03748
+- [RoBERTa: A Robustly Optimized BERT Pretraining Approach](RoBERTa%EF%BC%9A%20A%20Robustly%20Optimized%20BERT%20Pretraining%20Approach/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/1907.11692
 - [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/2104.09864
 - [Robust Speech Recognition via Large-Scale Weak Supervision](Robust%20Speech%20Recognition%20via%20Large-Scale%20Weak%20Supervision/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/2212.04356
 - [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/1910.07467
@@ -114,6 +116,7 @@
 - [SciPy orthogonal_procrustes（整数行列での回転反転・スケール崩壊）](SciPy%20orthogonal_procrustes%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E5%9B%9E%E8%BB%A2%E5%8F%8D%E8%BB%A2%E3%83%BB%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E5%B4%A9%E5%A3%8A%EF%BC%89/README.md) [numerics | unreported | external-data] — https://github.com/scipy/scipy/blob/v1.18.1/scipy/linalg/_procrustes.py#L114
 - [SciPy quadratic_assignment（整数行列での桁溢れによる誤割当）](SciPy%20quadratic_assignment%EF%BC%88%E6%95%B4%E6%95%B0%E8%A1%8C%E5%88%97%E3%81%A7%E3%81%AE%E6%A1%81%E6%BA%A2%E3%82%8C%E3%81%AB%E3%82%88%E3%82%8B%E8%AA%A4%E5%89%B2%E5%BD%93%EF%BC%89/README.md) [numerics | unreported | external-data] — https://github.com/scipy/scipy/blob/v1.18.1/scipy/optimize/_qap.py#L195
 - [Score-Based Generative Modeling through Stochastic Differential Equations](Score-Based%20Generative%20Modeling%20through%20Stochastic%20Differential%20Equations/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2011.13456
+- [Self-Consistency Improves Chain of Thought Reasoning in Language Models](Self-Consistency%20Improves%20Chain%20of%20Thought%20Reasoning%20in%20Language%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2203.11171
 - [SimPER: A Minimalist Approach to Preference Alignment without Hyperparameters](SimPER%EF%BC%9A%20A%20Minimalist%20Approach%20to%20Preference%20Alignment%20without%20Hyperparameters/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2502.00883
 - [Simple and Effective Masked Diffusion Language Models](Simple%20and%20Effective%20Masked%20Diffusion%20Language%20Models/README.md) [math | upstream-fixed | stdlib] — https://arxiv.org/abs/2406.07524
 - [SimpleQA（openai simple-evalsの判定反転）](SimpleQA%EF%BC%88openai%20simple-evals%E3%81%AE%E5%88%A4%E5%AE%9A%E5%8F%8D%E8%BB%A2%EF%BC%89/README.md) [benchmark | unreported | stdlib] — https://github.com/openai/simple-evals/blob/652c89d0ca9df547706735883097e9537d40dc47/simpleqa_eval.py

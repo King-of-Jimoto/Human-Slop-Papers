@@ -1,0 +1,1 @@
+gain=6.6 claimed=6.8 max_with_rounding=6.70
