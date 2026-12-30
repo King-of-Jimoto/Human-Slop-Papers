@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -166,6 +166,17 @@
       "repro_kind": "torch-cpu"
     },
     {
+      "folder": "DeBERTa： Decoding-enhanced BERT with Disentangled Attention",
+      "title": "DeBERTa: Decoding-enhanced BERT with Disentangled Attention",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2006.03654",
+      "pinned_ref": "arXiv:2006.03654v6",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "Decoupled Weight Decay Regularization",
       "title": "Decoupled Weight Decay Regularization",
       "category": "numerics",
@@ -264,6 +275,17 @@
       "pinned_ref": "arXiv:1310.4546v1; Sec.2.3 Eq.(5)",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "ELECTRA： Pre-training Text Encoders as Discriminators Rather Than Generators",
+      "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2003.10555",
+      "pinned_ref": "arXiv:2003.10555v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
@@ -492,6 +514,17 @@
         "https://github.com/pytorch/pytorch/issues/211381"
       ],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Learning Transferable Visual Models From Natural Language Supervision",
+      "title": "Learning Transferable Visual Models From Natural Language Supervision",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2103.00020",
+      "pinned_ref": "arXiv:2103.00020v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）",

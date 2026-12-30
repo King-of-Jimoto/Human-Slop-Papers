@@ -1,0 +1,32 @@
+{
+  "title": "ELECTRA: Pre-training Text Encoders as Discriminators Rather Than Generators",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2003.10555",
+  "pinned_ref": "arXiv:2003.10555v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 8 compute multipliers: Small++ 3.3e19 FLOPs labeled 18x is 3.3e19/1.4e18=23.6x; Base++ labeled 182x is 235.7x. Section 1 footnote 1/20th the parameters is 14M/335M=1/23.9.",
+    "control": "Other Table 8 multiplier rows match their FLOPs ratios.",
+    "data_integrity": "Ratios recomputed from printed FLOPs and parameter counts."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 8 of arXiv:2003.10555v1: Small++ compute multiplier 18x, Base++ 182x.",
+    "corrected_statement": "Small++ is 23.6x and Base++ is 235.7x the reference compute. Formalization is out of scope because this is ratio arithmetic.",
+    "formal_z3": false
+  }
+}
