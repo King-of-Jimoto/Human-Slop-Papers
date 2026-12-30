@@ -1,0 +1,32 @@
+{
+  "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2010.11929",
+  "pinned_ref": "arXiv:2010.11929v2",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Appendix Table 6 hybrid exaFLOPs: 7 epochs 859, 14 epochs 1668; doubling 859 gives 1718, so one value is wrong (consistent 7-epoch value about 834). Section 4.2 all-tasks claim: ViT-L/16 in Table 2 is 5 wins 1 tie 1 loss (VTAB 76.28<76.29, ReaL tie).",
+    "control": "Other 7/14-epoch pairs in Appendix Table 6 double correctly.",
+    "data_integrity": "Doubling check on printed exaFLOPs; win/tie/loss count from Table 2."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Appendix Table 6 of arXiv:2010.11929v2: hybrid 859 exaFLOPs at 7 epochs and 1668 at 14 epochs; Section 4.2: outperforms on all tasks.",
+    "corrected_statement": "7-epoch hybrid compute consistent with 1668 is about 834 exaFLOPs; Table 2 record is 5 wins, 1 tie, 1 loss. Formalization is out of scope because this is table arithmetic/counting.",
+    "formal_z3": false
+  }
+}

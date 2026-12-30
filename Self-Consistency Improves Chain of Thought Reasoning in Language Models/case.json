@@ -1,0 +1,32 @@
+{
+  "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2203.11171",
+  "pinned_ref": "arXiv:2203.11171v4",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 3 UL2-20B ARC-challenge 42.9 to 49.5 labeled +6.8: difference is +6.6, and rounding bounds (42.85-42.95, 49.45-49.55) cap the gain below 6.7, so +6.8 is impossible. Section 3.2 gain ranges also disagree with Table 2.",
+    "control": "This is the only inconsistent cell among 60 checked Table 3 gains.",
+    "data_integrity": "Difference and rounding-interval arithmetic on printed values."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 3 of arXiv:2203.11171v4: UL2-20B ARC-challenge gain +6.8 (42.9 to 49.5).",
+    "corrected_statement": "The gain is +6.6; rounding cannot produce +6.8. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}
