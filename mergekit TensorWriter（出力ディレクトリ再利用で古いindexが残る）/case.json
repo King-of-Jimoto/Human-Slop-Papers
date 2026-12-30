@@ -1,0 +1,33 @@
+{
+  "title": "mergekit TensorWriter（出力ディレクトリ再利用で古いindexが残る）",
+  "category": "implementation",
+  "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/io/tensor_writer.py#L42",
+  "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+  "status": "unreported",
+  "severity": "high",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Python 3.10+ stdlib only. The script mirrors the pinned TensorWriter.finalize and ShardedTensorIndex.from_disk control flow with real stdlib safetensors files; it does not import mergekit (which needs torch/transformers/safetensors). To inspect or run mergekit itself, clone https://github.com/arcee-ai/mergekit and checkout add55c029182bbbc6f45b8867eee160ff0195bfe. A real-mergekit CPU run is provided in real_reproduce.py (mergekit 0.1.5 at the pinned commit, torch 2.16.0+cpu, transformers 5.27.1, safetensors 0.8.0) with captured output real_expected.txt."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Synthetic F32 tensors (old=1.0, new=2.0): after 2-shard->1-shard re-merge, mergekit resolver reads the stale index shard (w=1.000000) while the HF resolver reads new model.safetensors (w=2.000000), max_abs_diff=1.000000; reverse direction (old 1-shard -> new 2-shard) gives mergekit w=2.000000 vs HF w=1.000000, max_abs_diff=1.000000. Real mergekit run (real_reproduce.py, synthetic 42-vocab 2-layer Llama, 21 tensors, 16-shard vs 1-shard): direction A mergekit_q_proj_mean=1.000000 vs hf_q_proj_mean=2.000000, direction B mergekit=2.000000 vs HF=1.000000, max_abs_diff_all_tensors=1.000000; both empty-directory controls 0.000000.",
+    "control": "Fresh empty output directories for both directions: both consumers resolve to the same file and read w=2.000000, max_abs_diff=0.000000 (control_a_same_resolver=True, control_b_same_resolver=True).",
+    "data_integrity": "Actual stdlib safetensors files are written to a temp directory; after reuse the directory contains two old shards, the new model.safetensors and the stale model.safetensors.index.json; old and new values are distinct and both tensor keys (w,b) are present. The script asserts the exact file list and values. The real run writes genuine mergekit safetensors, compares all 21 tensors between LazyTensorLoader and LlamaForCausalLM, and asserts stale-index/single-file coexistence and distinct values."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Reusing a merge output directory yields one model directory whose consumers agree: after a 2-shard merge followed by a 1-shard merge, both mergekit and Hugging Face loaders read the newly written model.safetensors.",
+    "corrected_statement": "TensorWriter never deletes prior files and writes an index only for multi-shard merges, so a stale model.safetensors.index.json survives; ShardedTensorIndex.from_disk follows any existing index while transformers prefers the single model.safetensors, and the two read different weights until the old index/shards are removed or a fresh output directory is used.",
+    "formal_z3": false
+  }
+}

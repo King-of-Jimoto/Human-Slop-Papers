@@ -1,0 +1,24 @@
+case=I-05 output config special-token IDs are not remapped (real mergekit)
+implementation=mergekit 0.1.5 at add55c029182bbbc6f45b8867eee160ff0195bfe via MergeConfiguration + run_merge
+env=python=3.12.3 torch=2.16.0+cpu transformers=5.27.1 safetensors=0.8.0 pydantic=2.14.4 tokenizers=0.23.3
+inputs=base(bos_token_id=1,eos_token_id=2,vocab_size=42) donor(bos_token_id=40,eos_token_id=41,vocab_size=42)
+base_tokenizer bos_token_id=1 eos_token_id=2 vocab_size=42
+donor_tokenizer bos_token_id=40 eos_token_id=41 vocab_size=42
+[case 1: tokenizer_source = donor model reference]
+output_config bos_token_id=1 eos_token_id=2 vocab_size=42
+output_tokenizer bos_token_id=40 eos_token_id=41 vocab_size=42
+bos_match=False
+eos_match=False
+config_eos_decodes_to=ordinary_1
+tokenizer_eos_decodes_to=</s>
+control_remapped bos_match=True eos_match=True (copying 40/41 into the config)
+[case 2: tokenizer_source = union over base + donor]
+union_output_config bos_token_id=1 eos_token_id=2 vocab_size=81
+union_output_tokenizer bos_token_id=1 eos_token_id=2 vocab_size=81
+union_bos_match=True
+union_eos_match=True
+union_embedding_rows=81
+union_embedding_rows_match_config_vocab_size=True
+integrity_vocab_size_synced=true
+integrity_special_ids_not_synced=true
+VERDICT: reproduced

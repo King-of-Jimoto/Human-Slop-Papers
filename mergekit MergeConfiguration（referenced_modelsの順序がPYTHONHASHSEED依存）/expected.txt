@@ -1,0 +1,14 @@
+case=I-04 referenced_models() set-to-list ordering
+mechanism=pinned referenced_models() body run on frozen mirrors of ModelReference/ModelPath (not a mergekit import)
+hash_backend=pydantic-frozen-basemodel
+input=models[aaa,bbb,ccc] base_model=None
+seed=1 vulnerable_order=bbb,aaa,ccc fixed_order=aaa,bbb,ccc
+seed=2 vulnerable_order=ccc,aaa,bbb fixed_order=aaa,bbb,ccc
+seed=3 vulnerable_order=aaa,bbb,ccc fixed_order=aaa,bbb,ccc
+seed=4 vulnerable_order=bbb,aaa,ccc fixed_order=aaa,bbb,ccc
+distinct_vulnerable_orders=3
+vulnerable_orders_differ=True
+fixed_order_identical_across_seeds=True
+all_vulnerable_orders_are_permutations=true
+all_fixed_orders_preserve_input=true
+VERDICT: reproduced

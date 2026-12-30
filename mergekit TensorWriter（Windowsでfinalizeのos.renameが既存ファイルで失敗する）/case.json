@@ -1,0 +1,33 @@
+{
+  "title": "mergekit TensorWriter（Windowsでfinalizeのos.renameが既存ファイルで失敗する）",
+  "category": "implementation",
+  "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/io/tensor_writer.py#L165-L168",
+  "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+  "status": "unreported",
+  "severity": "high",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Python 3.10+ stdlib only. The script mirrors the pinned finalize rename sequence and emulates the Windows destination-exists rule (FileExistsError) on non-Windows hosts, with real POSIX os.rename as control. The real Windows run needs a Windows host plus mergekit at add55c029182bbbc6f45b8867eee160ff0195bfe and torch/transformers/safetensors. real_reproduce.py runs the real pinned mergekit on Linux/POSIX with a spy on os.rename, records real_expected.txt, and separates POSIX overwrite (observed) from Windows FileExistsError (not observed on Linux)."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Windows-semantics second merge into the same directory writes model-1.safetensors (w=2.000000) and then finalize raises FileExistsError; the old model.safetensors still holds w=1.000000. The POSIX os.rename control succeeds and leaves model.safetensors w=2.000000; the fresh-directory Windows control succeeds with w=2.000000. Real mergekit on Linux (real_reproduce.py): second rename model-1.safetensors->model.safetensors had dst_exists=True and succeeded, leaving model.safetensors q_proj mean=2.000000; windows_file_exists_error_observed_on_this_host=false.",
+    "control": "Same sequence with real POSIX os.rename overwrites the destination (second_merge=ok, only model.safetensors, w=2.000000); Windows semantics into a fresh directory also succeeds (merge=ok, w=2.000000).",
+    "data_integrity": "Real on-disk minimal F32 safetensors files in a temp directory; after the failed finalize both model.safetensors (1.0) and the leftover model-1.safetensors (2.0) exist with distinct values, while controls leave one file. The script asserts file lists and values. In the real run the spy confirms the destination exists at the second rename, model-1.safetensors is consumed, and the overwritten model.safetensors holds the new value 2.000000."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "TensorWriter.finalize can rewrite an existing output directory on any platform: os.rename('model-1.safetensors', 'model.safetensors') succeeds even when model.safetensors already exists.",
+    "corrected_statement": "On Windows os.rename raises FileExistsError (WinError 183) when the destination exists, so a second merge with the same shard count aborts in finalize after all compute, leaving the old model.safetensors and a new model-1.safetensors; os.replace (plus unique temporary names) is required for atomic overwrite.",
+    "formal_z3": false
+  }
+}

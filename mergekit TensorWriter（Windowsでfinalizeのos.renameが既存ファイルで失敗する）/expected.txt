@@ -1,0 +1,20 @@
+case=I-02 Windows os.rename in TensorWriter.finalize
+mechanism=pinned finalize rename sequence mirrored; Windows os.rename semantics emulated (raises FileExistsError when destination exists)
+[windows semantics, same output directory]
+first_merge=ok
+first_model_w=1.000000
+second_merge=FileExistsError
+second_model_w_after_failure=1.000000
+leftover_temp_w=2.000000
+leftover_files=model-1.safetensors,model.safetensors
+[posix control, same output directory]
+first_merge=ok
+second_merge=ok
+posix_model_w_after_second_merge=2.000000
+posix_files=model.safetensors
+[windows semantics, fresh output directory]
+merge=ok
+fresh_model_w=2.000000
+integrity_old_and_new_values_distinct=true
+integrity_windows_failure_leaves_temp_file=true
+VERDICT: reproduced

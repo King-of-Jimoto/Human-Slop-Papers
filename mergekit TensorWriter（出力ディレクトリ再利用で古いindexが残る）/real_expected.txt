@@ -1,0 +1,43 @@
+case=I-01 stale index after output-directory reuse (real mergekit)
+implementation=mergekit 0.1.5 at add55c029182bbbc6f45b8867eee160ff0195bfe via MergeConfiguration + run_merge
+env=python=3.12.3 torch=2.16.0+cpu transformers=5.27.1 safetensors=0.8.0 pydantic=2.14.4 tokenizers=0.23.3
+inputs=two synthetic LlamaConfig models (vocab_size=42,hidden_size=32,num_hidden_layers=2,21 tensors) old=1.0 new=2.0
+[direction A: old multi-shard merge -> new single-shard merge into same dir]
+files_after=config.json,model-00001-of-00016.safetensors,model-00002-of-00016.safetensors,model-00003-of-00016.safetensors,model-00004-of-00016.safetensors,model-00005-of-00016.safetensors,model-00006-of-00016.safetensors,model-00007-of-00016.safetensors,model-00008-of-00016.safetensors,model-00009-of-00016.safetensors,model-00010-of-00016.safetensors,model-00011-of-00016.safetensors,model-00012-of-00016.safetensors,model-00013-of-00016.safetensors,model-00014-of-00016.safetensors,model-00015-of-00016.safetensors,model-00016-of-00016.safetensors,model.safetensors,model.safetensors.index.json,tokenizer.json,tokenizer_config.json
+mergekit_source=model.safetensors.index.json -> model-00008-of-00016.safetensors
+mergekit_q_proj_mean=1.000000
+hf_resolved_file=model.safetensors
+hf_q_proj_mean=2.000000
+max_abs_diff_all_tensors=1.000000
+output_config_vocab_size=42
+tensor_count=21
+[control A: new single-shard merge into empty dir]
+files_after=config.json,model.safetensors,tokenizer.json,tokenizer_config.json
+mergekit_source=model.safetensors -> model.safetensors
+mergekit_q_proj_mean=2.000000
+hf_resolved_file=model.safetensors
+hf_q_proj_mean=2.000000
+max_abs_diff_all_tensors=0.000000
+output_config_vocab_size=42
+tensor_count=21
+[direction B: old single-shard merge -> new multi-shard merge into same dir]
+files_after=config.json,model-00001-of-00016.safetensors,model-00002-of-00016.safetensors,model-00003-of-00016.safetensors,model-00004-of-00016.safetensors,model-00005-of-00016.safetensors,model-00006-of-00016.safetensors,model-00007-of-00016.safetensors,model-00008-of-00016.safetensors,model-00009-of-00016.safetensors,model-00010-of-00016.safetensors,model-00011-of-00016.safetensors,model-00012-of-00016.safetensors,model-00013-of-00016.safetensors,model-00014-of-00016.safetensors,model-00015-of-00016.safetensors,model-00016-of-00016.safetensors,model.safetensors,model.safetensors.index.json,tokenizer.json,tokenizer_config.json
+mergekit_source=model.safetensors.index.json -> model-00008-of-00016.safetensors
+mergekit_q_proj_mean=2.000000
+hf_resolved_file=model.safetensors
+hf_q_proj_mean=1.000000
+max_abs_diff_all_tensors=1.000000
+output_config_vocab_size=42
+tensor_count=21
+[control B: new multi-shard merge into empty dir]
+files_after=config.json,model-00001-of-00016.safetensors,model-00002-of-00016.safetensors,model-00003-of-00016.safetensors,model-00004-of-00016.safetensors,model-00005-of-00016.safetensors,model-00006-of-00016.safetensors,model-00007-of-00016.safetensors,model-00008-of-00016.safetensors,model-00009-of-00016.safetensors,model-00010-of-00016.safetensors,model-00011-of-00016.safetensors,model-00012-of-00016.safetensors,model-00013-of-00016.safetensors,model-00014-of-00016.safetensors,model-00015-of-00016.safetensors,model-00016-of-00016.safetensors,model.safetensors.index.json,tokenizer.json,tokenizer_config.json
+mergekit_source=model.safetensors.index.json -> model-00008-of-00016.safetensors
+mergekit_q_proj_mean=2.000000
+hf_resolved_file=model.safetensors.index.json
+hf_q_proj_mean=2.000000
+max_abs_diff_all_tensors=0.000000
+output_config_vocab_size=42
+tensor_count=21
+integrity_old_and_new_distinct=true
+integrity_stale_index_and_new_single_coexist=true
+VERDICT: reproduced

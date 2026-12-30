@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 129,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -1364,6 +1364,50 @@
         "https://github.com/bitsandbytes-foundation/bitsandbytes/issues/1992"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "mergekit MergeConfiguration（referenced_modelsの順序がPYTHONHASHSEED依存）",
+      "title": "mergekit MergeConfiguration（referenced_modelsの順序がPYTHONHASHSEED依存）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/config.py#L122-L142",
+      "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+      "upstream_links": [],
+      "repro_kind": "external-data",
+      "severity": "medium"
+    },
+    {
+      "folder": "mergekit TensorWriter（Windowsでfinalizeのos.renameが既存ファイルで失敗する）",
+      "title": "mergekit TensorWriter（Windowsでfinalizeのos.renameが既存ファイルで失敗する）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/io/tensor_writer.py#L165-L168",
+      "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+      "upstream_links": [],
+      "repro_kind": "external-data",
+      "severity": "high"
+    },
+    {
+      "folder": "mergekit TensorWriter（出力ディレクトリ再利用で古いindexが残る）",
+      "title": "mergekit TensorWriter（出力ディレクトリ再利用で古いindexが残る）",
+      "category": "implementation",
+      "status": "unreported",
+      "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/io/tensor_writer.py#L42",
+      "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+      "upstream_links": [],
+      "repro_kind": "external-data",
+      "severity": "high"
+    },
+    {
+      "folder": "mergekit トークナイザ統合（出力configのspecial-token ID未remap）",
+      "title": "mergekit トークナイザ統合（出力configのspecial-token ID未remap）",
+      "category": "implementation",
+      "status": "upstream-reported",
+      "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/merge.py#L349-L366",
+      "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+      "upstream_links": [],
+      "repro_kind": "external-data",
+      "severity": "high"
     },
     {
       "folder": "verl（rollout_rs K1棄却サンプリングの境界反転）",

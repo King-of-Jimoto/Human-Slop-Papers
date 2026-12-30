@@ -1,0 +1,16 @@
+case=I-04 referenced_models() set-to-list ordering (real mergekit)
+implementation=mergekit.config.MergeConfiguration.referenced_models() at add55c029182bbbc6f45b8867eee160ff0195bfe (real package, no mirror)
+input=models[aaa,bbb,ccc] base_model=None
+seed=1 vulnerable_order=bbb,aaa,ccc fixed_order=aaa,bbb,ccc
+seed=2 vulnerable_order=ccc,aaa,bbb fixed_order=aaa,bbb,ccc
+seed=3 vulnerable_order=aaa,bbb,ccc fixed_order=aaa,bbb,ccc
+seed=4 vulnerable_order=bbb,aaa,ccc fixed_order=aaa,bbb,ccc
+env=python=3.12.3 pydantic=2.14.4
+distinct_vulnerable_orders=3
+vulnerable_orders_differ=True
+fixed_order_identical_across_seeds=True
+all_vulnerable_orders_are_permutations=true
+all_fixed_orders_preserve_input=true
+integrity_same_config_each_seed=true
+integrity_no_duplicates_or_missing=true
+VERDICT: reproduced

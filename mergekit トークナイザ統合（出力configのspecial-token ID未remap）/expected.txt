@@ -1,0 +1,15 @@
+case=I-05 output config special-token IDs are not remapped
+mechanism=pinned _model_out_config/_update_config_vocab flow mirrored with JSON config/tokenizer files (not a mergekit execution)
+base_model=base config bos_token_id=1 eos_token_id=2 vocab_size=8
+tokenizer_source=donor bos_token_id=40 eos_token_id=41 vocab_size=42
+output_config bos_token_id=1 eos_token_id=2 vocab_size=42
+output_tokenizer bos_token_id=40 eos_token_id=41 vocab_size=42
+bos_match=False
+eos_match=False
+vocab_size_updated=true
+config_eos_decodes_to=ordinary_2
+tokenizer_eos_decodes_to=</s>
+control_remapped bos_match=True eos_match=True
+integrity_vocab_size_synced=true
+integrity_special_ids_not_synced=true
+VERDICT: reproduced

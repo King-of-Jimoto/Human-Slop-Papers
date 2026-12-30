@@ -27,12 +27,12 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 項目 | 件数・内訳 |
 |---|---|
 | 作成・確認状況 | **AI による自動作成のみ（人手レビュー未実施）** |
-| 収録件数（優先／既知の区分） | 全 **125 件** — 未確認・数理的性質 **81 件**（本文表示） / 既知・既報・修正済 **44 件**（ドロップダウン格納） |
-| 区分内訳 | 実装 54 / ベンチマーク・表 26 / 数式・証明 36 / 数値計算 9 |
-| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **7** |
-| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 50 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
-| 再現環境 | Python 標準ライブラリのみ 66 / PyTorch CPU 19 / 外部パッケージ・データ要 40 |
-| 上流状況の内訳 | 未確認 61 / 数理的性質 20 / 既報（関連 Issue あり） 29 / 既知の制約 11 / 後版で修正済 4 |
+| 収録件数（優先／既知の区分） | 全 **129 件** — 未確認・数理的性質 **84 件**（本文表示） / 既知・既報・修正済 **45 件**（ドロップダウン格納） |
+| 区分内訳 | 実装 58 / ベンチマーク・表 26 / 数式・証明 36 / 数値計算 9 |
+| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **48** / `Medium`: **38** / `Low`: **7** |
+| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 54 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
+| 再現環境 | Python 標準ライブラリのみ 66 / PyTorch CPU 19 / 外部パッケージ・データ要 44 |
+| 上流状況の内訳 | 未確認 64 / 数理的性質 20 / 既報（関連 Issue あり） 30 / 既知の制約 11 / 後版で修正済 4 |
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（2 ケース：再現 2 / 一部再現 0 / 非再現 0 / 修正済 0） |
 
 <details>
@@ -52,7 +52,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>未確認候補・数理的性質の一覧表（81 件・AI 仮影響度順・人手未確認）</summary>
+<summary>未確認候補・数理的性質の一覧表（84 件・AI 仮影響度順・人手未確認）</summary>
 
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
@@ -103,45 +103,48 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 45 | `High` | [Transformers StopStringCriteria（トークン内部分一致による早期停止誤爆）](Transformers%20StopStringCriteria%EF%BC%88%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%86%85%E9%83%A8%E5%88%86%E4%B8%80%E8%87%B4%E3%81%AB%E3%82%88%E3%82%8B%E6%97%A9%E6%9C%9F%E5%81%9C%E6%AD%A2%E8%AA%A4%E7%88%86%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
 | 46 | `High` | [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](Tree%20of%20Thoughts%EF%BC%9A%20Deliberate%20Problem%20Solving%20with%20Large%20Language%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/ToTCrosswordsGRIM.lean) | — | `stdlib` | 未確認 |
 | 47 | `High` | [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/WizardLMGRIM.lean) | — | `stdlib` | 未確認 |
-| 48 | `Medium` | [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/AGIEvalTable2.lean) | — | `stdlib` | 未確認 |
-| 49 | `Medium` | [Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AuxLossFree.lean) · [Rocq](formal/rocq/AuxLossFree.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
-| 50 | `Medium` | [Contrastive Learning with Hard Negative Samples](Contrastive%20Learning%20with%20Hard%20Negative%20Samples/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/HardNegLipschitz.lean) | — | `stdlib` | 数理的性質 |
-| 51 | `Medium` | [DeepSeek-V3 Technical Report](DeepSeek-V3%20Technical%20Report/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/DeepSeekV3.lean) · [Rocq](formal/rocq/DeepSeekV3.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
-| 52 | `Medium` | [DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）](DeepSeek-V3.2%EF%BC%88DSA%20Indexer%20Top-K%E5%90%8C%E5%80%A4%E3%82%BF%E3%82%A4%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 53 | `Medium` | [Efficient Memory Management for Large Language Model Serving with PagedAttention](Efficient%20Memory%20Management%20for%20Large%20Language%20Model%20Serving%20with%20PagedAttention/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 54 | `Medium` | [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](GQA%EF%BC%9A%20Training%20Generalized%20Multi-Query%20Transformer%20Models%20from%20Multi-Head%20Checkpoints/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/GQA.lean) | — | `stdlib` | 数理的性質 |
-| 55 | `Medium` | [Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context](Gemini%201.5%EF%BC%9A%20Unlocking%20multimodal%20understanding%20across%20millions%20of%20tokens%20of%20context/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Gemini15TableGap.lean) | — | `stdlib` | 未確認 |
-| 56 | `Medium` | [Gemma 2： Improving Open Language Models at a Practical Size](Gemma%202%EF%BC%9A%20Improving%20Open%20Language%20Models%20at%20a%20Practical%20Size/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Gemma2TableAverage.lean) | — | `stdlib` | 未確認 |
-| 57 | `Medium` | [InternLM2 Technical Report](InternLM2%20Technical%20Report/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/InternLM2Table4.lean) | — | `stdlib` | 未確認 |
-| 58 | `Medium` | [Llama 2： Open Foundation and Fine-Tuned Chat Models](Llama%202%EF%BC%9A%20Open%20Foundation%20and%20Fine-Tuned%20Chat%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Llama2Table4.lean) | — | `stdlib` | 未確認 |
-| 59 | `Medium` | [LoRA: Low-Rank Adaptation of Large Language Models](LoRA%EF%BC%9A%20Low-Rank%20Adaptation%20of%20Large%20Language%20Models/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/LoRA.lean) | — | `stdlib` | 数理的性質 |
-| 60 | `Medium` | [Locally Typical Sampling](Locally%20Typical%20Sampling/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/TypicalSampling.lean) | — | `stdlib` | 数理的性質 |
-| 61 | `Medium` | [Mamba・Mamba2（past_key_valuesの無警告無視）](Mamba%E3%83%BBMamba2%EF%BC%88past_key_values%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%84%A1%E8%A6%96%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 62 | `Medium` | [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/) | `numerics` | 数値境界の挙動候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
-| 63 | `Medium` | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | 未確認 |
-| 64 | `Medium` | [Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device](Phi-3%20Technical%20Report%EF%BC%9A%20A%20Highly%20Capable%20Language%20Model%20Locally%20on%20Your%20Device/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Phi3TableAverage.lean) | — | `stdlib` | 未確認 |
-| 65 | `Medium` | [Proximal Policy Optimization Algorithms](Proximal%20Policy%20Optimization%20Algorithms/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 66 | `Medium` | [Qwen2 Technical Report](Qwen2%20Technical%20Report/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Qwen2Table13.lean) | — | `stdlib` | 未確認 |
-| 67 | `Medium` | [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Qwen25MathTableAvg.lean) | — | `stdlib` | 未確認 |
-| 68 | `Medium` | [REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](REINFORCE%2B%2B%EF%BC%9A%20Stabilizing%20Critic-Free%20Policy%20Optimization%20with%20Global%20Advantage%20Normalization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/ReinforcePPProof.lean) | — | `stdlib` | 数理的性質 |
-| 69 | `Medium` | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
-| 70 | `Medium` | [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/ChinchillaTableA3.lean) | — | `stdlib` | 未確認 |
-| 71 | `Medium` | [Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 72 | `Medium` | [Transformers RoPE（head_dim=Noneでのフォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 73 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 74 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
-| 75 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | 数理的性質 |
-| 76 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | 数理的性質 |
-| 77 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 78 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
-| 79 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 80 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 81 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 48 | `High` | [mergekit TensorWriter（Windowsでfinalizeのos.renameが既存ファイルで失敗する）](mergekit%20TensorWriter%EF%BC%88Windows%E3%81%A7finalize%E3%81%AEos.rename%E3%81%8C%E6%97%A2%E5%AD%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7%E5%A4%B1%E6%95%97%E3%81%99%E3%82%8B%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 49 | `High` | [mergekit TensorWriter（出力ディレクトリ再利用で古いindexが残る）](mergekit%20TensorWriter%EF%BC%88%E5%87%BA%E5%8A%9B%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%A7%E5%8F%A4%E3%81%84index%E3%81%8C%E6%AE%8B%E3%82%8B%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 50 | `Medium` | [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/AGIEvalTable2.lean) | — | `stdlib` | 未確認 |
+| 51 | `Medium` | [Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts](Auxiliary-Loss-Free%20Load%20Balancing%20Strategy%20for%20Mixture-of-Experts/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AuxLossFree.lean) · [Rocq](formal/rocq/AuxLossFree.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
+| 52 | `Medium` | [Contrastive Learning with Hard Negative Samples](Contrastive%20Learning%20with%20Hard%20Negative%20Samples/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/HardNegLipschitz.lean) | — | `stdlib` | 数理的性質 |
+| 53 | `Medium` | [DeepSeek-V3 Technical Report](DeepSeek-V3%20Technical%20Report/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/DeepSeekV3.lean) · [Rocq](formal/rocq/DeepSeekV3.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
+| 54 | `Medium` | [DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）](DeepSeek-V3.2%EF%BC%88DSA%20Indexer%20Top-K%E5%90%8C%E5%80%A4%E3%82%BF%E3%82%A4%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 55 | `Medium` | [Efficient Memory Management for Large Language Model Serving with PagedAttention](Efficient%20Memory%20Management%20for%20Large%20Language%20Model%20Serving%20with%20PagedAttention/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 56 | `Medium` | [GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints](GQA%EF%BC%9A%20Training%20Generalized%20Multi-Query%20Transformer%20Models%20from%20Multi-Head%20Checkpoints/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/GQA.lean) | — | `stdlib` | 数理的性質 |
+| 57 | `Medium` | [Gemini 1.5: Unlocking multimodal understanding across millions of tokens of context](Gemini%201.5%EF%BC%9A%20Unlocking%20multimodal%20understanding%20across%20millions%20of%20tokens%20of%20context/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Gemini15TableGap.lean) | — | `stdlib` | 未確認 |
+| 58 | `Medium` | [Gemma 2： Improving Open Language Models at a Practical Size](Gemma%202%EF%BC%9A%20Improving%20Open%20Language%20Models%20at%20a%20Practical%20Size/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Gemma2TableAverage.lean) | — | `stdlib` | 未確認 |
+| 59 | `Medium` | [InternLM2 Technical Report](InternLM2%20Technical%20Report/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/InternLM2Table4.lean) | — | `stdlib` | 未確認 |
+| 60 | `Medium` | [Llama 2： Open Foundation and Fine-Tuned Chat Models](Llama%202%EF%BC%9A%20Open%20Foundation%20and%20Fine-Tuned%20Chat%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Llama2Table4.lean) | — | `stdlib` | 未確認 |
+| 61 | `Medium` | [LoRA: Low-Rank Adaptation of Large Language Models](LoRA%EF%BC%9A%20Low-Rank%20Adaptation%20of%20Large%20Language%20Models/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/LoRA.lean) | — | `stdlib` | 数理的性質 |
+| 62 | `Medium` | [Locally Typical Sampling](Locally%20Typical%20Sampling/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/TypicalSampling.lean) | — | `stdlib` | 数理的性質 |
+| 63 | `Medium` | [Mamba・Mamba2（past_key_valuesの無警告無視）](Mamba%E3%83%BBMamba2%EF%BC%88past_key_values%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%84%A1%E8%A6%96%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 64 | `Medium` | [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/) | `numerics` | 数値境界の挙動候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
+| 65 | `Medium` | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | 未確認 |
+| 66 | `Medium` | [Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device](Phi-3%20Technical%20Report%EF%BC%9A%20A%20Highly%20Capable%20Language%20Model%20Locally%20on%20Your%20Device/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Phi3TableAverage.lean) | — | `stdlib` | 未確認 |
+| 67 | `Medium` | [Proximal Policy Optimization Algorithms](Proximal%20Policy%20Optimization%20Algorithms/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 68 | `Medium` | [Qwen2 Technical Report](Qwen2%20Technical%20Report/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Qwen2Table13.lean) | — | `stdlib` | 未確認 |
+| 69 | `Medium` | [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Qwen25MathTableAvg.lean) | — | `stdlib` | 未確認 |
+| 70 | `Medium` | [REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](REINFORCE%2B%2B%EF%BC%9A%20Stabilizing%20Critic-Free%20Policy%20Optimization%20with%20Global%20Advantage%20Normalization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/ReinforcePPProof.lean) | — | `stdlib` | 数理的性質 |
+| 71 | `Medium` | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | 数理的性質 |
+| 72 | `Medium` | [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/ChinchillaTableA3.lean) | — | `stdlib` | 未確認 |
+| 73 | `Medium` | [Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 74 | `Medium` | [Transformers RoPE（head_dim=Noneでのフォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 75 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 76 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 77 | `Medium` | [mergekit MergeConfiguration（referenced_modelsの順序がPYTHONHASHSEED依存）](mergekit%20MergeConfiguration%EF%BC%88referenced_models%E3%81%AE%E9%A0%86%E5%BA%8F%E3%81%8CPYTHONHASHSEED%E4%BE%9D%E5%AD%98%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
+| 78 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | 数理的性質 |
+| 79 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | 数理的性質 |
+| 80 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 81 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
+| 82 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 83 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 84 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
 
 </details>
 
 <details>
-<summary>既知・既報・後版で修正済の一覧表（44 件：既報 29 / 既知の制約 11 / 後版で修正済 4）</summary>
+<summary>既知・既報・後版で修正済の一覧表（45 件：既報 30 / 既知の制約 11 / 後版で修正済 4）</summary>
 
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
@@ -179,16 +182,17 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 32 | `High` | [Spectral Normalization for Generative Adversarial Networks](Spectral%20Normalization%20for%20Generative%20Adversarial%20Networks/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/SpectralNormConv.lean) | — | `stdlib` | 既知の制約 |
 | 33 | `High` | [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 既報 |
 | 34 | `High` | [Understanding R1-Zero-Like Training： A Critical Perspective](Understanding%20R1-Zero-Like%20Training%EF%BC%9A%20A%20Critical%20Perspective/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/DrGRPOBias.lean) | — | `stdlib` | 既知の制約 |
-| 35 | `Medium` | [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/Autoformer.lean) · [Rocq](formal/rocq/Autoformer.v) | — | `stdlib` | 既知の制約 |
-| 36 | `Medium` | [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/) | `numerics` | 数値境界の挙動候補 | [Lean](formal/lean/AdamWDecay.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | 既報 |
-| 37 | `Medium` | [Differential Transformer](Differential%20Transformer/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/DifferentialTransformer.lean) · [Rocq](formal/rocq/DifferentialTransformer.v) | — | `root-stdlib` | 既知の制約 |
-| 38 | `Medium` | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/T5AllMasked.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | 既知の制約 |
-| 39 | `Medium` | [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/HFLeftPad.lean) | — | `external-data` | 既報 |
-| 40 | `Medium` | [Layer Normalization](Layer%20Normalization/) | `numerics` | 数値境界の挙動候補 | [Lean](formal/lean/LayerNormRounding.lean) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `torch-cpu` | 既報 |
-| 41 | `Medium` | [Mixtral of Experts](Mixtral%20of%20Experts/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/MixtralAuxTopK.lean) | — | `external-data` | 既報 |
-| 42 | `Medium` | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | 既報 |
-| 43 | `Medium` | [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Llama3Table5.lean) | — | `stdlib` | 既報 |
-| 44 | `Medium` | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | 既報 |
+| 35 | `High` | [mergekit トークナイザ統合（出力configのspecial-token ID未remap）](mergekit%20%E3%83%88%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%82%B6%E7%B5%B1%E5%90%88%EF%BC%88%E5%87%BA%E5%8A%9Bconfig%E3%81%AEspecial-token%20ID%E6%9C%AAremap%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 既報 |
+| 36 | `Medium` | [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/Autoformer.lean) · [Rocq](formal/rocq/Autoformer.v) | — | `stdlib` | 既知の制約 |
+| 37 | `Medium` | [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/) | `numerics` | 数値境界の挙動候補 | [Lean](formal/lean/AdamWDecay.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | 既報 |
+| 38 | `Medium` | [Differential Transformer](Differential%20Transformer/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/DifferentialTransformer.lean) · [Rocq](formal/rocq/DifferentialTransformer.v) | — | `root-stdlib` | 既知の制約 |
+| 39 | `Medium` | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/T5AllMasked.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | 既知の制約 |
+| 40 | `Medium` | [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/HFLeftPad.lean) | — | `external-data` | 既報 |
+| 41 | `Medium` | [Layer Normalization](Layer%20Normalization/) | `numerics` | 数値境界の挙動候補 | [Lean](formal/lean/LayerNormRounding.lean) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `torch-cpu` | 既報 |
+| 42 | `Medium` | [Mixtral of Experts](Mixtral%20of%20Experts/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/MixtralAuxTopK.lean) | — | `external-data` | 既報 |
+| 43 | `Medium` | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | 既報 |
+| 44 | `Medium` | [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) | `benchmark` | 採点・表の相違候補 | [Lean](formal/lean/Llama3Table5.lean) | — | `stdlib` | 既報 |
+| 45 | `Medium` | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | 既報 |
 
 </details>
 <!-- AUTO-CATALOG:END -->
@@ -292,9 +296,9 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 <a id="impl-cases"></a>
 
-## 2. 公開実装・評価ハーネスに関する確認候補（全 62 件）
+## 2. 公開実装・評価ハーネスに関する確認候補（全 66 件）
 
-> _未確認・数理的性質 **35 件**を本文に表示し、既知・既報・後版で修正済 **27 件**は各小節のドロップダウンに格納しています。いずれも対象バージョン依存の確認候補（AI 作成・人手未確認）です。_
+> _未確認・数理的性質 **38 件**を本文に表示し、既知・既報・後版で修正済 **28 件**は各小節のドロップダウンに格納しています。いずれも対象バージョン依存の確認候補（AI 作成・人手未確認）です。_
 
 ### 正規化・損失・最適化（未確認・数理的性質 4 / 既知・既報・修正済 2）
 
@@ -350,7 +354,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 </details>
 
-### キャッシュ・マスク・SSM・生成（未確認・数理的性質 10 / 既知・既報・修正済 9）
+### キャッシュ・マスク・SSM・生成（未確認・数理的性質 13 / 既知・既報・修正済 10）
 
 - **`[Critical]`** [StaticSlidingWindowLayer（crop後のKVキャッシュ破損）](StaticSlidingWindowLayer%EF%BC%88crop%E5%BE%8C%E3%81%AEKV%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E7%A0%B4%E6%90%8D%EF%BC%89/)（未確認） — 窓が満杯になった後の `crop()` で `cumulative_length` が更新されず、KV スロットがずれる可能性。
 - **`[Critical]`** [Transformers `create_causal_mask`（`is_causal=False` での文書間リーク）](Transformers%20create_causal_mask%EF%BC%88is_causal%3DFalse%E3%81%A7%E3%81%AEposition_ids%E7%A0%B4%E6%A3%84%E3%81%A8%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/)（未確認） — `is_causal=False` 経路で `position_ids` が無視され、パック系列で文書間リークが起きる可能性。
@@ -359,12 +363,15 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 - `[High]` [Transformers Assisted Decoding（mm_token_type_ids未拡張）](Transformers%20Assisted%20Decoding%EF%BC%88mm_token_type_ids%E6%9C%AA%E6%8B%A1%E5%BC%B5%EF%BC%89/)（未確認） — assisted decoding で `mm_token_type_ids` が拡張されず、形状不一致が起きる可能性。
 - `[High]` [Transformers Assisted Decoding（stop_strings超過・Prompt Lookup候補禁止）](Transformers%20Assisted%20Decoding%EF%BC%88stop_strings%E8%B6%85%E9%81%8E%E3%83%BBPrompt%20Lookup%E5%80%99%E8%A3%9C%E7%A6%81%E6%AD%A2%EF%BC%89/)（未確認） — Prompt Lookup の擬似ロジット処理やブロック途中の `stop_strings` 見落としが起きる可能性（#48039）。
 - `[High]` [Transformers `StopStringCriteria`（トークン内部分一致による早期停止誤爆）](Transformers%20StopStringCriteria%EF%BC%88%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E5%86%85%E9%83%A8%E5%88%86%E4%B8%80%E8%87%B4%E3%81%AB%E3%82%88%E3%82%8B%E6%97%A9%E6%9C%9F%E5%81%9C%E6%AD%A2%E8%AA%A4%E7%88%86%EF%BC%89/)（未確認） — 末尾一致でなく最新トークン内部の部分一致でも生成が早期停止する可能性。
+- `[High]` [mergekit TensorWriter（Windowsでfinalizeのos.renameが既存ファイルで失敗する）](mergekit%20TensorWriter%EF%BC%88Windows%E3%81%A7finalize%E3%81%AEos.rename%E3%81%8C%E6%97%A2%E5%AD%98%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%A7%E5%A4%B1%E6%95%97%E3%81%99%E3%82%8B%EF%BC%89/)（未確認） — Windows では `finalize` の `os.rename` が既存ファイルで `FileExistsError` になるため、同じディレクトリへの再マージが全計算の後に失敗する。
+- `[High]` [mergekit TensorWriter（出力ディレクトリ再利用で古いindexが残る）](mergekit%20TensorWriter%EF%BC%88%E5%87%BA%E5%8A%9B%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E5%86%8D%E5%88%A9%E7%94%A8%E3%81%A7%E5%8F%A4%E3%81%84index%E3%81%8C%E6%AE%8B%E3%82%8B%EF%BC%89/)（未確認） — 出力先ディレクトリを再利用すると古い `model.safetensors.index.json` が残り、mergekit 自身のローダーと Hugging Face のローダーが別の重みを読む。
 - `[Medium]` [Mamba・Mamba2（past_key_valuesの無警告無視）](Mamba%E3%83%BBMamba2%EF%BC%88past_key_values%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%84%A1%E8%A6%96%EF%BC%89/)（未確認） — 旧引数 `past_key_values=` を渡しても警告なく無視される可能性。
 - `[Medium]` [Transformers `DynamicSlidingWindowLayer`（`sliding_window=1` 無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/)（未確認） — `sliding_window=1` のスライスが `[0:]` となり、キャッシュが切り詰められない可能性。
 - `[Medium]` [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/)（未確認） — 補完不要な行でも BOS が PAD に置き換わったまま戻らず、空白が落ちる可能性。
+- `[Medium]` [mergekit MergeConfiguration（referenced_modelsの順序がPYTHONHASHSEED依存）](mergekit%20MergeConfiguration%EF%BC%88referenced_models%E3%81%AE%E9%A0%86%E5%BA%8F%E3%81%8CPYTHONHASHSEED%E4%BE%9D%E5%AD%98%EF%BC%89/)（未確認） — `referenced_models()` が `set` を `list` に変換するため、返るモデルの順序が `PYTHONHASHSEED` に依存する。
 
 <details>
-<summary>既知・既報・修正済（9 件：既報 8 / 既知の制約 1）</summary>
+<summary>既知・既報・修正済（10 件：既報 9 / 既知の制約 1）</summary>
 
 - **`[Critical]`** [Bamba（キャッシュ時position_idsの0リセット）](Bamba%EF%BC%88%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5%E6%99%82position_ids%E3%81%AE0%E3%83%AA%E3%82%BB%E3%83%83%E3%83%88%EF%BC%89/)（既報） — キャッシュ推論時の既定 `position_ids` で、毎ステップ RoPE 位置が 0 に戻る可能性（#52145）。
 - **`[Critical]`** [Mamba・Jamba（複数トークン時の再帰状態破棄）](Mamba%E3%83%BBJamba%EF%BC%88%E8%A4%87%E6%95%B0%E3%83%88%E3%83%BC%E3%82%AF%E3%83%B3%E6%99%82%E3%81%AE%E5%86%8D%E5%B8%B0%E7%8A%B6%E6%85%8B%E7%A0%B4%E6%A3%84%EF%BC%89/)（既報） — キャッシュ付きで複数トークンを投入すると、既存の再帰状態が引き継がれない可能性（#50195）。
@@ -372,6 +379,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 - `[High]` [Qwen](Qwen%20Technical%20Report/)（Lean 4 · Z3 · 既報） — 明示マスクなしでキャッシュへ複数トークン追加すると、未来トークンが混ざる可能性。
 - `[High]` [Whisper](Robust%20Speech%20Recognition%20via%20Large-Scale%20Weak%20Supervision/)（Lean 4 · Z3 · 既報） — キャッシュ追加時に `q_len < k_len` となると、参照する三角マスクの位置がずれる可能性。
 - `[High]` [SynthID Text Watermark（Assisted Decoding での透かし履歴）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/)（既報） — 棄却されたドラフトトークンが透かし状態履歴を進めてしまう可能性（#50051）。
+- `[High]` [mergekit トークナイザ統合（出力configのspecial-token ID未remap）](mergekit%20%E3%83%88%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%82%B6%E7%B5%B1%E5%90%88%EF%BC%88%E5%87%BA%E5%8A%9Bconfig%E3%81%AEspecial-token%20ID%E6%9C%AAremap%EF%BC%89/)（既報） — `tokenizer_source` が別モデルのとき、mergekit は出力トークナイザを差し替えるのに、出力 `config.json` の `vocab_size` しか更新しない。`bos_token_id` / `eos_token_id` は base モデルの ID のまま残る。
 - `[Medium]` [T5](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/)（Lean 4 · Z3 · 既知の制約） — 全位置がマスクされた行でも、有限下限マスクによりマスク対象の値が残る可能性。
 - `[Medium]` [Transformers](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/)（Lean 4 · 既報） — `PAD == EOS` の条件で左パディングを行うと、n-gram 制約が EOS を禁止する可能性。
 - `[Medium]` [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/)（Lean 4 · 既報） — `pad_token_id=0` が偽値判定され、終了済みビームが EOS で埋められる可能性（#50857）。
@@ -418,7 +426,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 ## 検証の仕組みとクイック確認
 
 - **フォルダ構成:** 各フォルダは論文・プロジェクトの題名に対応し（コロンと疑問符は全角）、`README.md`・`case.json`・再現スクリプト・比較対照・`verification.svg` を収録しています。
-- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全151出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
+- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全159出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
 - **対象外（主張しないこと）:** 探索的な確認候補の記録であり、研究不正の有無、実運用での発生頻度、公開ベンチマーク順位への影響は判断しません。
 
 Python 3.10 以降で、リポジトリ直下から基本検証を一括実行できます：

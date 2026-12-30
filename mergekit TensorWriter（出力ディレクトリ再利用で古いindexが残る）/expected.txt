@@ -1,0 +1,28 @@
+case=I-01 stale index after output-directory reuse
+mechanism=pinned TensorWriter/ShardedTensorIndex control flow mirrored with stdlib safetensors I/O (not a mergekit execution)
+[direction A: old 2-shard model -> new 1-shard merge]
+files_after=model-00001-of-00002.safetensors,model-00002-of-00002.safetensors,model.safetensors,model.safetensors.index.json
+mergekit_resolver=index
+mergekit_w=1.000000
+hf_resolver=model.safetensors
+hf_w=2.000000
+max_abs_diff=1.000000
+control_a_files_after=model.safetensors
+control_a_mergekit_w=2.000000
+control_a_hf_w=2.000000
+control_a_max_abs_diff=0.000000
+control_a_same_resolver=True
+[direction B: old 1-shard model -> new 2-shard merge]
+files_after=model-00001-of-00002.safetensors,model-00002-of-00002.safetensors,model.safetensors,model.safetensors.index.json
+mergekit_resolver=index
+mergekit_w=2.000000
+hf_resolver=model.safetensors
+hf_w=1.000000
+max_abs_diff=1.000000
+control_b_mergekit_w=2.000000
+control_b_hf_w=2.000000
+control_b_max_abs_diff=0.000000
+control_b_same_resolver=True
+integrity_old_new_distinct=true
+integrity_both_tensor_keys_present=true
+VERDICT: reproduced

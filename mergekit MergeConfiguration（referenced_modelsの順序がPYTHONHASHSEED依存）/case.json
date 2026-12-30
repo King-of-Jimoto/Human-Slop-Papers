@@ -1,0 +1,33 @@
+{
+  "title": "mergekit MergeConfiguration（referenced_modelsの順序がPYTHONHASHSEED依存）",
+  "category": "implementation",
+  "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/config.py#L122-L142",
+  "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+  "status": "unreported",
+  "severity": "medium",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Python 3.10+ and pydantic v2 (>=2.10.6,<3, a mergekit dependency; stdlib fallback exists). The script runs the exact referenced_models() body on pydantic frozen mirrors of ModelReference/ModelPath in child processes with PYTHONHASHSEED=1..4; it does not import mergekit. To inspect mergekit itself, clone https://github.com/arcee-ai/mergekit and checkout add55c029182bbbc6f45b8867eee160ff0195bfe. real_reproduce.py imports the real pinned mergekit MergeConfiguration and measures the same PYTHONHASHSEED=1..4 child processes (real_expected.txt)."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "With a base_model-less config [aaa,bbb,ccc], separate PYTHONHASHSEED=1,2,3,4 child processes return 3 distinct orders in this local pydantic-mirror run (bbb,aaa,ccc; ccc,aaa,bbb; aaa,bbb,ccc); the audit host using real mergekit reported 4 distinct permutations for seeds 1-4. The ordered-dedupe control returns aaa,bbb,ccc for all 4 seeds. Real mergekit 0.1.5 (real_reproduce.py, Python 3.12.3 / pydantic 2.14.4) returns the same 3 distinct orders for seeds 1-4 (distinct_vulnerable_orders=3).",
+    "control": "Order-preserving dedup over the identical traversal returns exactly aaa,bbb,ccc under every seed (fixed_order_identical_across_seeds=True).",
+    "data_integrity": "All 4 child results are permutations of the same 3 model names with no duplicates or missing entries; each child receives the same config and only PYTHONHASHSEED differs; the script asserts permutation validity."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "referenced_models() is deterministic: with base_model unset, the same configuration returns model references in the same order in every process.",
+    "corrected_statement": "referenced_models() returns list(set(...)) of ModelReference objects; string hashing is seeded by PYTHONHASHSEED, so the order varies per interpreter process and can change the output-config base, donor, chat-template tie, architecture inference and union-tokenizer addition order. An order-preserving dedupe fixes it.",
+    "formal_z3": false
+  }
+}

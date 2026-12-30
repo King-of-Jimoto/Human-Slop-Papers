@@ -1,0 +1,27 @@
+case=I-02 Windows os.rename in TensorWriter.finalize (real mergekit on POSIX)
+implementation=mergekit 0.1.5 at add55c029182bbbc6f45b8867eee160ff0195bfe via MergeConfiguration + run_merge
+env=python=3.12.3 torch=2.16.0+cpu transformers=5.27.1 safetensors=0.8.0 pydantic=2.14.4 tokenizers=0.23.3 platform=linux
+inputs=two synthetic LlamaConfig models (vocab_size=42,hidden_size=32,num_hidden_layers=2) old=1.0 new=2.0
+[real POSIX mergekit, first single-shard merge into empty dir]
+first_merge=ok
+first_rename_dst_exists=False
+first_files=config.json,model.safetensors,tokenizer.json,tokenizer_config.json
+first_model_q_proj_mean=1.000000
+[real POSIX mergekit, second single-shard merge into same dir]
+second_merge=ok
+second_rename=model-1.safetensors->model.safetensors
+second_rename_dst_exists=True
+second_files=config.json,model.safetensors,tokenizer.json,tokenizer_config.json
+second_model_q_proj_mean=2.000000
+[Windows semantics reference (NOT executed on this Linux host)]
+windows_rule=os.rename raises FileExistsError (WinError 183) when dst exists
+windows_trigger_condition_met=true
+windows_file_exists_error_observed_on_this_host=false
+[control: single-shard merge into fresh dir]
+control_merge=ok
+control_rename_dst_exists=False
+control_files=config.json,model.safetensors,tokenizer.json,tokenizer_config.json
+control_model_q_proj_mean=2.000000
+integrity_old_and_new_values_distinct=true
+integrity_posix_overwrite_succeeded_despite_existing_destination=true
+VERDICT: rename path executed; POSIX overwrite observed; Windows FileExistsError not observed on Linux

@@ -1,0 +1,33 @@
+{
+  "title": "mergekit トークナイザ統合（出力configのspecial-token ID未remap）",
+  "category": "implementation",
+  "source_url": "https://github.com/arcee-ai/mergekit/blob/add55c029182bbbc6f45b8867eee160ff0195bfe/mergekit/merge.py#L349-L366",
+  "pinned_ref": "add55c029182bbbc6f45b8867eee160ff0195bfe",
+  "status": "upstream-reported",
+  "severity": "high",
+  "upstream_links": [],
+  "repro": {
+    "kind": "external-data",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 60,
+    "notes": "Python 3.10+ stdlib only. The script mirrors the pinned _model_out_config/_update_config_vocab flow with JSON config/tokenizer files; it does not import mergekit or transformers. End-to-end reproduction requires mergekit at add55c029182bbbc6f45b8867eee160ff0195bfe with torch/transformers/safetensors and two tokenizers whose special-token IDs differ. real_reproduce.py runs the real pinned mergekit with real transformers LlamaConfig/tokenizer (donor tokenizer_source case plus a union case) and records real_expected.txt."
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "The output config saved from base_model keeps bos_token_id=1/eos_token_id=2 while the output tokenizer saved from tokenizer_source has bos_token_id=40/eos_token_id=41; vocab_size is updated to 42 in both (bos_match=False, eos_match=False). In the output vocab, config eos id 2 decodes to ordinary_2 while tokenizer eos id 41 is </s>. Real mergekit run (real_reproduce.py, donor vocab [<unk>,ordinary_0..38,<s>,</s>]): output config bos_token_id=1/eos_token_id=2/vocab_size=42, output tokenizer bos_token_id=40/eos_token_id=41/vocab_size=42, bos_match=False, eos_match=False, config eos id 2 decodes to ordinary_1 while tokenizer eos id 41 is </s>. The union run in this setup matched at 1/2 with vocab_size=81 and 81 embedding rows.",
+    "control": "Adding the missing remap (copying the output tokenizer's bos/eos IDs 40/41 into the output config) makes both IDs match (control_remapped bos_match=True eos_match=True).",
+    "data_integrity": "config.json and tokenizer_config.json are written to and read back from a temp directory; vocab_size is consistent (42) across config, tokenizer_config and tokenizer.json, and assertions check the distinct ID values before and after. The real run asserts config vocab_size == output tokenizer vocab_size == 42, distinct bos/eos IDs (1/2 vs 40/41), and prints the decoded tokens from the real output tokenizer."
+  },
+  "verdict": {
+    "result": "impl-mismatch-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "When tokenizer_source names another model, the saved output config and output tokenizer agree on special-token IDs because _update_config_vocab updates what is needed after the tokenizer swap.",
+    "corrected_statement": "_update_config_vocab only sets vocab_size; the output config is copied from base_model and keeps bos_token_id=1/eos_token_id=2 while the saved donor tokenizer has bos_token_id=40/eos_token_id=41, so stop/pad IDs can silently refer to ordinary tokens unless special-token IDs are remapped from the output tokenizer.",
+    "formal_z3": false
+  }
+}
