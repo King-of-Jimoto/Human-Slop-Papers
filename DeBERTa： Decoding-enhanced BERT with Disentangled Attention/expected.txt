@@ -1,0 +1,2 @@
+glue_avg=89.88 printed=90.00
+squad_gain=1.3 claimed=2.3

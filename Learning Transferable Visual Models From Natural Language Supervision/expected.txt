@@ -1,0 +1,2 @@
+ucf101_margin=5.7 claimed=7.7
+ayahoo_error_reduction=94.2 claimed=95

@@ -1,0 +1,32 @@
+{
+  "title": "Learning Transferable Visual Models From Natural Language Supervision",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2103.00020",
+  "pinned_ref": "arXiv:2103.00020v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.1.5: CLIP outperforms the supervised baseline on UCF101 by 7.7%. Tables 11/10 give 76.9-71.2=5.7 points. Section 3.1.3 aYahoo error reduction 95% is (27.6-1.6)/27.6=94.2%. Table 9 also lists Food-101 classes as 102 (75750/101=750, so 101) and Country211 train 43,200 (211x200=42,200).",
+    "control": "Kinetics700 margin 14.5 points in the same paragraph matches the tables.",
+    "data_integrity": "Arithmetic on printed table values."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 3.1.5 of arXiv:2103.00020v1: UCF101 margin 7.7%; Section 3.1.3: aYahoo error reduction 95%.",
+    "corrected_statement": "UCF101 margin is 5.7 points (76.9 vs 71.2); aYahoo error reduction is 94.2%. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}
