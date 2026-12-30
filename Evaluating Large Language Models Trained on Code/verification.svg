@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168">
+<rect width="760" height="168" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">Codex pass@100: abstract vs Table 1</text>
+<text x="20" y="76" font-size="14" fill="#222">abstract claimed</text>
+<rect x="220" y="60" width="420" height="24" fill="#c62828"/>
+<text x="650" y="76" font-size="14" fill="#222">70.2</text>
+<text x="20" y="120" font-size="14" fill="#222">Table 1 rounded</text>
+<rect x="220" y="104" width="433" height="24" fill="#2e7d32"/>
+<text x="663" y="120" font-size="14" fill="#222">72.3</text>
+</svg>

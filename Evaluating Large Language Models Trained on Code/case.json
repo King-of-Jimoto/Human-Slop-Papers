@@ -1,0 +1,34 @@
+{
+  "title": "Evaluating Large Language Models Trained on Code",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2107.03374",
+  "pinned_ref": "arXiv:2107.03374v2",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [
+    "https://jianyuh.github.io/llm/evaluation/2026/10/25/Codex-Evaluating-LLMs-Trained-on-Code.html"
+  ],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Abstract/Section 1: GPT-J solves 11.4% and Codex solves 70.2% with 100 samples. Table 1 gives GPT-J pass@1 11.62% (rounds to 11.6) and Codex-12B pass@100 72.31% (rounds to 72.3), gaps 0.22 and 2.11 points, outside one-decimal rounding intervals.",
+    "control": "Nearby headline values match Table 1 rounding: Codex-12B pass@1 28.8 vs 28.81, Codex-300M 13.2 vs 13.17, GPT-J in Section 3.4 text 11.6/27.7 vs 11.62/27.74.",
+    "data_integrity": "Rounding-interval arithmetic on printed values; temperature conditions are not stated for the abstract values, so this is an internal inconsistency / unstated-condition candidate, not a claim about which number is the true measurement."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Abstract and Section 1 of arXiv:2107.03374v2: GPT-J 11.4%; 70.2% solved with 100 samples per problem.",
+    "corrected_statement": "Table 1 values round to GPT-J pass@1 11.6% (11.62) and Codex-12B pass@100 72.3% (72.31); if the abstract values use different conditions, those conditions should be stated. Formalization is out of scope: table arithmetic.",
+    "formal_z3": false
+  }
+}

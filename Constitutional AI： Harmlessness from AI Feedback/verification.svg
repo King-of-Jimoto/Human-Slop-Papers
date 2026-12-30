@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="168" viewBox="0 0 760 168">
+<rect width="760" height="168" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">Constitutional AI accuracy claim vs Figure 11</text>
+<text x="20" y="76" font-size="14" fill="#222">claimed (well over)</text>
+<rect x="220" y="60" width="450" height="24" fill="#c62828"/>
+<text x="680" y="76" font-size="14" fill="#222">90%</text>
+<text x="20" y="120" font-size="14" fill="#222">figure max approx</text>
+<rect x="220" y="104" width="435" height="24" fill="#2e7d32"/>
+<text x="665" y="120" font-size="14" fill="#222">87%</text>
+</svg>
