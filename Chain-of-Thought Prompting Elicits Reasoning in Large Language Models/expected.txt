@@ -1,0 +1,4 @@
+AQuA gap = 37.9 - 35.8 = 2.1 points (claimed within 2)
+ASDiv gap = 75.3 - 73.9 = 1.4 points (control, within 2)
+StrategyQA: text 75.6 vs Table 4 PaLM 540B CoT 77.8
+Sports control: text 95.4 vs Table 4 95.4

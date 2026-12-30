@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236">
+<rect width="760" height="236" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">GPT-3: text vs table</text>
+<text x="20" y="76" font-size="14" fill="#222">PIQA zero text</text>
+<rect x="240" y="60" width="324" height="24" fill="#2e7d32"/>
+<text x="574" y="76" font-size="14" fill="#222">81.0</text>
+<text x="20" y="120" font-size="14" fill="#222">PIQA zero table</text>
+<rect x="240" y="104" width="322" height="24" fill="#c62828"/>
+<text x="572" y="120" font-size="14" fill="#222">80.5</text>
+<text x="20" y="164" font-size="14" fill="#222">3D+ text</text>
+<rect x="240" y="148" width="320" height="24" fill="#c62828"/>
+<text x="570" y="164" font-size="14" fill="#222">80.2</text>
+<text x="20" y="208" font-size="14" fill="#222">3D+ table</text>
+<rect x="240" y="192" width="321" height="24" fill="#2e7d32"/>
+<text x="571" y="208" font-size="14" fill="#222">80.4</text>
+</svg>
