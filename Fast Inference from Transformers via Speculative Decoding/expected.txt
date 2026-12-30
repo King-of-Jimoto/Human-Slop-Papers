@@ -1,0 +1,7 @@
+alpha=0.62 claimed=2.5 max=2.330 at gamma=7 max(alpha+0.005)=2.357
+alpha=0.71 claimed=3.1 max=2.939 at gamma=9 max(alpha+0.005)=2.983
+alpha=0.76 claimed=3.6 max=3.446 at gamma=10 max(alpha+0.005)=3.506
+alpha=0.84 claimed=5.0 max=4.789 at gamma=15 max(alpha+0.005)=4.911
+control alpha=0.75 gamma=8 speedup=3.303 printed=3.3
+control alpha=0.80 gamma=8 speedup=3.865 printed=3.9
+control alpha=0.87 gamma=8 speedup=4.907 printed=4.9

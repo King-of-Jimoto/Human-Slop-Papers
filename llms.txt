@@ -16,7 +16,7 @@
 - [findings/README.md](findings/README.md): Maintainer-reviewed PaperCVE evidence archive
 - [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records
 
-## Cases (125)
+## Cases (128)
 > Notice: All entries below were generated and classified by AI without human review; treat them as conditional candidate leads, not confirmed defects.
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.06364
@@ -30,6 +30,7 @@
 - [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/1502.03167
 - [BitNet GPU（wqkv weight_scaleの3等分インデックス誤り）](BitNet%20GPU%EF%BC%88wqkv%20weight_scale%E3%81%AE3%E7%AD%89%E5%88%86%E3%82%A4%E3%83%B3%E3%83%87%E3%83%83%E3%82%AF%E3%82%B9%E8%AA%A4%E3%82%8A%EF%BC%89/README.md) [implementation | unreported | stdlib] — https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/gpu/bitnet_kernels/bitnet_kernels.h#L79-L82
 - [BitNet（weight_scale逆量子化方向の反転）](BitNet%EF%BC%88weight_scale%E9%80%86%E9%87%8F%E5%AD%90%E5%8C%96%E6%96%B9%E5%90%91%E3%81%AE%E5%8F%8D%E8%BB%A2%EF%BC%89/README.md) [implementation | unreported | torch-cpu] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/integrations/bitnet.py#L180-L197
+- [Chain-of-Thought Prompting Elicits Reasoning in Large Language Models](Chain-of-Thought%20Prompting%20Elicits%20Reasoning%20in%20Large%20Language%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2201.11903
 - [Contrastive Learning with Hard Negative Samples](Contrastive%20Learning%20with%20Hard%20Negative%20Samples/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2010.04592
 - [Cross Entropy Loss](Cross%20Entropy%20Loss/README.md) [numerics | upstream-reported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
 - [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1711.05101
@@ -45,6 +46,7 @@
 - [EvalPlus（Mbpp 164・295の恒真式パス）](EvalPlus%EF%BC%88Mbpp%20164%E3%83%BB295%E3%81%AE%E6%81%92%E7%9C%9F%E5%BC%8F%E3%83%91%E3%82%B9%EF%BC%89/README.md) [benchmark | unreported | stdlib] — https://github.com/evalplus/evalplus/blob/26d6d00bb1fd0fa37f39c99d5290da67891d1c5e/evalplus/eval/__init__.py
 - [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/README.md) [implementation | known-limitation | external-data] — https://arxiv.org/abs/1910.10683
 - [Extending Context Window of Large Language Models via Position Interpolation](Extending%20Context%20Window%20of%20Large%20Language%20Models%20via%20Position%20Interpolation/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2306.15595
+- [Fast Inference from Transformers via Speculative Decoding](Fast%20Inference%20from%20Transformers%20via%20Speculative%20Decoding/README.md) [math | unreported | stdlib] — https://arxiv.org/abs/2211.17192
 - [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/README.md) [math | unreported | stdlib] — https://arxiv.org/abs/1911.02150
 - [Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow](Flow%20Straight%20and%20Fast%EF%BC%9A%20Learning%20to%20Generate%20and%20Transfer%20Data%20with%20Rectified%20Flow/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2209.03003
 - [GLM-4V・GLM-46V（ビーム拡張時の動画特徴ドロップ）](GLM-4V%E3%83%BBGLM-46V%EF%BC%88%E3%83%93%E3%83%BC%E3%83%A0%E6%8B%A1%E5%BC%B5%E6%99%82%E3%81%AE%E5%8B%95%E7%94%BB%E7%89%B9%E5%BE%B4%E3%83%89%E3%83%AD%E3%83%83%E3%83%97%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/49274
@@ -61,6 +63,7 @@
 - [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/1910.03771
 - [Instruction-Following Evaluation for Large Language Models](Instruction-Following%20Evaluation%20for%20Large%20Language%20Models/README.md) [benchmark | upstream-reported | external-data] — https://arxiv.org/abs/2311.07911
 - [InternLM2 Technical Report](InternLM2%20Technical%20Report/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2403.17297
+- [Language Models are Few-Shot Learners](Language%20Models%20are%20Few-Shot%20Learners/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2005.14165
 - [Layer Normalization](Layer%20Normalization/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1607.06450
 - [Liger-Kernel FusedLinearCrossEntropy（凍結入力での勾配消失）](Liger-Kernel%20FusedLinearCrossEntropy%EF%BC%88%E5%87%8D%E7%B5%90%E5%85%A5%E5%8A%9B%E3%81%A7%E3%81%AE%E5%8B%BE%E9%85%8D%E6%B6%88%E5%A4%B1%EF%BC%89/README.md) [implementation | upstream-reported | stdlib] — https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/ops/fused_linear_cross_entropy.py#L89-L124
 - [Liger-Kernel LUSPO（パディング混入と正規化不一致）](Liger-Kernel%20LUSPO%EF%BC%88%E3%83%91%E3%83%87%E3%82%A3%E3%83%B3%E3%82%B0%E6%B7%B7%E5%85%A5%E3%81%A8%E6%AD%A3%E8%A6%8F%E5%8C%96%E4%B8%8D%E4%B8%80%E8%87%B4%EF%BC%89/README.md) [implementation | upstream-reported | torch-cpu] — https://github.com/linkedin/Liger-Kernel/blob/b8acbbef029e0ee1de00a2b04c4c858d924387cf/src/liger_kernel/chunked_loss/grpo_loss.py#L246-L249

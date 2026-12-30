@@ -1,0 +1,32 @@
+{
+  "title": "Language Models are Few-Shot Learners",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2005.14165",
+  "pinned_ref": "arXiv:2005.14165v4",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.5 text: PIQA 81.0% zero-shot / 80.5% one-shot / 82.8% few-shot, but Table 3.6 prints zero-shot PIQA as 80.5 (same as one-shot). Section 3.9.1 text: 80.2% at 3-digit addition, but Table 3.9 few-shot 3D+ is 80.4.",
+    "control": "PIQA one-shot (80.5) and few-shot (82.8) agree between text and Table 3.6; 2D+ 100.0, 2D- 98.9 and 3D- 94.2 agree between Section 3.9.1 text and Table 3.9, isolating the two mismatched cells.",
+    "data_integrity": "Direct comparison of printed one-decimal values within the same pinned version; no external data."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "arXiv:2005.14165v4 Table 3.6 zero-shot PIQA = 80.5 while Section 3.5 text says 81.0; Section 3.9.1 text 3-digit addition = 80.2% while Table 3.9 few-shot 3D+ = 80.4.",
+    "corrected_statement": "One of each pair is a transcription error: PIQA zero-shot is 81.0 (text) or 80.5 (table, duplicating one-shot); 3D+ few-shot is 80.4 (table) or 80.2 (text). Formalization is out of scope because this is table transcription.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

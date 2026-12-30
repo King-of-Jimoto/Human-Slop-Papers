@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="236" viewBox="0 0 760 236">
+<rect width="760" height="236" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">Speculative Decoding A.5: claimed vs Theorem 3.8 max</text>
+<text x="20" y="76" font-size="14" fill="#222">alpha=0.62 claimed</text>
+<rect x="240" y="60" width="200" height="24" fill="#c62828"/>
+<text x="450" y="76" font-size="14" fill="#222">2.5</text>
+<text x="20" y="120" font-size="14" fill="#222">alpha=0.62 max</text>
+<rect x="240" y="104" width="186" height="24" fill="#2e7d32"/>
+<text x="436" y="120" font-size="14" fill="#222">2.330</text>
+<text x="20" y="164" font-size="14" fill="#222">alpha=0.84 claimed</text>
+<rect x="240" y="148" width="400" height="24" fill="#c62828"/>
+<text x="650" y="164" font-size="14" fill="#222">5.0</text>
+<text x="20" y="208" font-size="14" fill="#222">alpha=0.84 max</text>
+<rect x="240" y="192" width="383" height="24" fill="#2e7d32"/>
+<text x="633" y="208" font-size="14" fill="#222">4.789</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+  "title": "Fast Inference from Transformers via Speculative Decoding",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2211.17192",
+  "pinned_ref": "arXiv:2211.17192v2",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Appendix A.5 with c=0.015 and Table 5 T5-small alpha=0.62/0.71/0.76/0.84 claims improvement factors 2.5/3.1/3.6/5. Theorem 3.8 maximized over all gamma gives only 2.330 (gamma=7), 2.939 (gamma=9), 3.446 (gamma=10), 4.789 (gamma=15). Even alpha+0.005 (rounding allowance) stays below each claim.",
+    "control": "The next A.5 paragraph uses the same formula with c=0.015, gamma=8: alpha=0.75/0.80/0.87 gives 3.303/3.865/4.907, matching the printed 3.3/3.9/4.9. So the formula and c are applied correctly there, isolating the first set of factors.",
+    "data_integrity": "Exact stdlib arithmetic on the printed alpha/c values; gamma scanned 1..500, beyond which the factor only decreases for these alpha/c."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Appendix A.5 of arXiv:2211.17192v2: with c=0.015, lenience 1/0.5/0.3/0.1 (alpha=0.62/0.71/0.76/0.84 for T5-small, Table 5) gives improvement factors 2.5X, 3.1X, 3.6X and 5X.",
+    "corrected_statement": "Under Theorem 3.8 with c=0.015, the maximum factors over gamma are about 2.33X, 2.94X, 3.45X and 4.79X. The printed factors are unreachable for any gamma (consistent with c being dropped or misapplied). Formalization is out of scope because this is formula arithmetic on printed values.",
+    "formal_z3": false
+  },
+  "severity": "medium"
+}

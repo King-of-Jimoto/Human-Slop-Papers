@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -140,6 +140,17 @@
       "pinned_ref": "transformers==5.24.1; microsoft/BitNet@0b341e582afbf9e1011f24744b554c96a3477eb5",
       "upstream_links": [],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2201.11903",
+      "pinned_ref": "arXiv:2201.11903v6",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Contrastive Learning with Hard Negative Samples",
@@ -305,6 +316,17 @@
       "pinned_ref": "arXiv:2306.15595v2",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Fast Inference from Transformers via Speculative Decoding",
+      "title": "Fast Inference from Transformers via Speculative Decoding",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2211.17192",
+      "pinned_ref": "arXiv:2211.17192v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
     },
     {
       "folder": "Fast Transformer Decoding： One Write-Head is All You Need",
@@ -480,6 +502,17 @@
       "pinned_ref": "arXiv:2403.17297v1",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "Language Models are Few-Shot Learners",
+      "title": "Language Models are Few-Shot Learners",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2005.14165",
+      "pinned_ref": "arXiv:2005.14165v4",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Layer Normalization",

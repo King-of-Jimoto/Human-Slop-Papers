@@ -1,0 +1,32 @@
+{
+  "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2201.11903",
+  "pinned_ref": "arXiv:2201.11903v6",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.2 says PaLM 540B CoT reaches within 2% of SOTA on AQuA and ASDiv; Table 1 gives AQuA prior best 37.9 vs PaLM 35.8, a 2.1-point gap. Section 4 text gives StrategyQA 75.6% while Table 4 gives PaLM 540B CoT 77.8.",
+    "control": "ASDiv gap is 75.3-73.9=1.4 points (within 2, as claimed), and sports understanding is 95.4 in both Section 4 text and Table 4, isolating the two mismatched numbers.",
+    "data_integrity": "Exact subtraction on printed one-decimal accuracies; no external data."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "arXiv:2201.11903v6 Section 3.2: PaLM CoT reaches within 2% of SOTA on AQuA and ASDiv; Section 4: StrategyQA 75.6%.",
+    "corrected_statement": "Table 1 AQuA gap is 37.9-35.8=2.1 points (ASDiv 1.4, within 2). Table 4 StrategyQA for PaLM 540B CoT is 77.8, not 75.6. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

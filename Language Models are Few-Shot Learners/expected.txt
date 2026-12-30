@@ -1,0 +1,3 @@
+PIQA zero-shot: text 81.0 vs Table 3.6 80.5 (one-shot cell also 80.5)
+3-digit addition few-shot: text 80.2 vs Table 3.9 80.4
+controls agree: PIQA one-shot 80.5, few-shot 82.8; 2D+ 100.0, 2D- 98.9, 3D- 94.2
