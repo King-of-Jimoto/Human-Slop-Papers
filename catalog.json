@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -313,6 +313,17 @@
       "status": "unreported",
       "source_url": "https://arxiv.org/abs/1911.02150",
       "pinned_ref": "arXiv:1911.02150v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
+      "folder": "Finetuned Language Models Are Zero-Shot Learners",
+      "title": "Finetuned Language Models Are Zero-Shot Learners",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2109.01652",
+      "pinned_ref": "arXiv:2109.01652v5",
       "upstream_links": [],
       "repro_kind": "stdlib",
       "severity": "low"
@@ -660,6 +671,17 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "Megatron-LM： Training Multi-Billion Parameter Language Models Using Model Parallelism",
+      "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1909.08053",
+      "pinned_ref": "arXiv:1909.08053v4",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
       "title": "Min-SNR Diffusion（_predict_xstart_from_vのt.shape誤ブロードキャスト）",
       "category": "implementation",
@@ -793,6 +815,17 @@
       "pinned_ref": "peft@ffbece50fa9bb146853a28e92e5cc4cb9f4a31af",
       "upstream_links": [],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "PaLM： Scaling Language Modeling with Pathways",
+      "title": "PaLM: Scaling Language Modeling with Pathways",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2204.02311",
+      "pinned_ref": "arXiv:2204.02311v5",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device",

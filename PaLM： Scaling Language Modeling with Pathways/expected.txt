@@ -1,0 +1,2 @@
+ratio=37.0 claimed=50
+signs_8b=4+/6- signs_540b=4+/5-/1zero

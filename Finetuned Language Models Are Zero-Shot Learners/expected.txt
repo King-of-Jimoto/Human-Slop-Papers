@@ -1,0 +1,2 @@
+best=12 claimed=10 average=10
+glam=12/19 claimed=13/19 translation_avg_v5=31.0 printed=30.7

@@ -1,0 +1,32 @@
+{
+  "title": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1909.08053",
+  "pinned_ref": "arXiv:1909.08053v4",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 5 ALBERT ensemble RACE: total 88.9 with middle 91.2 / high 88.6 implies middle weight (88.9-88.6)/(91.2-88.6)=0.115, while every other row implies 0.28-0.30 (RACE middle share). With weight 0.29 the total is about 89.4, matching the abstract, ALBERT paper, and NVIDIA blog.",
+    "control": "Megatron-3.9B ensemble 90.9 (93.1/90.0) implies weight 0.290, consistent with the dataset split.",
+    "data_integrity": "Weighted-mean inversion on printed Table 5 rows; implied weights compared across rows."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 5 of arXiv:1909.08053v4: ALBERT ensemble RACE total 88.9 (middle 91.2, high 88.6).",
+    "corrected_statement": "The total consistent with the split weights is about 89.4. Formalization is out of scope because this is weighted-mean arithmetic.",
+    "formal_z3": false
+  }
+}
