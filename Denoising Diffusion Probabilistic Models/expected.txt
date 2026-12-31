@@ -1,0 +1,5 @@
+t=500: abar=0.078587243 sqrt(abar)=0.28033416 1-abar=0.92141276
+t=1000: abar=4.0358298e-05 sqrt(abar)=0.0063528181 1-abar=0.99995964
+printed formula at t=500, lambda=0.5, x0=1, x0'=-1: 0.0 (deterministic)
+latent interpolation variance (shared noise): 0.92141276
+source coefficient at t=1000: printed 1.0 vs latent 0.0063528181 (ratio 157.4x)

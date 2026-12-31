@@ -1,0 +1,32 @@
+{
+  "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2002.05709",
+  "pinned_ref": "arXiv:2002.05709v3",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Appendix B.8.2 states the supervised ResNet-50 beats SimCLR on '10 of 12' datasets with fine-tuning, but Table B.5 (fine-tuned rows) gives supervised higher on 9 and SimCLR higher on 3 (CIFAR10 97.7 vs 97.5, Birdsnap 75.9 vs 75.8, Aircraft 88.1 vs 86.0); rounding to 1dp cannot make supervised higher on those three. The same paragraph's '6.8% worse' also disagrees with 76.3 - 69.3 = 7.0 (rounding range 6.90-7.10).",
+    "control": "The ResNet-50 (4x) figure in the same sentence matches: 78.3 - 76.5 = 1.8, as stated. The linear-evaluation 'all datasets' claim in B.8.2 also matches Table B.5 (12/12 supervised higher).",
+    "data_integrity": "Exact Decimal recount of the 12 printed Table B.5 fine-tuned pairs; no external data. Which of 76.3/69.3/6.8 is the typo cannot be decided from the paper alone."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:2002.05709v3 Appendix B.8.2, the supervised ResNet-50 outperforms SimCLR on 10 of 12 datasets with fine-tuning, and SimCLR ResNet-50 at 69.3% is 6.8% worse than the supervised model in absolute terms.",
+    "corrected_statement": "Table B.5 gives 9 of 12 for fine-tuning (SimCLR higher on CIFAR10, Birdsnap, Aircraft), and 76.3 - 69.3 = 7.0 percentage points. Formalization is out of scope: this is a recount and subtraction on printed values.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

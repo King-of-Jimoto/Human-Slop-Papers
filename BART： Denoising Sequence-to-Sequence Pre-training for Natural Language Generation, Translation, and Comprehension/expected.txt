@@ -1,0 +1,5 @@
+Table 6: 37.96 - 36.80 = 1.16
+one decimal (round half up): 1.2
+stated in abstract/Section 1: 1.1
+true difference in [1.150, 1.170] if table values are rounded to 2dp
+control ELI5: 24.3 - 23.1 = 1.2 (stated 1.2)
