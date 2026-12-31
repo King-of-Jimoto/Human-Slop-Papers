@@ -1,0 +1,4 @@
+DenseNet-121 repeats=(6, 12, 24, 16) counted=121 printed=121 match=True
+DenseNet-169 repeats=(6, 12, 32, 32) counted=169 printed=169 match=True
+DenseNet-201 repeats=(6, 12, 48, 32) counted=201 printed=201 match=True
+DenseNet-264 repeats=(6, 12, 64, 48) counted=265 printed=264 match=False

@@ -1,0 +1,32 @@
+{
+  "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1905.11946",
+  "pinned_ref": "arXiv:1905.11946v5",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 5 Pets: 58M vs 17M is 3.41x, not the printed 5.6x (rounding bound 58.5/16.5=3.55). The printed ratios' geo-mean is 4.66 (printed 4.7x), while ratios recomputed from printed parameter counts give 4.37x. Table 2 PNASNet FLOPs ratio 6.0x also exceeds 23/4.2=5.48 (rounding bound 5.66).",
+    "control": "Same Table 5: Food-101 41/17=2.41->2.4x, CIFAR 85/4=21.25->21x, Stanford Cars 41/10=4.1x all match. AmoebaNet-A at the same 23B FLOPs correctly prints 5.5x.",
+    "data_integrity": "Ratios and geo-means recomputed from printed values only, with explicit rounding-interval bounds."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 5 of arXiv:1905.11946v5 prints a 5.6x parameter reduction for Oxford-IIIT Pets (58M vs 17M) and a 4.7x geo-mean average.",
+    "corrected_statement": "The Pets ratio is about 3.4x and the geo-mean average about 4.4x. No author errata found. Formalization is out of scope because this is arithmetic on the printed tables.",
+    "formal_z3": false
+  }
+}

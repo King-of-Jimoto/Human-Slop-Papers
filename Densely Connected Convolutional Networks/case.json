@@ -1,0 +1,32 @@
+{
+  "title": "Densely Connected Convolutional Networks",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1608.06993",
+  "pinned_ref": "arXiv:1608.06993v5",
+  "status": "upstream-fixed",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 1 repeats (6,12,64,48) give 1+2*130+3+1=265 layers, not the printed DenseNet-264; under this counting convention the total is always odd, so 264 is unreachable.",
+    "control": "The other three columns reproduce exactly: (6,12,24,16)->121, (6,12,32,32)->169, (6,12,48,32)->201.",
+    "data_integrity": "Integer arithmetic on the printed repeat counts; parity checked for all four models."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 1 of arXiv:1608.06993v5 names the (6,12,64,48) model DenseNet-264.",
+    "corrected_statement": "The model has 265 layers under the paper's counting convention. The journal version (arXiv:2001.02394) fixes Table 1 and the text to 265 but leaves 264 in its Table 3. Previously noted by third-party reimplementations; no novelty claimed. Formalization is out of scope because this is integer arithmetic on the printed table.",
+    "formal_z3": false
+  }
+}

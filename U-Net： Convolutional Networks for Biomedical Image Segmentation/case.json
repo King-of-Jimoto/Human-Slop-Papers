@@ -1,0 +1,32 @@
+{
+  "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1505.04597",
+  "pinned_ref": "arXiv:1505.04597v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Eq. (1) as printed, E=sum w(x) log p_l(x): single pixel w=1 gives E=log(0.9)=-0.105 for a good prediction and E=log(0.1)=-2.303 for a bad one, so minimizing E prefers the worse prediction.",
+    "control": "Section 2's 23 convolutional layers, Figure 1's 572->388 shrinkage, and Section 3's N=9*64=576 all check out.",
+    "data_integrity": "Closed-form logarithm evaluation at two probabilities; ordering checked exactly."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Eq. (1) of arXiv:1505.04597v1 defines the energy as E = sum_x w(x) log p_l(x) without a minus sign.",
+    "corrected_statement": "The cross-entropy energy is E = -sum_x w(x) log p_l(x). The missing sign was already noted in secondary summaries; no novelty claimed. Formalization is out of scope because this is closed-form arithmetic on the printed equation.",
+    "formal_z3": false
+  }
+}

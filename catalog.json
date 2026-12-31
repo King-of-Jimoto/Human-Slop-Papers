@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -222,6 +222,17 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "Densely Connected Convolutional Networks",
+      "title": "Densely Connected Convolutional Networks",
+      "category": "math",
+      "status": "upstream-fixed",
+      "source_url": "https://arxiv.org/abs/1608.06993",
+      "pinned_ref": "arXiv:1608.06993v5",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "Differential Transformer",
       "title": "Differential Transformer",
       "category": "implementation",
@@ -275,6 +286,17 @@
       "upstream_links": [],
       "repro_kind": "stdlib",
       "severity": "medium"
+    },
+    {
+      "folder": "EfficientNet： Rethinking Model Scaling for Convolutional Neural Networks",
+      "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1905.11946",
+      "pinned_ref": "arXiv:1905.11946v5",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "EvalPlus（Mbpp 164・295の恒真式パス）",
@@ -1322,6 +1344,17 @@
       "pinned_ref": "arXiv:2305.10601v2",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "U-Net： Convolutional Networks for Biomedical Image Segmentation",
+      "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1505.04597",
+      "pinned_ref": "arXiv:1505.04597v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Understanding R1-Zero-Like Training： A Critical Perspective",
