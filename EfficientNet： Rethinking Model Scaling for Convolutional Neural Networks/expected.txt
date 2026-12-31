@@ -1,0 +1,5 @@
+pets 58/17=3.4118 printed=5.6 max_with_rounding=3.5455
+geomean_printed_ratios=4.6647
+geomean_from_printed_params=4.3738
+control food101 41/17=2.4118 printed=2.4
+pnasnet flops 23/4.2=5.4762 printed=6.0 max_with_rounding=5.6627

@@ -1,0 +1,3 @@
+p=0.9 printed_E=-0.1054 corrected_E=0.1054
+p=0.1 printed_E=-2.3026 corrected_E=2.3026
+printed E is minimized by the worse prediction; corrected E by the better one

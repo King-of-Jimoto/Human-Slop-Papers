@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="192" viewBox="0 0 760 192">
+<rect width="760" height="192" fill="#ffffff"/>
+<text x="20" y="34" font-size="18" font-weight="bold" fill="#111">EfficientNet Table 5: parameter ratio (Pets)</text>
+<text x="20" y="76" font-size="14" fill="#222">printed ratio</text>
+<rect x="240" y="60" width="400" height="24" fill="#c62828"/>
+<text x="650" y="76" font-size="14" fill="#222">5.6x</text>
+<text x="20" y="120" font-size="14" fill="#222">58/17 recomputed</text>
+<rect x="240" y="104" width="243" height="24" fill="#2e7d32"/>
+<text x="493" y="120" font-size="14" fill="#222">3.4x</text>
+<text x="20" y="164" font-size="14" fill="#222">rounding bound</text>
+<rect x="240" y="148" width="253" height="24" fill="#888888"/>
+<text x="503" y="164" font-size="14" fill="#222">max 3.55x</text>
+</svg>
