@@ -1,0 +1,7 @@
+H=768: computed 12.01M, printed 12M
+H=1024: computed 18.14M, printed 18M
+H=2048: computed 59.71M, printed 60M
+H=4096: computed 224.62M, printed 225M (Table 12)
+H=6144: computed 498.59M, printed 499M
+H=4096 xxlarge: computed 224.62M vs Table 1/2 235M, Section 3.2 text 233M
+225/334 = 0.674 (about 67%), 233/334 = 0.698

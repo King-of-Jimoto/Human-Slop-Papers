@@ -1,0 +1,6 @@
+first 3x3 conv: 10.838M mult-adds = 1.91% (printed 1.19%)
+printed Mult-Adds column sum: 99.29
+with 1.91 instead of 1.19: 100.01
+parameters column (control) sum: 100.0
+PlaNet MobileNet: body 567.7M + final layer ~10M = 577.7M mult-adds
+printed as 0.58 Million; consistent unit is 0.58 Billion

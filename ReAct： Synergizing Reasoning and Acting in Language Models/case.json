@@ -1,0 +1,32 @@
+{
+  "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/2210.03629",
+  "pinned_ref": "arXiv:2210.03629v3",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.3 states 50 correct and 50 incorrect trajectories per method (200 total), so each Table 2 column has denominator 50 and integer percentages must be even. The ReAct failure column prints 47/23/0/29 percent, three odd values summing to 99 percent; the smallest denominator compatible with those rounded shares is 78, not 50.",
+    "control": "The CoT failure column 16/56/28 percent equals 8/28/14 of 50 and sums to 100 percent; both success columns are even and sum to 100 percent.",
+    "data_integrity": "Stdlib integer arithmetic on the printed percentages and stated sample sizes; no external data. Which of the count or the percentages is wrong cannot be decided from the paper alone."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:2210.03629v3, Table 2 ReAct failure shares 47/23/0/29 percent come from the 50 incorrect trajectories stated in Section 3.3.",
+    "corrected_statement": "The stated denominator (50) and the printed ReAct failure percentages cannot both hold; either the sample size or the percentages need correction. Formalization is out of scope: this is denominator arithmetic.",
+    "formal_z3": false
+  },
+  "severity": "medium"
+}

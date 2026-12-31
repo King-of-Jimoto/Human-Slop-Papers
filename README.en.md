@@ -25,12 +25,12 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | Metric | Count / Breakdown |
 |---|---|
 | Authorship & review | **AI-generated only (not human-reviewed)** |
-| Entries (primary vs. known) | **125 total** — **81** unconfirmed leads & math properties (shown inline) / **44** known, reported, or fixed (collapsed into dropdowns) |
-| Categories | implementation 54 / benchmark & tables 26 / math & proofs 36 / numerics 9 |
-| Tentative AI impact tier | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **7** |
-| Machine-checked proofs | Lean 4 linked **75** / script-only 50 (Lean 4: 76 files, Rocq: 12 files, Z3: 13 topics / 30 checks) |
-| Reproducer setup | Python stdlib only 66 / PyTorch CPU 19 / external packages or data 40 |
-| Status breakdown | unconfirmed 61 / math property 20 / upstream issue 29 / known limitation 11 / fixed later 4 |
+| Entries (primary vs. known) | **128 total** — **83** unconfirmed leads & math properties (shown inline) / **45** known, reported, or fixed (collapsed into dropdowns) |
+| Categories | implementation 54 / benchmark & tables 29 / math & proofs 36 / numerics 9 |
+| Tentative AI impact tier | **`Critical`**: **36** / `High`: **45** / `Medium`: **40** / `Low`: **7** |
+| Machine-checked proofs | Lean 4 linked **75** / script-only 53 (Lean 4: 76 files, Rocq: 12 files, Z3: 13 topics / 30 checks) |
+| Reproducer setup | Python stdlib only 69 / PyTorch CPU 19 / external packages or data 40 |
+| Status breakdown | unconfirmed 63 / math property 20 / upstream issue 30 / known limitation 11 / fixed later 4 |
 | Independent replications ([`replications/`](replications/README.md)) | **2** (2 cases: reproduced 2 / partial 0 / not reproduced 0 / fixed 0) |
 
 <details>
@@ -50,7 +50,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>Table of unconfirmed leads & mathematical properties (81 entries, sorted by tentative AI tier)</summary>
+<summary>Table of unconfirmed leads & mathematical properties (83 entries, sorted by tentative AI tier)</summary>
 
 | # | Tentative Tier | Case | Category | Auto Class | Formal Check | Replications | Repro | Status |
 |---:|---|---|---|---|---|---|---|---|
@@ -115,31 +115,33 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | 59 | `Medium` | [LoRA: Low-Rank Adaptation of Large Language Models](LoRA%EF%BC%9A%20Low-Rank%20Adaptation%20of%20Large%20Language%20Models/) | `math` | candidate counterexample | [Lean](formal/lean/LoRA.lean) | — | `stdlib` | math property |
 | 60 | `Medium` | [Locally Typical Sampling](Locally%20Typical%20Sampling/) | `math` | candidate counterexample | [Lean](formal/lean/TypicalSampling.lean) | — | `stdlib` | math property |
 | 61 | `Medium` | [Mamba・Mamba2（past_key_valuesの無警告無視）](Mamba%E3%83%BBMamba2%EF%BC%88past_key_values%E3%81%AE%E7%84%A1%E8%AD%A6%E5%91%8A%E7%84%A1%E8%A6%96%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
-| 62 | `Medium` | [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/) | `numerics` | candidate numeric boundary | script-only | — | `torch-cpu` | unconfirmed |
-| 63 | `Medium` | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | unconfirmed |
-| 64 | `Medium` | [Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device](Phi-3%20Technical%20Report%EF%BC%9A%20A%20Highly%20Capable%20Language%20Model%20Locally%20on%20Your%20Device/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Phi3TableAverage.lean) | — | `stdlib` | unconfirmed |
-| 65 | `Medium` | [Proximal Policy Optimization Algorithms](Proximal%20Policy%20Optimization%20Algorithms/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 66 | `Medium` | [Qwen2 Technical Report](Qwen2%20Technical%20Report/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Qwen2Table13.lean) | — | `stdlib` | unconfirmed |
-| 67 | `Medium` | [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Qwen25MathTableAvg.lean) | — | `stdlib` | unconfirmed |
-| 68 | `Medium` | [REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](REINFORCE%2B%2B%EF%BC%9A%20Stabilizing%20Critic-Free%20Policy%20Optimization%20with%20Global%20Advantage%20Normalization/) | `math` | candidate counterexample | [Lean](formal/lean/ReinforcePPProof.lean) | — | `stdlib` | math property |
-| 69 | `Medium` | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | candidate counterexample | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | math property |
-| 70 | `Medium` | [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/ChinchillaTableA3.lean) | — | `stdlib` | unconfirmed |
-| 71 | `Medium` | [Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
-| 72 | `Medium` | [Transformers RoPE（head_dim=Noneでのフォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
-| 73 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
-| 74 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
-| 75 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | candidate counterexample | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | math property |
-| 76 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | candidate counterexample | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | math property |
-| 77 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 78 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | candidate counterexample | script-only | — | `torch-cpu` | unconfirmed |
-| 79 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 80 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 81 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 62 | `Medium` | [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](MobileNets%EF%BC%9A%20Efficient%20Convolutional%20Neural%20Networks%20for%20Mobile%20Vision%20Applications/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 63 | `Medium` | [Muon（微小勾配でのスケール不変性破綻）](Muon%EF%BC%88%E5%BE%AE%E5%B0%8F%E5%8B%BE%E9%85%8D%E3%81%A7%E3%81%AE%E3%82%B9%E3%82%B1%E3%83%BC%E3%83%AB%E4%B8%8D%E5%A4%89%E6%80%A7%E7%A0%B4%E7%B6%BB%EF%BC%89/) | `numerics` | candidate numeric boundary | script-only | — | `torch-cpu` | unconfirmed |
+| 64 | `Medium` | [PEFT OFT・PSoft（Cayley-Neumann展開のoff-by-one）](PEFT%20OFT%E3%83%BBPSoft%EF%BC%88Cayley-Neumann%E5%B1%95%E9%96%8B%E3%81%AEoff-by-one%EF%BC%89/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/PEFTCayleyOffByOne.lean) | — | `torch-cpu` | unconfirmed |
+| 65 | `Medium` | [Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device](Phi-3%20Technical%20Report%EF%BC%9A%20A%20Highly%20Capable%20Language%20Model%20Locally%20on%20Your%20Device/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Phi3TableAverage.lean) | — | `stdlib` | unconfirmed |
+| 66 | `Medium` | [Proximal Policy Optimization Algorithms](Proximal%20Policy%20Optimization%20Algorithms/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 67 | `Medium` | [Qwen2 Technical Report](Qwen2%20Technical%20Report/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Qwen2Table13.lean) | — | `stdlib` | unconfirmed |
+| 68 | `Medium` | [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Qwen25MathTableAvg.lean) | — | `stdlib` | unconfirmed |
+| 69 | `Medium` | [REINFORCE++： Stabilizing Critic-Free Policy Optimization with Global Advantage Normalization](REINFORCE%2B%2B%EF%BC%9A%20Stabilizing%20Critic-Free%20Policy%20Optimization%20with%20Global%20Advantage%20Normalization/) | `math` | candidate counterexample | [Lean](formal/lean/ReinforcePPProof.lean) | — | `stdlib` | math property |
+| 70 | `Medium` | [ReAct: Synergizing Reasoning and Acting in Language Models](ReAct%EF%BC%9A%20Synergizing%20Reasoning%20and%20Acting%20in%20Language%20Models/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 71 | `Medium` | [Root Mean Square Layer Normalization](Root%20Mean%20Square%20Layer%20Normalization/) | `math` | candidate counterexample | [Lean](formal/lean/RMSNorm.lean) · [Rocq](formal/rocq/RMSNorm.v) · [Z3](formal/z3/verify_all.py) | — | `stdlib` | math property |
+| 72 | `Medium` | [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/ChinchillaTableA3.lean) | — | `stdlib` | unconfirmed |
+| 73 | `Medium` | [Transformers DynamicSlidingWindowLayer（sliding_window=1での無制限膨張）](Transformers%20DynamicSlidingWindowLayer%EF%BC%88sliding_window%3D1%E3%81%A7%E3%81%AE%E7%84%A1%E5%88%B6%E9%99%90%E8%86%A8%E5%BC%B5%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
+| 74 | `Medium` | [Transformers RoPE（head_dim=Noneでのフォールバック欠落）](Transformers%20RoPE%EF%BC%88head_dim%3DNone%E3%81%A7%E3%81%AE%E3%83%95%E3%82%A9%E3%83%BC%E3%83%AB%E3%83%90%E3%83%83%E3%82%AF%E6%AC%A0%E8%90%BD%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
+| 75 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
+| 76 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
+| 77 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | candidate counterexample | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | math property |
+| 78 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | candidate counterexample | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | math property |
+| 79 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 80 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | candidate counterexample | script-only | — | `torch-cpu` | unconfirmed |
+| 81 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 82 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 83 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
 
 </details>
 
 <details>
-<summary>Table of known, upstream-reported, or fixed entries (44: upstream issue 29 / known limitation 11 / fixed later 4)</summary>
+<summary>Table of known, upstream-reported, or fixed entries (45: upstream issue 30 / known limitation 11 / fixed later 4)</summary>
 
 | # | Tentative Tier | Case | Category | Auto Class | Formal Check | Replications | Repro | Status |
 |---:|---|---|---|---|---|---|---|---|
@@ -177,16 +179,17 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | 32 | `High` | [Spectral Normalization for Generative Adversarial Networks](Spectral%20Normalization%20for%20Generative%20Adversarial%20Networks/) | `math` | candidate counterexample | [Lean](formal/lean/SpectralNormConv.lean) | — | `stdlib` | known limitation |
 | 33 | `High` | [SynthID Text Watermark（Assisted Decodingでの透かし崩壊）](SynthID%20Text%20Watermark%EF%BC%88Assisted%20Decoding%E3%81%A7%E3%81%AE%E9%80%8F%E3%81%8B%E3%81%97%E5%B4%A9%E5%A3%8A%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | upstream issue |
 | 34 | `High` | [Understanding R1-Zero-Like Training： A Critical Perspective](Understanding%20R1-Zero-Like%20Training%EF%BC%9A%20A%20Critical%20Perspective/) | `math` | candidate counterexample | [Lean](formal/lean/DrGRPOBias.lean) | — | `stdlib` | known limitation |
-| 35 | `Medium` | [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/Autoformer.lean) · [Rocq](formal/rocq/Autoformer.v) | — | `stdlib` | known limitation |
-| 36 | `Medium` | [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/) | `numerics` | candidate numeric boundary | [Lean](formal/lean/AdamWDecay.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | upstream issue |
-| 37 | `Medium` | [Differential Transformer](Differential%20Transformer/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/DifferentialTransformer.lean) · [Rocq](formal/rocq/DifferentialTransformer.v) | — | `root-stdlib` | known limitation |
-| 38 | `Medium` | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/T5AllMasked.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | known limitation |
-| 39 | `Medium` | [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/HFLeftPad.lean) | — | `external-data` | upstream issue |
-| 40 | `Medium` | [Layer Normalization](Layer%20Normalization/) | `numerics` | candidate numeric boundary | [Lean](formal/lean/LayerNormRounding.lean) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `torch-cpu` | upstream issue |
-| 41 | `Medium` | [Mixtral of Experts](Mixtral%20of%20Experts/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/MixtralAuxTopK.lean) | — | `external-data` | upstream issue |
-| 42 | `Medium` | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | upstream issue |
-| 43 | `Medium` | [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Llama3Table5.lean) | — | `stdlib` | upstream issue |
-| 44 | `Medium` | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | upstream issue |
+| 35 | `Medium` | [ALBERT: A Lite BERT for Self-supervised Learning of Language Representations](ALBERT%EF%BC%9A%20A%20Lite%20BERT%20for%20Self-supervised%20Learning%20of%20Language%20Representations/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | upstream issue |
+| 36 | `Medium` | [Autoformer: Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting](Autoformer%EF%BC%9A%20Decomposition%20Transformers%20with%20Auto-Correlation%20for%20Long-Term%20Series%20Forecasting/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/Autoformer.lean) · [Rocq](formal/rocq/Autoformer.v) | — | `stdlib` | known limitation |
+| 37 | `Medium` | [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/) | `numerics` | candidate numeric boundary | [Lean](formal/lean/AdamWDecay.lean) · [Z3](formal/z3/verify_all.py) | — | `torch-cpu` | upstream issue |
+| 38 | `Medium` | [Differential Transformer](Differential%20Transformer/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/DifferentialTransformer.lean) · [Rocq](formal/rocq/DifferentialTransformer.v) | — | `root-stdlib` | known limitation |
+| 39 | `Medium` | [Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer](Exploring%20the%20Limits%20of%20Transfer%20Learning%20with%20a%20Unified%20Text-to-Text%20Transformer/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/T5AllMasked.lean) · [Z3](formal/z3/verify_all.py) | — | `external-data` | known limitation |
+| 40 | `Medium` | [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/HFLeftPad.lean) | — | `external-data` | upstream issue |
+| 41 | `Medium` | [Layer Normalization](Layer%20Normalization/) | `numerics` | candidate numeric boundary | [Lean](formal/lean/LayerNormRounding.lean) · [Z3](formal/z3/verify_all.py) | 1 reproduced | `torch-cpu` | upstream issue |
+| 42 | `Medium` | [Mixtral of Experts](Mixtral%20of%20Experts/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/MixtralAuxTopK.lean) | — | `external-data` | upstream issue |
+| 43 | `Medium` | [RoFormer: Enhanced Transformer with Rotary Position Embedding](RoFormer%EF%BC%9A%20Enhanced%20Transformer%20with%20Rotary%20Position%20Embedding/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/RoFormerReload.lean) | — | `external-data` | upstream issue |
+| 44 | `Medium` | [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) | `benchmark` | candidate bench/table mismatch | [Lean](formal/lean/Llama3Table5.lean) | — | `stdlib` | upstream issue |
+| 45 | `Medium` | [Transformers Beam Search（pad_token_id=0のfalsy誤判定）](Transformers%20Beam%20Search%EF%BC%88pad_token_id%3D0%E3%81%AEfalsy%E8%AA%A4%E5%88%A4%E5%AE%9A%EF%BC%89/) | `implementation` | candidate impl mismatch | [Lean](formal/lean/BeamPadFalsy.lean) | — | `external-data` | upstream issue |
 
 </details>
 <!-- AUTO-CATALOG:END -->
@@ -194,9 +197,9 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 <!-- AUTO-SECTIONS:START -->
 <a id="paper-cases"></a>
 
-## 1. Candidate Paper-Level Discrepancies (63 total)
+## 1. Candidate Paper-Level Discrepancies (66 total)
 
-> _Showing **46** unconfirmed leads & math properties inline; **17** known, reported, or fixed items are collapsed per subsection. All summaries and tiers are AI-generated without human review._
+> _Showing **48** unconfirmed leads & math properties inline; **18** known, reported, or fixed items are collapsed per subsection. All summaries and tiers are AI-generated without human review._
 
 ### Candidate Equation, Theorem, and Proof Counterexamples (25 active / 11 known)
 
@@ -243,7 +246,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 
 </details>
 
-### Candidate Paper Table and Arithmetic Discrepancies (16 active / 2 known)
+### Candidate Paper Table and Arithmetic Discrepancies (18 active / 3 known)
 
 - `[High]` [GPQA： A Graduate-Level Google-Proof Q&A Benchmark](GPQA%EF%BC%9A%20A%20Graduate-Level%20Google-Proof%20Q%26A%20Benchmark/) (Lean 4 · unconfirmed) — Human validator accuracies appear to differ across all 6 matching cells between Table 2 and Table 5.
 - `[High]` [Gemma 3 Technical Report](Gemma%203%20Technical%20Report/) (Lean 4 · unconfirmed) — Table 6 and Table 18 appear to report different LiveCodeBench and HiddenMath values for the same models.
@@ -255,17 +258,20 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 - `[Medium]` [Gemma 2 (Gemma-2 2B `Average (8)`)](Gemma%202%EF%BC%9A%20Improving%20Open%20Language%20Models%20at%20a%20Practical%20Size/) (Lean 4 · unconfirmed) — Gemma-2 2B printed `Average (8)` of 50.0 appears outside the rounding range of its 8 listed scores (50.125).
 - `[Medium]` [InternLM2 Technical Report](InternLM2%20Technical%20Report/) (Lean 4 · unconfirmed) — Table 4 `Ratio(%)` values sum to 99 vs printed Total 100; the 2.17B row prints 8% while 2.17/24.40 is ~8.89%.
 - `[Medium]` [Llama 2 (Table 4 `Math` column)](Llama%202%EF%BC%9A%20Open%20Foundation%20and%20Fine-Tuned%20Chat%20Models/) (Lean 4 · unconfirmed) — Table 4 `Math` column appears to list GSM8K-only scores for 7B/13B rather than avg(GSM8K, MATH).
+- `[Medium]` [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](MobileNets%EF%BC%9A%20Efficient%20Convolutional%20Neural%20Networks%20for%20Mobile%20Vision%20Applications/) (unconfirmed) — In arXiv:1704.04861v1 Table 2, the 3x3 convolution share of Mult-Adds is 1.19 percent, and Section 4.4 PlaNet MobileNet uses 0.58 Million mult-adds.
 - `[Medium]` [Phi-3 Technical Report： A Highly Capable Language Model Locally on Your Device](Phi-3%20Technical%20Report%EF%BC%9A%20A%20Highly%20Capable%20Language%20Model%20Locally%20on%20Your%20Device/) (Lean 4 · unconfirmed) — Two entries in the p.6 `Average` row appear to differ from the mean of the 20 listed benchmark scores.
 - `[Medium]` [Qwen2 Technical Report](Qwen2%20Technical%20Report/) (Lean 4 · unconfirmed) — Table 13 printed average (3.16) for GPT-3.5-Turbo-1106 appears inconsistent with its 10 language scores (3.263).
 - `[Medium]` [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) (Lean 4 · unconfirmed) — Table CoT average (62.9) appears to differ from its 7 benchmark cells (63.29), with a 0.1 abstract mismatch.
+- `[Medium]` [ReAct: Synergizing Reasoning and Acting in Language Models](ReAct%EF%BC%9A%20Synergizing%20Reasoning%20and%20Acting%20in%20Language%20Models/) (unconfirmed) — In arXiv:2210.03629v3, Table 2 ReAct failure shares 47/23/0/29 percent come from the 50 incorrect trajectories stated in Section 3.3.
 - `[Medium]` [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) (Lean 4 · unconfirmed) — Table A3 175B row FLOPs (`1.26e+24`) appears 10x lower than `6ND` (`1.26e+25`) from its printed token count.
 - `[Low]` [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) (unconfirmed) — Section 4.2 of arXiv:2002.04745v2: Post-LN at 500k updates and Pre-LN at 700k updates to the same loss suggests a 40% speed-up for Pre-LN.
 - `[Low]` [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) (unconfirmed) — Transformer-XL learns dependency 80% longer than RNNs and 450% longer than vanilla Transformers (single RECL setting, arXiv:1901.02860v3 abstract and Section 4.3).
 
 <details>
-<summary>Known, upstream-reported, or fixed (2: upstream issue 2)</summary>
+<summary>Known, upstream-reported, or fixed (3: upstream issue 3)</summary>
 
 - `[High]` [GPT-4 Technical Report](GPT-4%20Technical%20Report/) (Lean 4 · upstream issue) — Table 10 USA Biolympiad row (3.00% of 150 = 4.5 items; overall = non-contaminated) may be inconsistent.
+- `[Medium]` [ALBERT: A Lite BERT for Self-supervised Learning of Language Representations](ALBERT%EF%BC%9A%20A%20Lite%20BERT%20for%20Self-supervised%20Learning%20of%20Language%20Representations/) (upstream issue) — In arXiv:1909.11942v6, ALBERT-xxlarge (H=4096) has 235M (Tables 1-2) / 233M (Section 3.2) parameters, around 70 percent of BERT-large.
 - `[Medium]` [The Llama 3 Herd of Models](The%20Llama%203%20Herd%20of%20Models/) (Lean 4 · upstream issue) — Table 5 Faulty GPU share (30.1%) appears inconsistent with `148/419` (35.3%), leaving column sum at 94.9%.
 
 </details>
@@ -416,7 +422,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 ## Verification Scope & Quick Commands
 
 - **Folder layout:** Each folder corresponds to a paper or project title (colons and question marks use fullwidth characters) and includes a `README.md`, `case.json` manifest, reproducer script, matched control, and `verification.svg` plot. Individual write-ups are in Japanese.
-- **Automated CI coverage:** `--check-visuals` verifies exact SVG generator reproducibility for the original 24 cases plus SVG safety and embedding across all cases; `--audit-claims` checks all 151 committed evidence SHA-256 checksums, 24 deep numeric assertions, and folder-level invariants. Entries requiring external packages or weights omit large binaries and record SHA-256 checksums alongside pinned reproduction steps in [REPRODUCE.md](REPRODUCE.md).
+- **Automated CI coverage:** `--check-visuals` verifies exact SVG generator reproducibility for the original 24 cases plus SVG safety and embedding across all cases; `--audit-claims` checks all 154 committed evidence SHA-256 checksums, 24 deep numeric assertions, and folder-level invariants. Entries requiring external packages or weights omit large binaries and record SHA-256 checksums alongside pinned reproduction steps in [REPRODUCE.md](REPRODUCE.md).
 - **Non-claims:** These are exploratory candidate notes. No entry makes claims about research misconduct, real-world incidence, or published leaderboard rankings.
 
 Requires Python 3.10 or later. Run the baseline check from the repository root:
