@@ -3,8 +3,19 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
+    {
+      "folder": "A Simple Framework for Contrastive Learning of Visual Representations",
+      "title": "A Simple Framework for Contrastive Learning of Visual Representations",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2002.05709",
+      "pinned_ref": "arXiv:2002.05709v3",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
       "title": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -86,6 +97,17 @@
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "BART： Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+      "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1910.13461",
+      "pinned_ref": "arXiv:1910.13461v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）",
@@ -220,6 +242,17 @@
       "pinned_ref": "transformers==5.24.1",
       "upstream_links": [],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Denoising Diffusion Probabilistic Models",
+      "title": "Denoising Diffusion Probabilistic Models",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2006.11239",
+      "pinned_ref": "arXiv:2006.11239v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
     },
     {
       "folder": "Differential Transformer",

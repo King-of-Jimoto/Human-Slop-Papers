@@ -1,0 +1,32 @@
+{
+  "title": "Denoising Diffusion Probabilistic Models",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/2006.11239",
+  "pinned_ref": "arXiv:2006.11239v2",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 4.4 defines the interpolated latent as xbar_t = (1-lambda) x_0 + lambda x'_0, which does not depend on t or on the noise added by q. With the Section 4 schedule (T=1000, beta 1e-4 to 0.02), abar_500 = 0.07858724 and abar_1000 = 4.04e-5, so a true latent at t=1000 carries the source image with coefficient sqrt(abar_1000) = 0.00635, while the printed formula keeps coefficient 1 (about 157x larger). At t=500, lambda=0.5, x_0=1, x'_0=-1, the printed formula gives 0 deterministically, while latent interpolation has variance 1-abar_500 = 0.9214 (shared noise).",
+    "control": "At t=0, abar_0 = 1 and both formulas coincide. The surrounding text, Figure 8, and Appendix D all describe interpolating noised latents, matching the corrected indices.",
+    "data_integrity": "Stdlib recomputation of abar_t from the printed linear beta schedule; endpoint conventions shift abar_500 only in the third decimal and do not affect the conclusion."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:2006.11239v2 Section 4.4, the linearly interpolated latent is xbar_t = (1-lambda) x_0 + lambda x'_0.",
+    "corrected_statement": "The interpolated latent is xbar_t = (1-lambda) x_t + lambda x'_t, interpolating the noised latents defined in the same paragraph. Formalization is out of scope: this is an index typo checkable by schedule arithmetic.",
+    "formal_z3": false
+  },
+  "severity": "medium"
+}

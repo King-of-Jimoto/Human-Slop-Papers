@@ -1,0 +1,32 @@
+{
+  "title": "BART: Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1910.13461",
+  "pinned_ref": "arXiv:1910.13461v1",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 6 (WMT'16 RO-EN): Tuned BART 37.96 - Baseline 36.80 = 1.16, which rounds to 1.2 at one decimal, not the 1.1 stated in the abstract and Section 1. With two-decimal rounding of the table values, the true difference lies in [1.150, 1.170], so 1.1 is unreachable by standard rounding (only truncation gives 1.1).",
+    "control": "Section 5.3 ELI5 improvement of 1.2 ROUGE-L matches Table 5 exactly (24.3 - 23.1 = 1.2), showing differences are normally rounded, not truncated.",
+    "data_integrity": "Exact Decimal arithmetic on the printed two-decimal table values; rounding-interval bounds computed from the same values. No external data."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:1910.13461v1, the abstract and Section 1 state a 1.1 BLEU increase over the back-translation baseline on WMT'16 RO-EN.",
+    "corrected_statement": "Table 6 gives 37.96 - 36.80 = 1.16, i.e. 1.2 BLEU at one decimal (or 1.16 at table precision). Formalization is out of scope: this is exact decimal arithmetic on printed values.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

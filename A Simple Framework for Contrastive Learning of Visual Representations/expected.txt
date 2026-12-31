@@ -1,0 +1,4 @@
+supervised higher: 9 of 12 (stated: 10 of 12)
+SimCLR higher: 3 of 12 ['CIFAR10', 'Birdsnap', 'Aircraft']
+76.3 - 69.3 = 7.0 (stated: 6.8)
+control 78.3 - 76.5 = 1.8 (stated: 1.8)

@@ -1,4 +1,5 @@
 {
+  "A Simple Framework for Contrastive Learning of Visual Representations/expected.txt": "13a11936d8fe37a9b01122710e73e27c8cc4cb1fc5291d9fd9bf911e51860ab2",
   "AFMoE\u30fbGPT-OSS\uff08\u30d1\u30c3\u30af\u7cfb\u5217\u306e\u6587\u66f8\u9593\u30ea\u30fc\u30af\uff09/afmoe.txt": "c93e637e9d416d0c733cb21968ac625b30ac2575034b26cf7b45daa34fc3e352",
   "AFMoE\u30fbGPT-OSS\uff08\u30d1\u30c3\u30af\u7cfb\u5217\u306e\u6587\u66f8\u9593\u30ea\u30fc\u30af\uff09/gptoss.txt": "78a4ab6f081e5ff8395677f83542f3e8ed0875f3b1ad4e3f61e210ae93f0437e",
   "AGIEval\uff1a A Human-Centric Benchmark for Evaluating Foundation Models/output.txt": "984bf0d79a2ba1eb46819ebd9418cb33e66697029ce4c40adbc603c7c18c0a6f",
@@ -7,6 +8,7 @@
   "Auto-Encoding Variational Bayes/output.txt": "109ed268711ed2e8b94ea43ae39b053d175d4ffb2b6ffa31a2eb9e0f06a3d1d1",
   "Autoformer\uff1a Decomposition Transformers with Auto-Correlation for Long-Term Series Forecasting/expected.txt": "049bc4d7fd6a2b0202dce3ee0b99379cd18cbee81dfe4bde29c78849b2f4b760",
   "Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts/expected.txt": "ef68ef64d78556421e9d23b61624f850751fa7cadaf439d675fb8991e66b0d4b",
+  "BART\uff1a Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation, and Comprehension/expected.txt": "f649d8811fac5dd8f508a09874abd43530cf5a15287f2d0361b7da6f90991249",
   "BIG-Bench Hard\uff08lm-eval-harness\u306ebbh_cot_fewshot\u62bd\u51fa\u5207\u308a\u8a70\u3081\uff09/output.txt": "5de7295d55921f14baf1afaa87c322af74563289d36722fb9ba881ff6103663e",
   "Bamba\uff08\u30ad\u30e3\u30c3\u30b7\u30e5\u6642position_ids\u306e0\u30ea\u30bb\u30c3\u30c8\uff09/output.txt": "2e830e268cad96f88c44c0ae018abf597a45906ef203e7e7013d0045000e6407",
   "Batch Normalization\uff1a Accelerating Deep Network Training by Reducing Internal Covariate Shift/output.txt": "2670a745c5baba413d3d5503fd8ed754ccb7690e8c32150587963585b67db8c4",
@@ -21,6 +23,7 @@
   "DeepSeek-V3 Technical Report/expected.txt": "0a716552ccdec6d41800efd3d7c707290e0f6a813bd06809002ee140fcc17aac",
   "DeepSeek-V3.2\uff08DSA Indexer Top-K\u540c\u5024\u30bf\u30a4\u30d6\u30ec\u30fc\u30af\uff09/output.txt": "88eb7ecfd3ad5d5dedf2fe9da16e2ef2c1c5df401e6a7568f30da251fd214397",
   "DeepSeek-V4\uff08\u5727\u7e2eAttention\u3068SDPA\u30fb\u30d1\u30c7\u30a3\u30f3\u30b0\uff09/output.txt": "61be391a2c03fd19663a4741f2476cbabdac6c60652b38cce7a808efbeaed262",
+  "Denoising Diffusion Probabilistic Models/expected.txt": "827507b2ff00ec393873af49846fa10f96310ecc2a31e0794de7b08b1f7cd142",
   "Differential Transformer/results.jsonl": "48159efe061a4818ae083c29110b19b39fa4d741410cfe93e07db029c7978761",
   "Diffusers FlowMatchEuler\uff08per_token_timesteps\u306edt\u7b26\u53f7\u53cd\u8ee2\uff09/output.txt": "e4051088bc982cb768e5868056fabb94c3d7d967b26ad02b9145f890b760b57a",
   "Direct Preference Optimization\uff1a Your Language Model is Secretly a Reward Model/output.txt": "254837580cbc0304d3ea59ea9542aba3a76805bf1599e17b595af9a5a1fcc8af",
