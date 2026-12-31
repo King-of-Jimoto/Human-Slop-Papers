@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -26,6 +26,17 @@
       "pinned_ref": "arXiv:2304.06364v2",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "ALBERT： A Lite BERT for Self-supervised Learning of Language Representations",
+      "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+      "category": "benchmark",
+      "status": "upstream-reported",
+      "source_url": "https://arxiv.org/abs/1909.11942",
+      "pinned_ref": "arXiv:1909.11942v6",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
     },
     {
       "folder": "Adam： A Method for Stochastic Optimization",
@@ -692,6 +703,17 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "MobileNets： Efficient Convolutional Neural Networks for Mobile Vision Applications",
+      "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1704.04861",
+      "pinned_ref": "arXiv:1704.04861v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
+    },
+    {
       "folder": "Muon（微小勾配でのスケール不変性破綻）",
       "title": "Muon（微小勾配でのスケール不変性破綻）",
       "category": "numerics",
@@ -965,6 +987,17 @@
       "pinned_ref": "NVIDIA/RULER@db43f92ff634bbce1c33d1fb15858aec4bba509a",
       "upstream_links": [],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "ReAct： Synergizing Reasoning and Acting in Language Models",
+      "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2210.03629",
+      "pinned_ref": "arXiv:2210.03629v3",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "medium"
     },
     {
       "folder": "Representation Learning with Contrastive Predictive Coding",

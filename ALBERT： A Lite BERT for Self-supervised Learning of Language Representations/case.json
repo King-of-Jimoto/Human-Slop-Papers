@@ -1,0 +1,32 @@
+{
+  "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1909.11942",
+  "pinned_ref": "arXiv:1909.11942v6",
+  "status": "upstream-reported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "ALBERT-xxlarge (H=4096, E=128, shared) is printed as 235M in Tables 1-2, 233M in Section 3.2 text, and 225M for the same shared configuration in Appendix Table 12. Recomputation V*E + E*H + 512*H + (12H^2+13H) + (H^2+H) gives 224.6M, matching 225M; 225/334 = 67.4 percent of BERT-large, not around 70 percent.",
+    "control": "The same counting reproduces every other entry: H=768 gives 12.0M, H=1024 gives 18.1M, H=2048 gives 59.7M, and Table 12 H=6144 gives 498.6M (printed 499M).",
+    "data_integrity": "Stdlib recomputation from the printed architecture (V=30000, E=128); counting position embeddings as 512*E instead gives 222.6M, still far from 233/235M. Prior secondary commentary (chriswirz.com) already noted these values; no author errata found."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:1909.11942v6, ALBERT-xxlarge (H=4096) has 235M (Tables 1-2) / 233M (Section 3.2) parameters, around 70 percent of BERT-large.",
+    "corrected_statement": "ALBERT-xxlarge has about 225M parameters, around 67 percent of BERT-large, as in Appendix Table 12. Formalization is out of scope: this is parameter counting arithmetic.",
+    "formal_z3": false
+  },
+  "severity": "medium"
+}

@@ -1,0 +1,32 @@
+{
+  "title": "MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1704.04861",
+  "pinned_ref": "arXiv:1704.04861v1",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 2 Mult-Adds column sums to 99.29 percent; recomputing from Table 1, the first 3x3 convolution is 10.84M of 568.74M mult-adds = 1.91 percent, not the printed 1.19 percent (digit transposition; corrected column sums to about 100.01 percent). Section 4.4 prints 0.58 Million mult-adds for PlaNet MobileNet, but the body alone is 567.7M and with the 10M-parameter final layer about 578M, i.e. 0.58 Billion.",
+    "control": "The Parameters column recomputes exactly (74.59/1.06/0.02/24.33, sum 100.00) and the other Mult-Adds rows match, isolating the single cell; the 3M+10M=13M parameter split in Section 4.4 also matches.",
+    "data_integrity": "Stdlib recomputation from the printed Table 1 architecture; totals 568.74M mult-adds and 4.209M parameters match the printed 569M / 4.2M. No author errata found."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "In arXiv:1704.04861v1 Table 2, the 3x3 convolution share of Mult-Adds is 1.19 percent, and Section 4.4 PlaNet MobileNet uses 0.58 Million mult-adds.",
+    "corrected_statement": "The 3x3 share is 1.91 percent, and PlaNet MobileNet uses about 0.58 Billion mult-adds. Formalization is out of scope: this is table arithmetic.",
+    "formal_z3": false
+  },
+  "severity": "medium"
+}
