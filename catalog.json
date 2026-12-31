@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -86,6 +86,17 @@
         "https://zenodo.org/records/24896477/files/moe-load-balancing-router-collapse.pdf"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "BERT： Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1810.04805",
+      "pinned_ref": "arXiv:1810.04805v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "BIG-Bench Hard（lm-eval-harnessのbbh_cot_fewshot抽出切り詰め）",
@@ -458,6 +469,17 @@
         "https://github.com/huggingface/transformers/pull/52033"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors",
+      "title": "Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1207.0580",
+      "pinned_ref": "arXiv:1207.0580v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Instruction-Following Evaluation for Large Language Models",
@@ -1342,6 +1364,17 @@
       "pinned_ref": "transformers==5.24.1",
       "upstream_links": [],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+      "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1703.10593",
+      "pinned_ref": "arXiv:1703.10593v6",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions",

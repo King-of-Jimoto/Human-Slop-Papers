@@ -1,0 +1,32 @@
+{
+  "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1810.04805",
+  "pinned_ref": "arXiv:1810.04805v2",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Appendix A.2: 256x512x1e6=131.072B tokens is 39.7 epochs of the 3.3B-word corpus, but the stated 90% length-128 / 10% length-512 schedule at the same batch size gives (0.9*256*128+0.1*256*512)*1e6=42.598B tokens, about 12.9 epochs, not about 40.",
+    "control": "The all-512 computation reproduces the stated about-40-epochs figure; only the 90/10 sequence-length schedule breaks it, unless the batch size in sequences was raised for the length-128 phase, which is not stated.",
+    "data_integrity": "Exact integer token counts for both schedules; epoch ratios computed from the printed 3.3B corpus size."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Appendix A.2 of arXiv:1810.04805v2 states about 40 epochs from 256 sequences x 512 tokens x 1M steps while also stating 90% of steps used sequence length 128.",
+    "corrected_statement": "Under the 90/10 schedule at fixed batch size the total is about 12.9 epochs; reconciling about 40 requires an unstated batch-size increase for the length-128 phase. Already noted in a third-party review; no novelty claimed. Formalization is out of scope because this is closed-form arithmetic on printed numbers.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}
