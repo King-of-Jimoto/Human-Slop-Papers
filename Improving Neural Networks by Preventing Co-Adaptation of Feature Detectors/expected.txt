@@ -1,0 +1,4 @@
+t=0 printed=0.990 corrected=0.500
+t=250 printed=0.745 corrected=0.745
+t=500 printed=0.500 corrected=0.990
+printed schedule decreases 0.99 -> 0.50; corrected increases 0.50 -> 0.99

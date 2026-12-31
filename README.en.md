@@ -25,12 +25,12 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | Metric | Count / Breakdown |
 |---|---|
 | Authorship & review | **AI-generated only (not human-reviewed)** |
-| Entries (primary vs. known) | **125 total** — **81** unconfirmed leads & math properties (shown inline) / **44** known, reported, or fixed (collapsed into dropdowns) |
-| Categories | implementation 54 / benchmark & tables 26 / math & proofs 36 / numerics 9 |
-| Tentative AI impact tier | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **7** |
-| Machine-checked proofs | Lean 4 linked **75** / script-only 50 (Lean 4: 76 files, Rocq: 12 files, Z3: 13 topics / 30 checks) |
-| Reproducer setup | Python stdlib only 66 / PyTorch CPU 19 / external packages or data 40 |
-| Status breakdown | unconfirmed 61 / math property 20 / upstream issue 29 / known limitation 11 / fixed later 4 |
+| Entries (primary vs. known) | **128 total** — **84** unconfirmed leads & math properties (shown inline) / **44** known, reported, or fixed (collapsed into dropdowns) |
+| Categories | implementation 54 / benchmark & tables 28 / math & proofs 37 / numerics 9 |
+| Tentative AI impact tier | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **10** |
+| Machine-checked proofs | Lean 4 linked **75** / script-only 53 (Lean 4: 76 files, Rocq: 12 files, Z3: 13 topics / 30 checks) |
+| Reproducer setup | Python stdlib only 69 / PyTorch CPU 19 / external packages or data 40 |
+| Status breakdown | unconfirmed 64 / math property 20 / upstream issue 29 / known limitation 11 / fixed later 4 |
 | Independent replications ([`replications/`](replications/README.md)) | **2** (2 cases: reproduced 2 / partial 0 / not reproduced 0 / fixed 0) |
 
 <details>
@@ -50,7 +50,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>Table of unconfirmed leads & mathematical properties (81 entries, sorted by tentative AI tier)</summary>
+<summary>Table of unconfirmed leads & mathematical properties (84 entries, sorted by tentative AI tier)</summary>
 
 | # | Tentative Tier | Case | Category | Auto Class | Formal Check | Replications | Repro | Status |
 |---:|---|---|---|---|---|---|---|---|
@@ -129,12 +129,15 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 | 73 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
 | 74 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | candidate impl mismatch | script-only | — | `external-data` | unconfirmed |
 | 75 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | candidate counterexample | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | math property |
-| 76 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | candidate counterexample | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | math property |
-| 77 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 78 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | candidate counterexample | script-only | — | `torch-cpu` | unconfirmed |
-| 79 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 80 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
-| 81 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 76 | `Low` | [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](BERT%EF%BC%9A%20Pre-training%20of%20Deep%20Bidirectional%20Transformers%20for%20Language%20Understanding/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 77 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | candidate counterexample | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | math property |
+| 78 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 79 | `Low` | [Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors](Improving%20Neural%20Networks%20by%20Preventing%20Co-Adaptation%20of%20Feature%20Detectors/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 80 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | candidate counterexample | script-only | — | `torch-cpu` | unconfirmed |
+| 81 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 82 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 83 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
+| 84 | `Low` | [Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](Unpaired%20Image-to-Image%20Translation%20using%20Cycle-Consistent%20Adversarial%20Networks/) | `benchmark` | candidate counterexample | script-only | — | `stdlib` | unconfirmed |
 
 </details>
 
@@ -194,11 +197,11 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 <!-- AUTO-SECTIONS:START -->
 <a id="paper-cases"></a>
 
-## 1. Candidate Paper-Level Discrepancies (63 total)
+## 1. Candidate Paper-Level Discrepancies (66 total)
 
-> _Showing **46** unconfirmed leads & math properties inline; **17** known, reported, or fixed items are collapsed per subsection. All summaries and tiers are AI-generated without human review._
+> _Showing **49** unconfirmed leads & math properties inline; **17** known, reported, or fixed items are collapsed per subsection. All summaries and tiers are AI-generated without human review._
 
-### Candidate Equation, Theorem, and Proof Counterexamples (25 active / 11 known)
+### Candidate Equation, Theorem, and Proof Counterexamples (26 active / 11 known)
 
 - **`[Critical]`** [Lightning Attention-2： A Free Lunch for Handling Unlimited Sequence Lengths in LLMs](Lightning%20Attention-2%EF%BC%9A%20A%20Free%20Lunch%20for%20Handling%20Unlimited%20Sequence%20Lengths%20in%20LLMs/) (Lean 4 · math property) — Decay matrix definitions in Eq. (9) vs Algorithm 1 and backward exponents in Eqs. (16)/(18) may conflict.
 - **`[Critical]`** [Native Sparse Attention： Hardware-Aligned and Natively Trainable Sparse Attention](Native%20Sparse%20Attention%EF%BC%9A%20Hardware-Aligned%20and%20Natively%20Trainable%20Sparse%20Attention/) (Lean 4 · math property) — Index ranges in Eq. (7) and Eq. (9) may drop leading tokens, read negative indices, or double-count windows.
@@ -223,6 +226,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 - `[Low]` [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) (Lean 4 · math property) — Sec. 3.5 wavelength upper bound `10000·2π` may not be attained strictly for finite `d_model`.
 - `[Low]` [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) (Lean 4 · math property) — Because Algorithm 1 adds `ε > 0`, Sec. 3.1's `γ`/`β` choice may not recover the exact identity map.
 - `[Low]` [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) (unconfirmed) — Section 2.4.1 of arXiv:1911.02150v1: the K and V tensors have size bhmk=bn^2.
+- `[Low]` [Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors](Improving%20Neural%20Networks%20by%20Preventing%20Co-Adaptation%20of%20Feature%20Detectors/) (unconfirmed) — Appendix A.1 of arXiv:1207.0580v1 prints the momentum schedule as p^t = (t/T) p_i + (1 - t/T) p_f with p_i=0.5 and p_f=0.99, while the text says momentum increases from 0.5 to 0.99.
 - `[Low]` [Muon (Uniform(0.5, 1.5) docstring claim)](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) (unconfirmed) — Docstring range `Uniform(0.5, 1.5)` may not hold under the optimizer's own 5-step iteration.
 - `[Low]` [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) (unconfirmed) — Eq. (6.7) of arXiv:2001.08361v1: D(Cmin) approx 4x10^10 tokens * (Cmin/PF-day)^0.26.
 
@@ -243,7 +247,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 
 </details>
 
-### Candidate Paper Table and Arithmetic Discrepancies (16 active / 2 known)
+### Candidate Paper Table and Arithmetic Discrepancies (18 active / 2 known)
 
 - `[High]` [GPQA： A Graduate-Level Google-Proof Q&A Benchmark](GPQA%EF%BC%9A%20A%20Graduate-Level%20Google-Proof%20Q%26A%20Benchmark/) (Lean 4 · unconfirmed) — Human validator accuracies appear to differ across all 6 matching cells between Table 2 and Table 5.
 - `[High]` [Gemma 3 Technical Report](Gemma%203%20Technical%20Report/) (Lean 4 · unconfirmed) — Table 6 and Table 18 appear to report different LiveCodeBench and HiddenMath values for the same models.
@@ -259,8 +263,10 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 - `[Medium]` [Qwen2 Technical Report](Qwen2%20Technical%20Report/) (Lean 4 · unconfirmed) — Table 13 printed average (3.16) for GPT-3.5-Turbo-1106 appears inconsistent with its 10 language scores (3.263).
 - `[Medium]` [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/) (Lean 4 · unconfirmed) — Table CoT average (62.9) appears to differ from its 7 benchmark cells (63.29), with a 0.1 abstract mismatch.
 - `[Medium]` [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/) (Lean 4 · unconfirmed) — Table A3 175B row FLOPs (`1.26e+24`) appears 10x lower than `6ND` (`1.26e+25`) from its printed token count.
+- `[Low]` [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](BERT%EF%BC%9A%20Pre-training%20of%20Deep%20Bidirectional%20Transformers%20for%20Language%20Understanding/) (unconfirmed) — Appendix A.2 of arXiv:1810.04805v2 states about 40 epochs from 256 sequences x 512 tokens x 1M steps while also stating 90% of steps used sequence length 128.
 - `[Low]` [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) (unconfirmed) — Section 4.2 of arXiv:2002.04745v2: Post-LN at 500k updates and Pre-LN at 700k updates to the same loss suggests a 40% speed-up for Pre-LN.
 - `[Low]` [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) (unconfirmed) — Transformer-XL learns dependency 80% longer than RNNs and 450% longer than vanilla Transformers (single RECL setting, arXiv:1901.02860v3 abstract and Section 4.3).
+- `[Low]` [Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](Unpaired%20Image-to-Image%20Translation%20using%20Cycle-Consistent%20Adversarial%20Networks/) (unconfirmed) — Section 5.2 of arXiv:1703.10593v6 gives artist dataset sizes smaller than the Appendix 7.1 training-set sizes for the same classes.
 
 <details>
 <summary>Known, upstream-reported, or fixed (2: upstream issue 2)</summary>
@@ -416,7 +422,7 @@ Each entry is recorded as a conditional possibility to inspect, not a definitive
 ## Verification Scope & Quick Commands
 
 - **Folder layout:** Each folder corresponds to a paper or project title (colons and question marks use fullwidth characters) and includes a `README.md`, `case.json` manifest, reproducer script, matched control, and `verification.svg` plot. Individual write-ups are in Japanese.
-- **Automated CI coverage:** `--check-visuals` verifies exact SVG generator reproducibility for the original 24 cases plus SVG safety and embedding across all cases; `--audit-claims` checks all 151 committed evidence SHA-256 checksums, 24 deep numeric assertions, and folder-level invariants. Entries requiring external packages or weights omit large binaries and record SHA-256 checksums alongside pinned reproduction steps in [REPRODUCE.md](REPRODUCE.md).
+- **Automated CI coverage:** `--check-visuals` verifies exact SVG generator reproducibility for the original 24 cases plus SVG safety and embedding across all cases; `--audit-claims` checks all 154 committed evidence SHA-256 checksums, 24 deep numeric assertions, and folder-level invariants. Entries requiring external packages or weights omit large binaries and record SHA-256 checksums alongside pinned reproduction steps in [REPRODUCE.md](REPRODUCE.md).
 - **Non-claims:** These are exploratory candidate notes. No entry makes claims about research misconduct, real-world incidence, or published leaderboard rankings.
 
 Requires Python 3.10 or later. Run the baseline check from the repository root:

@@ -1,0 +1,32 @@
+{
+  "title": "Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1207.0580",
+  "pinned_ref": "arXiv:1207.0580v1",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Appendix A.1 printed p^t=(t/T)p_i+(1-t/T)p_f with p_i=0.5, p_f=0.99, T=500 gives p^0=0.99, p^250=0.745, p^500=0.50: decreasing, opposite to the text's increase from 0.5 to 0.99.",
+    "control": "Swapping the coefficients, (1-t/T)p_i+(t/T)p_f, gives 0.50 -> 0.745 -> 0.99 as the text states; the midpoint 0.745 agrees under both formulas.",
+    "data_integrity": "Closed-form linear interpolation evaluated at t=0, 250, 500; endpoints checked exactly."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Appendix A.1 of arXiv:1207.0580v1 prints the momentum schedule as p^t = (t/T) p_i + (1 - t/T) p_f with p_i=0.5 and p_f=0.99, while the text says momentum increases from 0.5 to 0.99.",
+    "corrected_statement": "The schedule matching the text is p^t = (1 - t/T) p_i + (t/T) p_f. No author errata found. Formalization is out of scope because this is closed-form arithmetic on the printed equation.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

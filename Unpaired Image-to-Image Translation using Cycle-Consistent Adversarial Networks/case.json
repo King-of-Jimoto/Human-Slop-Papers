@@ -1,0 +1,32 @@
+{
+  "title": "Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1703.10593",
+  "pinned_ref": "arXiv:1703.10593v6",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 5.2 artist dataset sizes (Cezanne 526, Monet 1073, Van Gogh 400, Ukiyo-e 563) are all smaller than Appendix 7.1 training-set sizes (584, 1074, 401, 1433); differences +58/+1/+1/+870, Ukiyo-e ratio 2.545. A training set cannot exceed the whole dataset.",
+    "control": "Other datasets agree between body and appendix (horse 939/zebra 1177, apple 996/orange 1020, summer 1273/winter 854), and the authors' official repository lists the appendix training-set sizes.",
+    "data_integrity": "Integer comparison of the eight printed sizes; ratios computed exactly."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 5.2 of arXiv:1703.10593v6 gives artist dataset sizes smaller than the Appendix 7.1 training-set sizes for the same classes.",
+    "corrected_statement": "Section 5.2 should match Appendix 7.1 (Cezanne 584, Monet 1074, Van Gogh 401, Ukiyo-e 1433), as in the authors' repository. No author errata found. Formalization is out of scope because this is closed-form arithmetic on printed numbers.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

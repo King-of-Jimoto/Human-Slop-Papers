@@ -1,0 +1,5 @@
+Cezanne body=526 appendix_train=584 diff=58
+Monet body=1073 appendix_train=1074 diff=1
+Van Gogh body=400 appendix_train=401 diff=1
+Ukiyo-e body=563 appendix_train=1433 diff=870
+all four appendix training sets exceed the Sec. 5.2 dataset sizes

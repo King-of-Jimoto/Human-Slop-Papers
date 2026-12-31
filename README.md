@@ -27,12 +27,12 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 項目 | 件数・内訳 |
 |---|---|
 | 作成・確認状況 | **AI による自動作成のみ（人手レビュー未実施）** |
-| 収録件数（優先／既知の区分） | 全 **125 件** — 未確認・数理的性質 **81 件**（本文表示） / 既知・既報・修正済 **44 件**（ドロップダウン格納） |
-| 区分内訳 | 実装 54 / ベンチマーク・表 26 / 数式・証明 36 / 数値計算 9 |
-| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **7** |
-| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 50 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
-| 再現環境 | Python 標準ライブラリのみ 66 / PyTorch CPU 19 / 外部パッケージ・データ要 40 |
-| 上流状況の内訳 | 未確認 61 / 数理的性質 20 / 既報（関連 Issue あり） 29 / 既知の制約 11 / 後版で修正済 4 |
+| 収録件数（優先／既知の区分） | 全 **128 件** — 未確認・数理的性質 **84 件**（本文表示） / 既知・既報・修正済 **44 件**（ドロップダウン格納） |
+| 区分内訳 | 実装 54 / ベンチマーク・表 28 / 数式・証明 37 / 数値計算 9 |
+| AI 仮影響度（参考目安） | **`Critical`**: **36** / `High`: **45** / `Medium`: **37** / `Low`: **10** |
+| 機械チェック済み証明 | Lean 4 連携 **75** 件 / スクリプト中心 53 件（Lean 4: 76・Rocq: 12・Z3: 13 テーマ 30 検査） |
+| 再現環境 | Python 標準ライブラリのみ 69 / PyTorch CPU 19 / 外部パッケージ・データ要 40 |
+| 上流状況の内訳 | 未確認 64 / 数理的性質 20 / 既報（関連 Issue あり） 29 / 既知の制約 11 / 後版で修正済 4 |
 | 独立追試ログ ([`replications/`](replications/README.md)) | **2 件**（2 ケース：再現 2 / 一部再現 0 / 非再現 0 / 修正済 0） |
 
 <details>
@@ -52,7 +52,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 <!-- AUTO-CATALOG:START -->
 <details>
-<summary>未確認候補・数理的性質の一覧表（81 件・AI 仮影響度順・人手未確認）</summary>
+<summary>未確認候補・数理的性質の一覧表（84 件・AI 仮影響度順・人手未確認）</summary>
 
 | # | 仮影響度 | ケース | 区分 | 機械分類 | 形式チェック | 追試 | 再現環境 | 状況 |
 |---:|---|---|---|---|---|---|---|---|
@@ -131,12 +131,15 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 | 73 | `Medium` | [Transformers YaRN RoPE（ネストrope_parametersでのtruncate参照先誤り）](Transformers%20YaRN%20RoPE%EF%BC%88%E3%83%8D%E3%82%B9%E3%83%88rope_parameters%E3%81%A7%E3%81%AEtruncate%E5%8F%82%E7%85%A7%E5%85%88%E8%AA%A4%E3%82%8A%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
 | 74 | `Medium` | [Transformers token_healing（BOS→PAD未復元）](Transformers%20token_healing%EF%BC%88BOS%E2%86%92PAD%E6%9C%AA%E5%BE%A9%E5%85%83%EF%BC%89/) | `implementation` | 実装仕様の相違候補 | スクリプト中心 | — | `external-data` | 未確認 |
 | 75 | `Low` | [Attention Is All You Need](Attention%20Is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/AttentionPEWavelength.lean) | — | `stdlib` | 数理的性質 |
-| 76 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | 数理的性質 |
-| 77 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 78 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
-| 79 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 80 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
-| 81 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 76 | `Low` | [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](BERT%EF%BC%9A%20Pre-training%20of%20Deep%20Bidirectional%20Transformers%20for%20Language%20Understanding/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 77 | `Low` | [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/) | `math` | 数式・証明の反例候補 | [Lean](formal/lean/BatchNormIdentity.lean) | — | `stdlib` | 数理的性質 |
+| 78 | `Low` | [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 79 | `Low` | [Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors](Improving%20Neural%20Networks%20by%20Preventing%20Co-Adaptation%20of%20Feature%20Detectors/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 80 | `Low` | [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `torch-cpu` | 未確認 |
+| 81 | `Low` | [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 82 | `Low` | [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/) | `math` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 83 | `Low` | [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
+| 84 | `Low` | [Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](Unpaired%20Image-to-Image%20Translation%20using%20Cycle-Consistent%20Adversarial%20Networks/) | `benchmark` | 数式・証明の反例候補 | スクリプト中心 | — | `stdlib` | 未確認 |
 
 </details>
 
@@ -196,11 +199,11 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 <!-- AUTO-SECTIONS:START -->
 <a id="paper-cases"></a>
 
-## 1. 論文の数式・表に関する確認候補（全 63 件）
+## 1. 論文の数式・表に関する確認候補（全 66 件）
 
-> _未確認・数理的性質 **46 件**を本文に表示し、既知・既報・後版で修正済 **17 件**は各小節のドロップダウンに格納しています。すべて AI 作成・人手未確認の候補ですので、原典と再現コードをご確認ください。_
+> _未確認・数理的性質 **49 件**を本文に表示し、既知・既報・後版で修正済 **17 件**は各小節のドロップダウンに格納しています。すべて AI 作成・人手未確認の候補ですので、原典と再現コードをご確認ください。_
 
-### 数式・定理・証明の反例候補（未確認・数理的性質 25 / 既知・既報・修正済 11）
+### 数式・定理・証明の反例候補（未確認・数理的性質 26 / 既知・既報・修正済 11）
 
 - **`[Critical]`** [Lightning Attention-2： A Free Lunch for Handling Unlimited Sequence Lengths in LLMs](Lightning%20Attention-2%EF%BC%9A%20A%20Free%20Lunch%20for%20Handling%20Unlimited%20Sequence%20Lengths%20in%20LLMs/)（Lean 4 · 数理的性質） — Eq.(9) と Algorithm 1 の減衰行列定義、および逆伝播 Eq.(16)/(18) の指数が互いに食い違う可能性。
 - **`[Critical]`** [Native Sparse Attention： Hardware-Aligned and Natively Trainable Sparse Attention](Native%20Sparse%20Attention%EF%BC%9A%20Hardware-Aligned%20and%20Natively%20Trainable%20Sparse%20Attention/)（Lean 4 · 数理的性質） — Eq.(7) の範囲や Eq.(9) の添字計算により、一部トークン欠落や重複計上が生じ得る可能性。
@@ -225,6 +228,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 - `[Low]` [Attention Is All You Need](Attention%20Is%20All%20You%20Need/)（Lean 4 · 数理的性質） — §3.5 の波長範囲 `2π`〜`10000·2π` は、有限の `d_model` では上限に厳密到達しない可能性。
 - `[Low]` [Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift](Batch%20Normalization%EF%BC%9A%20Accelerating%20Deep%20Network%20Training%20by%20Reducing%20Internal%20Covariate%20Shift/)（Lean 4 · 数理的性質） — Algorithm 1 に安定化定数 `ε > 0` があるため、§3.1 の設定だけでは厳密な恒等写像にならない可能性。
 - `[Low]` [Fast Transformer Decoding: One Write-Head is All You Need](Fast%20Transformer%20Decoding%EF%BC%9A%20One%20Write-Head%20is%20All%20You%20Need/)（未確認） — §2.4.1 の `bhmk=bn^2` は論文自身の仮定の下では誤りで、正しくは `bnd` の可能性がある。
+- `[Low]` [Improving Neural Networks by Preventing Co-Adaptation of Feature Detectors](Improving%20Neural%20Networks%20by%20Preventing%20Co-Adaptation%20of%20Feature%20Detectors/)（未確認） — Appendix A.1 の momentum 補間式は係数が逆で、本文の「0.5から0.99へ増加」と逆に減少する可能性がある。
 - `[Low]` [Muon： An optimizer for hidden layers in neural networks](Muon%EF%BC%9A%20An%20optimizer%20for%20hidden%20layers%20in%20neural%20networks/)（未確認） — docstring 記載の特異値範囲 `Uniform(0.5, 1.5)` が、5 ステップ反復の実測と一致しない可能性。
 - `[Low]` [Scaling Laws for Neural Language Models](Scaling%20Laws%20for%20Neural%20Language%20Models/)（未確認） — Eq. (6.7) の係数 `4x10^10`・指数 `0.26` は論文自身の fit から導くと `2.2x10^10`・`0.27` になり、約1.8倍ずれる可能性がある。
 
@@ -245,7 +249,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 
 </details>
 
-### 公開論文の掲載表・数値の整合性候補（未確認・数理的性質 16 / 既知・既報・修正済 2）
+### 公開論文の掲載表・数値の整合性候補（未確認・数理的性質 18 / 既知・既報・修正済 2）
 
 - `[High]` [GPQA： A Graduate-Level Google-Proof Q&A Benchmark](GPQA%EF%BC%9A%20A%20Graduate-Level%20Google-Proof%20Q%26A%20Benchmark/)（Lean 4 · 未確認） — 同じ検証者精度が Table 2 と Table 5 の 6 セルで食い違っている可能性。
 - `[High]` [Gemma 3 Technical Report](Gemma%203%20Technical%20Report/)（Lean 4 · 未確認） — Table 6 と Table 18 で、同一モデルの LiveCodeBench・HiddenMath 数値が食い違っている可能性。
@@ -261,8 +265,10 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 - `[Medium]` [Qwen2 Technical Report](Qwen2%20Technical%20Report/)（Lean 4 · 未確認） — Table 13 の GPT-3.5-Turbo-1106 平均（3.16）が、同列 10 言語スコアの平均（3.263）と異なる可能性。
 - `[Medium]` [Qwen2.5-Math Technical Report: Toward Mathematical Expert Model via Self-Improvement](Qwen2.5-Math%20Technical%20Report%EF%BC%9A%20Toward%20Mathematical%20Expert%20Model%20via%20Self-Improvement/)（Lean 4 · 未確認） — Table の 7B-Instruct CoT 平均（62.9）が 7 項目平均（63.29）と異なり、本文とも 0.1 ずれる可能性。
 - `[Medium]` [Training Compute-Optimal Large Language Models](Training%20Compute-Optimal%20Large%20Language%20Models/)（Lean 4 · 未確認） — Table A3 の 175B 行 FLOPs（`1.26e+24`）が、同行トークン数からの `6ND`（`1.26e+25`）と 1 桁異なる可能性。
+- `[Low]` [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](BERT%EF%BC%9A%20Pre-training%20of%20Deep%20Bidirectional%20Transformers%20for%20Language%20Understanding/)（未確認） — Appendix A.2 の「約40 epoch」は全step系列長512前提で、同段落の90%は系列長128という記述とは両立しない可能性がある。
 - `[Low]` [On Layer Normalization in the Transformer Architecture](On%20Layer%20Normalization%20in%20the%20Transformer%20Architecture/)（未確認） — §4.2 のBERT速度比較はPost-LN/Pre-LNが入れ替わっており、字面ではPre-LNが40%遅いことになる可能性がある。
 - `[Low]` [Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context](Transformer-XL%EF%BC%9A%20Attentive%20Language%20Models%20Beyond%20a%20Fixed-Length%20Context/)（未確認） — 要旨の「80% and 450% longer」は単一の設定では両立せず、`r=0.1` では 80% と約603% になる可能性がある。
+- `[Low]` [Unpaired Image-to-Image Translation using Cycle-Consistent Adversarial Networks](Unpaired%20Image-to-Image%20Translation%20using%20Cycle-Consistent%20Adversarial%20Networks/)（未確認） — §5.2 の画家データセットサイズは Appendix §7.1 の training set サイズより小さく、両立しない可能性がある。
 
 <details>
 <summary>既知・既報・修正済（2 件：既報 2）</summary>
@@ -418,7 +424,7 @@ AI 論文の数式・掲載表や公開実装・評価ハーネスについて�
 ## 検証の仕組みとクイック確認
 
 - **フォルダ構成:** 各フォルダは論文・プロジェクトの題名に対応し（コロンと疑問符は全角）、`README.md`・`case.json`・再現スクリプト・比較対照・`verification.svg` を収録しています。
-- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全151出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
+- **CI で自動確認している範囲:** `--check-visuals` は初期 24 件の SVG 生成一致と全件の SVG 安全性・埋め込みを検査し、`--audit-claims` は全154出力ファイルの SHA-256・初期 24 件の深層数値アサーション・全フォルダの不変条件を確認します。外部パッケージや重みが必要なケースは、保存済み出力の SHA-256 と固定版手順（[REPRODUCE.md](REPRODUCE.md)）で記録しています。
 - **対象外（主張しないこと）:** 探索的な確認候補の記録であり、研究不正の有無、実運用での発生頻度、公開ベンチマーク順位への影響は判断しません。
 
 Python 3.10 以降で、リポジトリ直下から基本検証を一括実行できます：
