@@ -1,0 +1,8 @@
+SQuAD baseline=81.1 elmo=85.8 relative=24.87%
+SNLI baseline=88.0 elmo=88.7 relative=5.83%
+SRL baseline=81.4 elmo=84.6 relative=17.20%
+Coref baseline=67.2 elmo=70.4 relative=9.76%
+NER baseline=90.15 elmo=92.22 relative=21.02%
+SST-5 baseline=51.4 elmo=54.7 relative=6.79%
+range=5.83-24.87% claimed=6-20%
+summary range 6-20% is inconsistent with Table 1 (5.8-24.9%)

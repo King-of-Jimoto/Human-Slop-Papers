@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -177,6 +177,17 @@
         "https://github.com/huggingface/transformers/issues/50581"
       ],
       "repro_kind": "torch-cpu"
+    },
+    {
+      "folder": "Deep contextualized word representations",
+      "title": "Deep contextualized word representations",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1802.05365",
+      "pinned_ref": "arXiv:1802.05365v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "DeepScaleR： Surpassing O1-Preview with a 1.5B Model by Scaling RL",
@@ -458,6 +469,17 @@
         "https://github.com/huggingface/transformers/pull/52033"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Improving Language Understanding by Generative Pre-Training",
+      "title": "Improving Language Understanding by Generative Pre-Training",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+      "pinned_ref": "OpenAI preprint (2018-06, no arXiv version)",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Instruction-Following Evaluation for Large Language Models",
@@ -1352,6 +1374,17 @@
       "pinned_ref": "arXiv:2304.12244v3",
       "upstream_links": [],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "XLNet： Generalized Autoregressive Pretraining for Language Understanding",
+      "title": "XLNet: Generalized Autoregressive Pretraining for Language Understanding",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1906.08237",
+      "pinned_ref": "arXiv:1906.08237v2",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）",

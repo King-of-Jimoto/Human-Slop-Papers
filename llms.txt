@@ -16,7 +16,7 @@
 - [findings/README.md](findings/README.md): Maintainer-reviewed PaperCVE evidence archive
 - [scripts/papercve_bridge.py](scripts/papercve_bridge.py): Bridge between case.json manifests and PaperCVE records
 
-## Cases (125)
+## Cases (128)
 > Notice: All entries below were generated and classified by AI without human review; treat them as conditional candidate leads, not confirmed defects.
 - [AFMoE・GPT-OSS（パック系列の文書間リーク）](AFMoE%E3%83%BBGPT-OSS%EF%BC%88%E3%83%91%E3%83%83%E3%82%AF%E7%B3%BB%E5%88%97%E3%81%AE%E6%96%87%E6%9B%B8%E9%96%93%E3%83%AA%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | upstream-reported | external-data] — https://github.com/huggingface/transformers/issues/51072
 - [AGIEval： A Human-Centric Benchmark for Evaluating Foundation Models](AGIEval%EF%BC%9A%20A%20Human-Centric%20Benchmark%20for%20Evaluating%20Foundation%20Models/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.06364
@@ -33,6 +33,7 @@
 - [Contrastive Learning with Hard Negative Samples](Contrastive%20Learning%20with%20Hard%20Negative%20Samples/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2010.04592
 - [Cross Entropy Loss](Cross%20Entropy%20Loss/README.md) [numerics | upstream-reported | torch-cpu] — https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html
 - [Decoupled Weight Decay Regularization](Decoupled%20Weight%20Decay%20Regularization/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1711.05101
+- [Deep contextualized word representations](Deep%20contextualized%20word%20representations/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/1802.05365
 - [DeepScaleR: Surpassing O1-Preview with a 1.5B Model by Scaling RL](DeepScaleR%EF%BC%9A%20Surpassing%20O1-Preview%20with%20a%201.5B%20Model%20by%20Scaling%20RL/README.md) [implementation | upstream-reported | root-stdlib] — https://huggingface.co/agentica-org/DeepScaleR-1.5B-Preview
 - [DeepSeek-V3 Technical Report](DeepSeek-V3%20Technical%20Report/README.md) [math | mathematical-property | stdlib] — https://arxiv.org/abs/2412.19437
 - [DeepSeek-V3.2（DSA Indexer Top-K同値タイブレーク）](DeepSeek-V3.2%EF%BC%88DSA%20Indexer%20Top-K%E5%90%8C%E5%80%A4%E3%82%BF%E3%82%A4%E3%83%96%E3%83%AC%E3%83%BC%E3%82%AF%EF%BC%89/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/models/deepseek_v32/modeling_deepseek_v32.py#L236-L269
@@ -59,6 +60,7 @@
 - [Graph Attention Networks](Graph%20Attention%20Networks/README.md) [math | known-limitation | stdlib] — https://arxiv.org/abs/1710.10903
 - [How Powerful are Graph Neural Networks?](How%20Powerful%20are%20Graph%20Neural%20Networks%EF%BC%9F/README.md) [math | upstream-fixed | stdlib] — https://arxiv.org/abs/1810.00826
 - [HuggingFace's Transformers: State-of-the-art Natural Language Processing](HuggingFace%27s%20Transformers%EF%BC%9A%20State-of-the-art%20Natural%20Language%20Processing/README.md) [implementation | upstream-reported | external-data] — https://arxiv.org/abs/1910.03771
+- [Improving Language Understanding by Generative Pre-Training](Improving%20Language%20Understanding%20by%20Generative%20Pre-Training/README.md) [benchmark | unreported | stdlib] — https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf
 - [Instruction-Following Evaluation for Large Language Models](Instruction-Following%20Evaluation%20for%20Large%20Language%20Models/README.md) [benchmark | upstream-reported | external-data] — https://arxiv.org/abs/2311.07911
 - [InternLM2 Technical Report](InternLM2%20Technical%20Report/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2403.17297
 - [Layer Normalization](Layer%20Normalization/README.md) [numerics | upstream-reported | torch-cpu] — https://arxiv.org/abs/1607.06450
@@ -141,5 +143,6 @@
 - [Understanding R1-Zero-Like Training： A Critical Perspective](Understanding%20R1-Zero-Like%20Training%EF%BC%9A%20A%20Critical%20Perspective/README.md) [math | known-limitation | stdlib] — https://arxiv.org/abs/2503.20783
 - [Universal Speculative Decoding（LM Head置換とID空間混在）](Universal%20Speculative%20Decoding%EF%BC%88LM%20Head%E7%BD%AE%E6%8F%9B%E3%81%A8ID%E7%A9%BA%E9%96%93%E6%B7%B7%E5%9C%A8%EF%BC%89/README.md) [implementation | unreported | external-data] — https://github.com/huggingface/transformers/blob/v5.24.1/src/transformers/generation/candidate_generator.py#L724-L740
 - [WizardLM： Empowering Large Pre-Trained Language Models to Follow Complex Instructions](WizardLM%EF%BC%9A%20Empowering%20Large%20Pre-Trained%20Language%20Models%20to%20Follow%20Complex%20Instructions/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/2304.12244
+- [XLNet: Generalized Autoregressive Pretraining for Language Understanding](XLNet%EF%BC%9A%20Generalized%20Autoregressive%20Pretraining%20for%20Language%20Understanding/README.md) [benchmark | unreported | stdlib] — https://arxiv.org/abs/1906.08237
 - [bitsandbytes Triton 8-bit 最適化器（Lion・Adagradの減衰入れ替わり）](bitsandbytes%20Triton%208-bit%20%E6%9C%80%E9%81%A9%E5%8C%96%E5%99%A8%EF%BC%88Lion%E3%83%BBAdagrad%E3%81%AE%E6%B8%9B%E8%A1%B0%E5%85%A5%E3%82%8C%E6%9B%BF%E3%82%8F%E3%82%8A%EF%BC%89/README.md) [implementation | unreported | stdlib] — https://github.com/bitsandbytes-foundation/bitsandbytes/blob/43bbf8bdef94f0120dba1a7180fd4baa9e077f04/bitsandbytes/backends/triton/kernels_optim.py
 - [verl（rollout_rs K1棄却サンプリングの境界反転）](verl%EF%BC%88rollout_rs%20K1%E6%A3%84%E5%8D%B4%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AA%E3%83%B3%E3%82%B0%E3%81%AE%E5%A2%83%E7%95%8C%E5%8F%8D%E8%BB%A2%EF%BC%89/README.md) [implementation | unreported | stdlib] — https://github.com/volcengine/verl/blob/5b337616684d54adbecea4186599725c6c9ce13b/verl/trainer/ppo/rollout_corr_helper.py#L264-L352

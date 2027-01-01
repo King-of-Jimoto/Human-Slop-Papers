@@ -1,0 +1,32 @@
+{
+  "title": "Deep contextualized word representations",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1802.05365",
+  "pinned_ref": "arXiv:1802.05365v2",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Table 1 recomputation: SQuAD 24.87%, SNLI 5.83%, SRL 17.20%, Coref 9.76%, NER 21.02%, SST-5 6.79%; range 5.8-24.9%, so the Section 1 'up to 20%' and Section 4 '6-20%' summaries are exceeded by SQuAD and NER.",
+    "control": "Table 1's own relative column matches the recomputation on all six tasks, and Section 4's SQuAD 24.9% figure is correct; only the summary range is stale. The error understates the result.",
+    "data_integrity": "Relative error reduction recomputed as gain/(100-baseline) from the printed Table 1 scores for all six tasks."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Sections 1 and 4 of arXiv:1802.05365v2 summarize relative error reductions as 'up to 20%' and 'ranging from 6-20%', while Table 1 gives 5.8-24.9%.",
+    "corrected_statement": "The range consistent with Table 1 is 5.8-24.9% (up to 24.9%). No author errata found; a secondary review already recomputes 5.8% and 24.9%, so no novelty is claimed. Formalization is out of scope because this is closed-form arithmetic on printed scores.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}
