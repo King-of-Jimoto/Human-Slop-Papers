@@ -1,0 +1,32 @@
+{
+  "title": "Improving Language Understanding by Generative Pre-Training",
+  "category": "benchmark",
+  "source_url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
+  "pinned_ref": "OpenAI preprint (2018-06, no arXiv version)",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 4.2/Table 4 give GLUE 72.8 vs previous best 68.9: absolute improvement 3.9 points, relative 5.66%; neither equals the Section 1 'absolute improvements of ... 5.5% on GLUE'.",
+    "control": "The other three figures in the same sentence reproduce exactly: Story Cloze 86.5-77.6=8.9, RACE 59.0-53.3=5.7, MultiNLI 82.1-80.6=1.5.",
+    "data_integrity": "Differences recomputed from the printed scores in Section 4.2 and Table 4; relative reading also checked."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 1 of the OpenAI preprint lists 5.5% among 'absolute improvements' for GLUE, while Section 4.2/Table 4 report 72.8 vs 68.9.",
+    "corrected_statement": "The absolute GLUE improvement is 3.9 points (72.8 vs 68.9); as a relative figure it is 5.7% from the printed scores. No author errata or prior note found. Formalization is out of scope because this is closed-form arithmetic on printed scores.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}

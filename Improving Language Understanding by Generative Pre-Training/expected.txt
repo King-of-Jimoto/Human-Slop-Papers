@@ -1,0 +1,6 @@
+StoryCloze ours=86.5 prev=77.6 diff=8.9 claimed=8.9
+RACE ours=59.0 prev=53.3 diff=5.7 claimed=5.7
+MultiNLI ours=82.1 prev=80.6 diff=1.5 claimed=1.5
+GLUE ours=72.8 prev=68.9 diff=3.9 claimed=5.5
+GLUE relative=5.66%
+GLUE absolute improvement is 3.9 points, not 5.5

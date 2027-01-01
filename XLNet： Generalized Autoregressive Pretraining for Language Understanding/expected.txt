@@ -1,0 +1,6 @@
+Table2 comparable=2
+Table3 comparable=2
+Table4 comparable=6
+Table5 comparable=8
+total comparable=18 claimed=20 controlled(Table1)=11
+20 tasks is not reproduced: 18 with BERT comparison, 11 under comparable settings

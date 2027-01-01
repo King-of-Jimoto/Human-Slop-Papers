@@ -1,0 +1,32 @@
+{
+  "title": "XLNet: Generalized Autoregressive Pretraining for Language Understanding",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1906.08237",
+  "pinned_ref": "arXiv:1906.08237v2",
+  "status": "unreported",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Tasks with a reported BERT comparison: Table 2 = 2, Table 3 = 2, Table 4 = 6 (AG has no BERT entry), Table 5 = 8 (WNLI dev is '-'), total 18, not 20; under comparable settings (Table 1, same data/hyperparameters) it is 11.",
+    "control": "XLNet does beat BERT on all 11 controlled Table 1 tasks and on all 18 compared tasks in Tables 2-5; the Section 3.1 data total 2.78+1.09+4.75+4.30+19.97=32.89B also checks out.",
+    "data_integrity": "Distinct tasks counted per table from the printed BERT columns; sub-metrics of one task (e.g. MNLI matched/mismatched) counted once."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "The abstract of arXiv:1906.08237v2 claims XLNet outperforms BERT on 20 tasks under comparable experiment settings.",
+    "corrected_statement": "XLNet outperforms BERT on all 11 controlled-comparison tasks (Table 1) and on all 18 tasks with a reported BERT comparison (Tables 2-5). No author errata or prior note found. Formalization is out of scope because this is counting printed table entries.",
+    "formal_z3": false
+  },
+  "severity": "low"
+}
