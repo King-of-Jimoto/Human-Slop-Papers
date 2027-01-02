@@ -1,0 +1,5 @@
+m=128 bytes=2 predicted=143.000 printed=143
+m=48 bytes=4 predicted=107.250 printed=54
+m=24 bytes=2 predicted=26.812 printed=27
+m=48 at 2 bytes predicted=53.625
+m=48 row is inconsistent by a factor of about 2

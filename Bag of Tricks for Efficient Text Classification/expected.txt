@@ -1,0 +1,10 @@
+AG base=91.5 bigram=92.5 diff=+1.0
+Sogou base=93.9 bigram=96.8 diff=+2.9
+DBP base=98.1 bigram=98.6 diff=+0.5
+Yelp P. base=93.8 bigram=95.7 diff=+1.9
+Yelp F. base=60.4 bigram=63.9 diff=+3.5
+Yah. A. base=72.0 bigram=72.3 diff=+0.3
+Amz. F. base=55.8 bigram=60.2 diff=+4.4
+Amz. P. base=91.2 bigram=94.6 diff=+3.4
+diff range=0.3 to 4.4 claimed=1 to 4
+1-4% range is inconsistent with Table 1 at both ends

@@ -1,0 +1,32 @@
+{
+  "title": "Bag of Tricks for Efficient Text Classification",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1607.01759",
+  "pinned_ref": "arXiv:1607.01759v3",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 3.1: 'adding bigram information improves the performance by 1-4%'. Table 1 fastText h=10 with vs without bigram differences (points): AG +1.0, Sogou +2.9, DBP +0.5, Yelp P. +1.9, Yelp F. +3.5, Yah. A. +0.3, Amz. F. +4.4, Amz. P. +3.4. The range is 0.3-4.4 points, outside 1-4 at both ends; rounding of the printed one-decimal values cannot move 0.3 up to 1 or 4.4 down to 4, and relative gains (0.42%-7.89%) also fall outside.",
+    "control": "Five of the eight differences (+1.0/+2.9/+1.9/+3.5/+3.4) lie inside the claimed 1-4 range, so the difference computation itself matches the paper's method.",
+    "data_integrity": "Differences recomputed from all eight printed Table 1 fastText h=10 rows; rounding intervals checked."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 3.1 of arXiv:1607.01759v3: adding bigram information improves performance by 1-4%.",
+    "corrected_statement": "Table 1 gives bigram gains of 0.3-4.4 accuracy points across the eight datasets (Yah. A. +0.3 and DBP +0.5 below 1; Amz. F. +4.4 above 4). No author errata found. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}
