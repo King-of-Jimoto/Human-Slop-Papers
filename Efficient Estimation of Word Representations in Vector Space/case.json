@@ -1,0 +1,32 @@
+{
+  "title": "Efficient Estimation of Word Representations in Vector Space",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1301.3781",
+  "pinned_ref": "arXiv:1301.3781v3",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 4.1 fixes the test set at 8,869 semantic and 10,675 syntactic questions (19,544 total), so Table 4 Total should be the weighted mean of Semantic and Syntactic. RNNLM 80d: (8869*4.9+10675*18.4)/19544=12.27, printed 12.7. RNNLM 640d: (8869*8.6+10675*36.5)/19544=23.84, printed 24.6. Gaps of 0.43/0.76 points exceed what one-decimal rounding can explain (about 0.10). A likely cause is undisclosed exclusion of out-of-vocabulary questions for the 82K-vocabulary RNNLM, but the paper does not state any exclusion and Table 4 caption says full vocabularies are used.",
+    "control": "Other Table 4 rows match the same weighted mean within rounding: CBOW 300d gives 36.04 (printed 36.1) and Skip-gram 300d gives 53.22 (printed 53.3).",
+    "data_integrity": "Weighted means recomputed from printed Semantic/Syntactic values and the stated question counts; rounding intervals checked."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Table 4 of arXiv:1301.3781v3: RNNLM Total accuracies 12.7% (80d) and 24.6% (640d) over the stated 8,869/10,675-question test set.",
+    "corrected_statement": "With the stated denominators the printed Semantic/Syntactic values give Totals of about 12.3% and 23.8%. If out-of-vocabulary questions were excluded for the RNNLM rows, the actual denominators and exclusion rule need disclosure, since the Totals then cover a different subset than other rows. No author errata found. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

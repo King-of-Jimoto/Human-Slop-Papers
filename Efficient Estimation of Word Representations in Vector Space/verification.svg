@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="356" viewBox="0 0 720 356">
+<rect width="720" height="356" fill="#ffffff" rx="8"/><rect x="1" y="1" width="718" height="354" fill="none" stroke="#cbd5e1" rx="8"/>
+<text x="24" y="30" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0f172a">Word2Vec Table 4 RNNLM Totals vs weighted mean</text>
+<text x="24" y="50" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#475569">Stated 8,869/10,675 questions give 12.27/23.84; printed Totals are 12.7/24.6</text>
+<line x1="24" y1="62" x2="696" y2="62" stroke="#e2e8f0"/>
+<text x="696" y="342" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">source: arXiv:1301.3781v3</text>
+<rect x="78" y="86" width="610" height="190" fill="#f8fafc" stroke="#e2e8f0"/>
+<line x1="78" y1="276.0" x2="688" y2="276.0" stroke="#e2e8f0"/><text x="70" y="280.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">0.00</text>
+<line x1="78" y1="228.5" x2="688" y2="228.5" stroke="#e2e8f0"/><text x="70" y="232.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">7.26</text>
+<line x1="78" y1="181.0" x2="688" y2="181.0" stroke="#e2e8f0"/><text x="70" y="185.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">14.51</text>
+<line x1="78" y1="133.5" x2="688" y2="133.5" stroke="#e2e8f0"/><text x="70" y="137.5" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">21.77</text>
+<line x1="78" y1="86.0" x2="688" y2="86.0" stroke="#e2e8f0"/><text x="70" y="90.0" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" fill="#475569">29.03</text>
+<rect x="118.2" y="192.9" width="72.0" height="83.1" fill="#dc2626" rx="2"/>
+<text x="154.2" y="186.9" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">12.7</text>
+<text x="154.2" y="294" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">80d printed</text>
+<rect x="270.8" y="195.7" width="72.0" height="80.3" fill="#2563eb" rx="2"/>
+<text x="306.8" y="189.7" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">12.27</text>
+<text x="306.8" y="294" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">80d weighted</text>
+<rect x="423.2" y="115.0" width="72.0" height="161.0" fill="#dc2626" rx="2"/>
+<text x="459.2" y="109.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">24.6</text>
+<text x="459.2" y="294" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">640d printed</text>
+<rect x="575.8" y="120.0" width="72.0" height="156.0" fill="#2563eb" rx="2"/>
+<text x="611.8" y="114.0" text-anchor="middle" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#0f172a">23.84</text>
+<text x="611.8" y="294" text-anchor="middle" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#0f172a">640d weighted</text>
+<text x="24" y="322" font-family="ui-sans-serif, sans-serif" font-size="10.5" fill="#475569">red = printed / claimed, blue = recomputed from the paper, teal = control that matches</text>
+</svg>
