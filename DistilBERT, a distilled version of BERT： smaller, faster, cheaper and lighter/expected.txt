@@ -1,0 +1,7 @@
+sst2 distil=91.3 elmo=91.5 diff=-0.2
+sts_b gap=16.5 claimed=19
+elmo sum=618.2 mean=68.69 printed=68.7
+bert sum=717.5 mean=79.72 printed=79.5
+distil sum=693.1 mean=77.01 printed=77.0
+squad prose F1=79.8 EM=70.4 table EM/F1=79.1/86.9
+section 4 claims are inconsistent with Table 1

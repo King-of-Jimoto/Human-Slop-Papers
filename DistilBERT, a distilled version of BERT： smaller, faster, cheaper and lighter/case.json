@@ -1,0 +1,32 @@
+{
+  "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+  "category": "benchmark",
+  "source_url": "https://arxiv.org/abs/1910.01108",
+  "pinned_ref": "arXiv:1910.01108v4",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Section 4: 'always on par or improving over the ELMo baseline (up to 19 points of accuracy on STS-B)'. Table 1: SST-2 DistilBERT 91.3 < ELMo 91.5, and STS-B gap is 86.9-70.4=16.5, not 19. Table 1 BERT-base macro-score: components sum to 717.5, mean 79.72, not printed 79.5 (MNLI 86.7 appears to be the BERT-large-scale value; 84.7 would give 79.5). Section 4.1 second-distillation prose '79.8 F1 and 70.4 EM' vs Table 2 DistilBERT (D) 79.1/86.9 EM/F1.",
+    "control": "DistilBERT macro-score recomputes: 693.1/9=77.01, printed 77.0; ELMo 618.2/9=68.69, printed 68.7. 66/110 params is exactly 40% fewer.",
+    "data_integrity": "Differences and means recomputed from printed Table 1/2 values; all nine GLUE components summed."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Section 4 of arXiv:1910.01108v4: DistilBERT is always on par or improving over ELMo, up to 19 points on STS-B; Table 1 BERT-base macro-score 79.5 with MNLI 86.7; Section 4.1 prose 79.8 F1 / 70.4 EM for second distillation.",
+    "corrected_statement": "SST-2 is 0.2 below ELMo and the STS-B gap is 16.5 points; Table 1 components give BERT-base mean 79.72 (79.5 requires MNLI 84.7); Table 2 lists the second-distillation result as 79.1 EM / 86.9 F1. A secondary review already recomputes the macro-scores, so no novelty is claimed. Formalization is out of scope because this is table arithmetic.",
+    "formal_z3": false
+  }
+}

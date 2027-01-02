@@ -1,0 +1,32 @@
+{
+  "title": "Generative Adversarial Nets",
+  "category": "math",
+  "source_url": "https://arxiv.org/abs/1406.2661",
+  "pinned_ref": "arXiv:1406.2661v1",
+  "status": "unreported",
+  "severity": "low",
+  "upstream_links": [],
+  "repro": {
+    "kind": "stdlib",
+    "command": [
+      "python3",
+      "reproduce.py"
+    ],
+    "expected_file": "expected.txt",
+    "deterministic": true,
+    "timeout_sec": 30
+  },
+  "evidence": {
+    "visual": "verification.svg",
+    "numeric_check": "Algorithm 1 samples noise z from 'noise prior p_g(z)' twice. Section 3 defines p_z(z) as the prior on input noise and p_g as the generator distribution over data x; Section 4 likewise defines p_g as the distribution of G(z) for z~p_z. So p_g(z) in Algorithm 1 is the wrong symbol (and, read literally, a density over data space evaluated at a noise vector). Table 1 also bolds both Stacked CAE 2110 and Adversarial nets 2057 on TFD although higher log-likelihood is better and only 2110 is the maximum.",
+    "control": "Eq. (1) uses E_{z~p_z} correctly, and the MNIST column of Table 1 bolds only the maximum (225).",
+    "data_integrity": "Symbol definitions cross-checked between Section 3, Eq. (1), Section 4 and Algorithm 1; Table 1 maxima recomputed per column."
+  },
+  "verdict": {
+    "result": "counterexample-proven",
+    "formal_status": "empirical-only",
+    "false_statement": "Algorithm 1 of arXiv:1406.2661v1: sample noise samples from noise prior p_g(z) (twice); Table 1 bolds Adversarial nets 2057 on TFD alongside the higher Stacked CAE 2110.",
+    "corrected_statement": "The noise prior is p_z(z) as defined in Section 3 and used in Eq. (1); p_g is the distribution of G(z) over data space. On TFD the maximum in Table 1 is Stacked CAE 2110, so 2057 is not a column best. No author errata found. Formalization is out of scope because this is notation/table checking.",
+    "formal_z3": false
+  }
+}
