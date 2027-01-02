@@ -1,0 +1,4 @@
+algorithm1=p_g(z) defined=p_z(z)
+tfd max=2110 adversarial=2057 both bold in table
+mnist max=225 adversarial=225 (control)
+Algorithm 1 p_g(z) contradicts the Section 3 definition p_z(z)

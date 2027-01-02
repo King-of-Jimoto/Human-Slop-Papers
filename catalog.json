@@ -3,7 +3,7 @@
   "authorship": "ai-generated",
   "human_reviewed": false,
   "disclaimer": "Exploratory AI-generated candidate findings without human review. Treat entries as unconfirmed leads and verify against pinned primary sources and reproducers.",
-  "count": 125,
+  "count": 128,
   "cases": [
     {
       "folder": "AFMoE・GPT-OSS（パック系列の文書間リーク）",
@@ -222,6 +222,17 @@
       "repro_kind": "external-data"
     },
     {
+      "folder": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "title": "Dense Passage Retrieval for Open-Domain Question Answering",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/2004.04906",
+      "pinned_ref": "arXiv:2004.04906v3",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
+    },
+    {
       "folder": "Differential Transformer",
       "title": "Differential Transformer",
       "category": "implementation",
@@ -254,6 +265,17 @@
         "https://github.com/eric-mitchell/direct-preference-optimization/issues/60"
       ],
       "repro_kind": "stdlib"
+    },
+    {
+      "folder": "DistilBERT, a distilled version of BERT： smaller, faster, cheaper and lighter",
+      "title": "DistilBERT, a distilled version of BERT: smaller, faster, cheaper and lighter",
+      "category": "benchmark",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1910.01108",
+      "pinned_ref": "arXiv:1910.01108v4",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Distributed Representations of Words and Phrases and their Compositionality",
@@ -422,6 +444,17 @@
         "https://github.com/huggingface/transformers/issues/51578"
       ],
       "repro_kind": "external-data"
+    },
+    {
+      "folder": "Generative Adversarial Nets",
+      "title": "Generative Adversarial Nets",
+      "category": "math",
+      "status": "unreported",
+      "source_url": "https://arxiv.org/abs/1406.2661",
+      "pinned_ref": "arXiv:1406.2661v1",
+      "upstream_links": [],
+      "repro_kind": "stdlib",
+      "severity": "low"
     },
     {
       "folder": "Graph Attention Networks",

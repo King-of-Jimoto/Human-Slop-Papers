@@ -1,0 +1,7 @@
+NQ bm25=59.1 dpr_single=78.4 gap=+19.3
+TriviaQA bm25=66.9 dpr_single=79.4 gap=+12.5
+WQ bm25=55.0 dpr_single=73.2 gap=+18.2
+TREC bm25=70.9 dpr_single=79.8 gap=+8.9
+SQuAD bm25=68.8 dpr_single=63.2 gap=-5.6
+gap range=-5.6 to +19.3 claimed=9 to 19
+9-19% range excludes SQuAD, which the abstract does not state
